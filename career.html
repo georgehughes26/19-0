@@ -20,6 +20,7 @@
 <meta property="og:url" content="https://www.19-0.co.uk/career.html">
 <meta property="og:site_name" content="19-0">
 <meta name="twitter:card" content="summary_large_image">
+<script src="came-from.js"></script>
 <script>
 // Game counts, the same way index.html does them: no cookies, and never a player's name or email.
 // Google Analytics itself only loads for people who accepted cookies on the home page.
@@ -31,9 +32,7 @@ const CareerCount = (() => {
     gtag('consent', 'default', { analytics_storage: 'granted' }); gtag('js', new Date()); gtag('config', GA);
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(s);
   }
-  // Links in our emails end in ?utm_source=email. Remembered until the tab closes.
-  const src = new URLSearchParams(location.search).get('utm_source'); if (src && /^[a-z0-9_-]{1,20}$/i.test(src)) put(sessionStorage, 'c190-from', src.toLowerCase());
-  const from = () => get(sessionStorage, 'c190-from') || 'site';
+  const from = () => typeof CameFrom === 'string' ? CameFrom : 'direct';
   let cid = get(localStorage, '_cid'); if (!cid) { cid = Math.random().toString(36).slice(2) + '.' + Date.now(); put(localStorage, '_cid', cid); }
   function send(name, params) {
     const ev = { name, params: { engagement_time_msec: 1, ...params } };

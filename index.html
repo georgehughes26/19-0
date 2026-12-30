@@ -7,6 +7,7 @@
   <script src="ads.js"></script>
   <script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.scriptwrapper.com/tags/db33b470-04cc-4fc0-a12f-05a0891073ea.js"></script>
   <meta name='impact-site-verification' value='04456982-13b0-478c-a782-0b5758d84269'>
+  <script src="came-from.js"></script>
   <!-- Google Analytics — loads only after cookie consent. -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -36,7 +37,7 @@
     if (!_cid) { _cid = Math.random().toString(36).slice(2) + '.' + Date.now(); localStorage.setItem('_cid', _cid); }
     function pingEvent(name, params) {
       try {
-        var body = JSON.stringify({ client_id: _cid, events: [{ name: name, params: Object.assign({ engagement_time_msec: 1 }, params || {}) }] });
+        var body = JSON.stringify({ client_id: _cid, events: [{ name: name, params: Object.assign({ engagement_time_msec: 1, came_from: typeof CameFrom === 'string' ? CameFrom : 'direct' }, params || {}) }] });
         navigator.sendBeacon('https://uxlhzgigjwnsvjucwmrg.supabase.co/functions/v1/ga-proxy', body);
       } catch(e) {}
     }
