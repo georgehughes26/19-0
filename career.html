@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="ads.js"></script>
+<script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.scriptwrapper.com/tags/db33b470-04cc-4fc0-a12f-05a0891073ea.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Career Mode · 19-0</title>
+<meta name="description" content="Start at your local club at sixteen, sign for counties and franchises, and try to play for England. A free cricket career game from 19-0.">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://www.19-0.co.uk/career.html">
+<meta property="og:title" content="Career Mode · 19-0">
+<meta property="og:description" content="From club cricket to England, season by season.">
+<meta property="og:image" content="https://www.19-0.co.uk/og-image.png?v=3">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="19-0, the free cricket draft and career game">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.19-0.co.uk/career.html">
+<meta property="og:site_name" content="19-0">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96x96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; }
+/* The night broadcast: 19-0's near-black studio, with neon doing the talking. --ac is the colour for this part of the year, --c the colour of one item. */
+:root {
+  --ink: #0d0d12; --panel: #13131f; --deep: #0a0a0f; --ink3: #2a2a42; --line: #252535; --sun: #f9c846; --sky: #60a5fa; --mint: #4ade80; --tomato: #f87171; --pink: #f472b6; --ice: #67e8f9; --orange: #fb923c; --lilac: #c084fc;
+  --a: #252535; --ac: var(--sun); --fg: #fff; --body: #c0c0d8; --soft: #a0a0b8; --font: system-ui, -apple-system, sans-serif; --ease: cubic-bezier(.16, 1, .3, 1); --go: linear-gradient(90deg, #f9c846, #f97316);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--deep); -webkit-text-size-adjust: 100%; scrollbar-color: var(--ink3) var(--deep); }
+body { font: 400 16px/1.45 var(--font); color: var(--fg); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--sun); color: var(--ink); }
+button, input, select { font: inherit; color: inherit; } button { cursor: pointer; border: 0; -webkit-tap-highlight-color: transparent; }
+:focus { outline: none; } :focus-visible:not([tabindex='-1']) { outline: 2px solid #fff; outline-offset: 3px; }
+#app { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; background: var(--ink); color: var(--fg); overflow: clip; position: relative; }
+main { flex: 1; display: flex; flex-direction: column; padding: 20px 16px max(20px, env(safe-area-inset-bottom)); position: relative; } main > * { position: relative; }
+main::before { content: ''; position: absolute; inset: 0 0 auto; height: 300px; background: radial-gradient(ellipse 90% 100% at 50% 0, color-mix(in srgb, var(--ac) 20%, transparent), transparent 72%); pointer-events: none; } .top + main::before { top: -64px; }
+.pg-sky { --ac: var(--sky); } .pg-pink { --ac: var(--pink); } .pg-mint { --ac: var(--mint); } .pg-ice { --ac: var(--ice); } .pg-grape { --ac: var(--orange); }
+h1, h2, .num { font-weight: 900; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; } h1 { font-size: 29px; } h2 { font-size: 18px; letter-spacing: -.015em; } p { text-wrap: pretty; color: var(--body); } p b { color: #fff; }
+.num { font-variant-numeric: tabular-nums; } .soft { color: var(--soft); font-size: 14px; } .push { margin-top: auto; padding-top: 20px; } .lead { font-size: 17px; margin-top: 9px; }
+
+/* Who you are */
+.band { display: grid; grid-template-columns: 1fr auto; background: var(--deep); position: relative; border-bottom: 1px solid var(--line); }
+.band .id { padding: 14px 10px 12px 16px; min-width: 0; align-self: center; } .who { font-size: 21px; font-weight: 900; letter-spacing: -.025em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .where { font-size: 14px; line-height: 1.35; margin-top: 3px; color: var(--body); } .where i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--a); border: 1px solid rgba(255,255,255,.55); margin-right: 6px; }
+.ovr { align-self: center; padding-right: 16px; text-align: right; } .ovr b { display: block; font-size: 40px; line-height: .95; font-weight: 900; letter-spacing: -.04em; color: var(--sun); font-variant-numeric: tabular-nums; } .ovr span { font-size: 12px; color: var(--soft); }
+.state { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 16px 12px; } .state div { font-size: 12px; line-height: 1.3; color: var(--soft); } .state b { display: block; font-size: 14px; color: #fff; } .state i { display: block; height: 4px; border-radius: 2px; background: var(--ink3); margin-top: 5px; overflow: hidden; } .state i::after { content: ''; display: block; height: 100%; border-radius: 2px; background: var(--c); transform-origin: left; transform: scaleX(var(--v)); transition: transform .8s var(--ease); }
+
+/* The season, live */
+.tally { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; } .tally .num { font-size: 64px; line-height: .86; letter-spacing: -.05em; } .tally small { font-size: 17px; font-weight: 700; letter-spacing: 0; margin-left: 6px; color: var(--soft); } .tally > div:last-child { text-align: right; font-size: 14px; line-height: 1.35; color: var(--soft); }
+.pace { display: inline-block; padding: 3px 10px; border-radius: 20px; margin-bottom: 4px; font-weight: 800; color: var(--c, #fff); border: 1px solid var(--c, #fff); background: color-mix(in srgb, var(--c, #fff) 13%, transparent); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; } .trio div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; } .trio b { display: block; font-size: 21px; } .trio span { font-size: 13px; color: var(--soft); }
+.chart { margin-top: 14px; } .plot { position: relative; display: flex; gap: 5px; height: 122px; border-bottom: 1px solid var(--ink3); padding-right: 30px; } .grid-l { position: absolute; left: 0; right: 0; border-top: 1px dashed #34344e; font-size: 12px; line-height: 1; color: var(--soft); } .grid-l span { position: absolute; right: 0; top: -14px; }
+.col { position: relative; display: flex; align-items: flex-end; gap: 1.5px; min-width: 0; } .col u { position: relative; flex: 0 1 10px; min-width: 2px; height: max(3px, var(--h)); background: var(--c); border-radius: 2px 2px 0 0; transform-origin: bottom; } .col u.big::before, .col u.star::after { content: ''; position: absolute; left: 50%; top: -13px; width: 11px; height: 11px; margin-left: -5.5px; background: #fff; clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 97%, 50% 77%, 19% 97%, 29% 61%, 0 38%, 37% 35%); } .col u.star:not(.big)::after { clip-path: polygon(0 0, 100% 0, 50% 90%); top: -11px; } .col u.big::after { display: none; }
+.axis { display: flex; gap: 5px; font-size: 12px; color: var(--soft); margin-top: 5px; padding-right: 30px; } .axis span { min-width: 0; } .axis .now { color: #fff; font-weight: 800; } .key { display: flex; flex-wrap: wrap; gap: 2px 13px; font-size: 12px; color: var(--soft); margin-top: 6px; } .key i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; background: var(--c); }
+.stage { flex: 1; display: flex; flex-direction: column; margin-top: 18px; } .scene .when { font-size: 14px; font-weight: 700; color: var(--sun); margin-bottom: 5px; } .scene h1 { font-size: 26px; } .scene p { margin-top: 7px; }
+
+/* Anything with a colour: a dark panel lit by --c */
+.opt, .t, .tile, .chosen, .dial, .rest, .ticket, .six div, .out, .medal, .cab li { background: color-mix(in srgb, var(--c, #8080a8) 9%, var(--panel)); border: 1px solid color-mix(in srgb, var(--c, #55556f) 42%, transparent); color: #fff; }
+.opts { display: grid; gap: 9px; margin-top: 16px; } .opt { --c: var(--sky); display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 12px 15px; text-align: left; border-radius: 12px; transition: transform .2s var(--ease), background-color .2s, border-color .2s; } .opt.k1 { --c: var(--mint); } .opt.k2 { --c: var(--sun); } .opt.k3 { --c: var(--tomato); }
+.opt > span:first-child { flex: 1; font-weight: 800; font-size: 17px; line-height: 1.22; } .opt small { display: block; font-size: 13px; font-weight: 400; margin-top: 4px; line-height: 1.35; color: var(--body); } .risk { font-size: 13px; font-weight: 800; text-align: center; color: var(--c); } .risk i { display: flex; gap: 3px; justify-content: center; margin-bottom: 4px; } .risk i::before, .risk i::after, .risk i u { content: ''; display: block; box-sizing: border-box; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; } .risk i::before, .r2 i u, .r3 i u, .r3 i::after { background: currentColor; }
+@media (hover: hover) { .opt:hover, .tile:hover:enabled, .dial:hover, .rest:hover { background: color-mix(in srgb, var(--c, #8080a8) 18%, var(--panel)); border-color: var(--c); } .offer:hover { border-color: #fff; } .cta:hover:enabled { filter: brightness(1.08); } .ghost:hover { background: rgba(255,255,255,.06); } } .opt:active, .cta:active, .offer:active, .tile:active, .dial:active { transform: scale(.98); }
+.out { display: flex; gap: 14px; align-items: center; border-radius: 12px; padding: 14px 16px; } .out.good { --c: var(--mint); } .out.bad { --c: var(--tomato); } .out .num { font-size: 40px; min-width: 60px; text-align: center; color: var(--c, #fff); } .out b { font-size: 17px; } .out p { font-size: 15px; line-height: 1.4; }
+.fx { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 8px; } .fx span { font-size: 14px; font-weight: 800; } .fx .up { color: var(--mint); } .fx .down { color: var(--tomato); } .fx .up::before { content: '\2191 '; } .fx .down::before { content: '\2193 '; }
+.shout { position: absolute; z-index: 3; left: 50%; top: 140px; color: var(--sun); font-weight: 900; font-size: 60px; letter-spacing: -.05em; white-space: nowrap; transform: translateX(-50%); pointer-events: none; opacity: 0; text-shadow: 0 0 26px rgba(249,115,22,.85), 0 0 3px #0d0d12; }
+
+.cta { display: block; width: 100%; padding: 16px; border-radius: 10px; background: var(--go); color: #0f0f13; font-weight: 900; font-size: 17px; text-align: center; transition: transform .2s var(--ease), filter .2s; } .cta:disabled { background: var(--ink3); color: #b8b8cc; cursor: default; }
+.ghost { display: block; width: 100%; padding: 13px; border: 1px solid #44445e; border-radius: 10px; background: transparent; font-weight: 700; text-align: center; transition: background-color .2s; } .dock { position: sticky; bottom: 0; z-index: 2; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); background: var(--ink); border-top: 1px solid var(--line); }
+
+/* Season report */
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; } .t { grid-column: 1 / -1; border-radius: 12px; padding: 15px; position: relative; font-size: 15px; } .t.half { grid-column: span 3; } .t.third { grid-column: span 2; padding: 12px; } .t .big { font-size: 32px; display: block; color: var(--c); } .t.third .big { font-size: 26px; } .t .d { display: inline-block; font-size: 13px; color: var(--body); } .t.plain { background: var(--panel); border-color: var(--line); }
+.hero-t { padding: 0; display: grid; grid-template-columns: 1fr 128px; align-items: center; } .hero-t .l { padding: 16px 6px 16px 16px; } .hero-t h1 { font-size: 22px; color: var(--c); margin: 2px 0 12px; } .hero-t .main { font-size: 66px; line-height: .88; letter-spacing: -.05em; margin-bottom: 6px; } .gauge { width: 112px; height: 112px; overflow: visible; } .gauge text { font: 900 30px var(--font); letter-spacing: -.03em; } .gauge .arc { transition: stroke-dashoffset 1.3s var(--ease) .15s; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 70%, transparent)); }
+.c-tomato { --c: var(--tomato); } .c-sky { --c: var(--sky); } .c-mint { --c: var(--mint); } .c-pink { --c: var(--pink); } .c-lilac { --c: var(--lilac); } .c-orange { --c: var(--orange); } .c-sun { --c: var(--sun); }
+.ticket { border-radius: 10px; overflow: hidden; } .ticket + .ticket { margin-top: 7px; } .ticket summary { display: grid; grid-template-columns: 1fr auto 14px; gap: 11px; align-items: center; padding: 11px 13px; cursor: pointer; list-style: none; color: var(--body); font-size: 14px; } .ticket summary::-webkit-details-marker { display: none; } .ticket summary b { font-size: 16px; line-height: 1.25; display: block; color: #fff; } .ticket summary .num { font-size: 26px; color: var(--c); } .ticket summary::after { content: ''; width: 8px; height: 8px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform .25s var(--ease); } .ticket[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.ticket .more { display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 13px 12px; border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent); font-size: 13px; color: var(--soft); } .ticket .more b { display: block; font-size: 17px; font-weight: 800; color: #fff; }
+.grow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 13px; } .grow .tube { position: relative; height: 104px; border-radius: 8px; background: var(--deep); overflow: hidden; } .grow .tube i { position: absolute; inset: 0; background: color-mix(in srgb, var(--c) 32%, var(--deep)); border-top: 3px solid var(--c); transform: translateY(calc((1 - var(--v)) * 100%)); transition: transform 1.2s var(--ease) .3s; } .grow .tube b { position: absolute; left: 10px; bottom: 8px; font-size: 27px; } .grow .tube em { position: absolute; right: 7px; top: 7px; font: 800 13px var(--font); background: var(--deep); border-radius: 9px; padding: 1px 7px; } .grow .tube em.up { color: var(--mint); } .grow .tube em.dn { color: var(--tomato); } .grow span { font-size: 13px; display: block; margin-top: 5px; color: var(--body); }
+.medals { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; } .medal { --c: var(--sun); display: flex; gap: 7px; align-items: center; border-radius: 20px; padding: 5px 13px 5px 9px; font-weight: 700; font-size: 14px; line-height: 1.25; } .medal svg { width: 16px; height: 16px; flex: none; }
+
+/* Offers, choices and winter. Offers are lit by the team's own colour. */
+.offer { display: block; width: 100%; text-align: left; border-radius: 12px; background: color-mix(in srgb, var(--a) 36%, var(--ink)); border: 1px solid color-mix(in srgb, var(--a) 72%, #fff); transition: transform .25s var(--ease), border-color .2s; padding: 14px 15px; } .offer .top2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; } .offer b { font-weight: 900; font-size: 19px; letter-spacing: -.02em; line-height: 1.15; } .offer .price { font-size: 23px; white-space: nowrap; font-variant-numeric: tabular-nums; } .offer p { margin-top: 5px; font-size: 15px; color: #dcdcea; } .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; margin-top: 12px; font-size: 14px; font-weight: 700; line-height: 1.3; } .facts small { display: block; font-weight: 400; font-size: 12px; color: #c4c4d8; }
+.shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; } .tile { display: flex; flex-direction: column; text-align: left; border-radius: 12px; overflow: hidden; padding: 0; transition: transform .25s var(--ease), background-color .2s, border-color .2s; } .art { display: block; padding: 14px 10px 4px; } .art svg { display: block; width: 100%; height: auto; } .tile .tx { padding: 8px 13px 13px; flex: 1; display: flex; flex-direction: column; } .tile b { font-size: 16px; line-height: 1.2; font-weight: 800; } .tile small { font-size: 13px; line-height: 1.35; margin: 4px 0 10px; color: var(--body); } .tile em { font: 900 18px var(--font); margin-top: auto; color: var(--c); } .tile:disabled { opacity: .5; cursor: default; }
+/* Line drawings: every shape is panel-dark with a neon edge */
+.art svg [fill]:not([fill=none]) { fill: var(--panel); } .art svg * { stroke: var(--c); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.chosen { border-radius: 14px; margin: auto 0; } .chosen .art { padding: 26px 40px 8px; } .chosen .tx { padding: 14px 18px 20px; } .chosen p { font-size: 17px; margin-top: 7px; }
+.dials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 16px; } .dial { border-radius: 12px; padding: 13px 5px 12px; text-align: center; transition: transform .3s var(--ease), background-color .3s, border-color .2s; } .dial svg { width: 86px; height: 86px; max-width: 100%; display: block; margin: 0 auto 7px; overflow: visible; } .dial b { display: block; font-size: 15px; font-weight: 800; } .dial small { display: block; font-size: 12px; line-height: 1.25; margin-top: 2px; color: var(--soft); } .dial .gain { opacity: 0; transition: opacity .3s; } .dial text { font: 900 25px var(--font); letter-spacing: -.03em; }
+.dial[aria-pressed=true], .rest[aria-pressed=true] { background: color-mix(in srgb, var(--c) 24%, var(--panel)); border-color: var(--c); } .dial[aria-pressed=true] { transform: translateY(-4px); } .dial[aria-pressed=true] .arc2, .rest[aria-pressed=true] .arc2 { filter: drop-shadow(0 0 5px var(--c)); } .dial[aria-pressed=true] .gain { opacity: 1; }
+.rest { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; margin-top: 9px; border-radius: 12px; padding: 11px 15px; transition: background-color .3s, border-color .2s; } .rest svg { width: 54px; height: 54px; flex: none; overflow: visible; } .rest text { font: 900 25px var(--font); } .rest b { font-weight: 800; font-size: 16px; } .rest small { display: block; font-size: 13px; color: var(--body); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--deep); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; } .seg button { min-height: 44px; border-radius: 8px; background: transparent; color: var(--body); font-weight: 700; font-size: 14px; line-height: 1.15; transition: background-color .2s; } .seg button[aria-pressed=true] { background: var(--ink3); color: var(--sun); }
+.flake { position: absolute !important; top: -12px; width: 5px; height: 5px; border-radius: 50%; background: var(--ice); opacity: .4; pointer-events: none; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 10px; } th { font-weight: 500; font-size: 13px; text-align: right; color: var(--soft); } th + th, td + td { padding-left: 9px !important; white-space: nowrap; } td { padding: 8px 0; border-top: 1px solid var(--line); text-align: right; color: var(--body); } th:first-child, td:first-child { text-align: left; } td:first-child { font-weight: 700; color: #fff; } tr.part td { border-top: 0; padding-top: 0; color: var(--soft); font-weight: 400; } tr.part td:first-child { padding-left: 12px; } tr.team td { font-weight: 700; color: #fff; }
+.six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .six div { border-radius: 10px; padding: 10px 11px; min-width: 0; } .six b { font-size: 23px; display: block; color: var(--c); } .six span { font-size: 13px; line-height: 1.2; display: block; color: var(--body); }
+label, legend { font-weight: 700; padding: 0; } input[type=text], select { width: 100%; margin-top: 7px; padding: 14px; font-size: 17px; background: var(--panel); border: 1px solid #44445e; border-radius: 10px; color: #fff; } input::placeholder { color: #9090a8; } input[type=text]:focus, select:focus { border-color: var(--sun); } select { appearance: none; background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23f9c846' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 15px center; padding-right: 40px; } fieldset { border: 0; padding: 0; min-width: 0; } .stack { display: grid; gap: 22px; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; } .pick.three { grid-template-columns: repeat(3, 1fr); } .pick button { min-height: 50px; padding: 8px 5px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); color: var(--body); font-weight: 700; font-size: 15px; line-height: 1.2; transition: background-color .2s, border-color .2s; } .pick button[aria-pressed=true] { background: color-mix(in srgb, var(--sun) 14%, var(--panel)); border-color: var(--sun); color: var(--sun); }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; min-height: 58px; position: relative; z-index: 1; } main .soft a { color: var(--sun); } .top a, .top button { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--body); background: none; padding: 8px 0; } .top a:hover, .top button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mark, .hero-mark { font-weight: 900; background: linear-gradient(90deg, #f9c846, #f97316 55%, #e11d48); -webkit-background-clip: text; background-clip: text; color: transparent; } .mark { font-size: 25px; letter-spacing: -.05em; padding-right: 3px; } .hero-mark { font-size: 104px; line-height: .9; letter-spacing: -.06em; padding-right: 8px; justify-self: start; }
+.sky { display: flex; align-items: flex-end; gap: 3px; height: 104px; margin: 22px -16px 0; padding: 0 16px; border-bottom: 1px solid var(--ink3); } .sky i { flex: 1; height: var(--h); background: var(--c); border-radius: 2px 2px 0 0; transform-origin: bottom; }
+.block { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; } .cab { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin-top: 9px; font-size: 14px; font-weight: 700; } .cab li { --c: var(--sun); padding: 4px 11px; border-radius: 14px; }
+.finale { padding: 34px 16px 24px; background: radial-gradient(ellipse 100% 120% at 50% 0, rgba(249,115,22,.34), transparent 74%); } .finale h1 { font-size: 52px; line-height: .96; letter-spacing: -.045em; margin: 7px 0 11px; color: var(--sun); } .finale + main { padding-top: 0; } .finale + main::before { display: none; } .story { display: grid; gap: 14px; } .story h2 { font-size: 16px; margin-bottom: 2px; } .toast { min-height: 21px; text-align: center; font-size: 14px; }
+
+/* Awards night */
+.gala { position: fixed; inset: 0; z-index: 6; overflow-y: auto; overflow-x: hidden; background: var(--deep); display: flex; } .gala .in { z-index: 8; position: relative; width: 100%; max-width: 480px; margin: auto; padding: 24px 20px; text-align: center; } .rays { position: fixed; inset: 0; background: radial-gradient(circle 420px at 50% 30%, rgba(249,115,22,.36), transparent 72%); } .gala.gold .rays { background: radial-gradient(circle 560px at 50% 30%, rgba(249,200,70,.48), rgba(249,115,22,.2) 48%, transparent 76%); }
+.gala .cup { width: 156px; height: 156px; margin: 0 auto 12px; display: block; overflow: visible; filter: drop-shadow(0 0 12px rgba(249,115,22,.55)); } .cup [fill]:not([fill=none]) { fill: #1b150c; } .cup * { stroke: var(--sun); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; } .gala h1 { font-size: 36px; } .gala.gold h1 { color: var(--sun); font-size: 40px; } .gala .by { font-size: 17px; margin-top: 7px; } .gala .cta { margin-top: 22px; } .gala .medals { justify-content: center; margin-top: 18px; }
+.vote { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 5px; text-align: left; } .vote li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; background: rgba(19,19,31,.88); border: 1px solid var(--line); border-radius: 9px; padding: 7px 13px 7px 8px; font-weight: 700; } .vote li b { font-size: 17px; text-align: center; color: var(--soft); } .vote li span { font-size: 13px; font-weight: 400; color: var(--soft); } .vote li.me { border-color: var(--sun); background: #2b2415; color: var(--sun); } .vote li.me b, .vote li.me span { color: var(--sun); }
+.bit { position: fixed; top: -20px; width: 6px; height: 13px; border-radius: 1px; pointer-events: none; z-index: 7; }
+/* Breaking news lands on top of the season. Six looks, borrowed from kinds of outlet, never from a named one. */
+.news { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: rgba(5,5,9,.84); } .news > div { font-family: Archivo, system-ui, sans-serif; width: 100%; max-width: 440px; overflow: hidden; background: #fff; color: #23232e; }
+.news .copy { padding: 14px 16px 2px; } .news h1 { letter-spacing: -.01em; color: #111; } .news p { margin-top: 9px; color: inherit; } .news .opts { padding: 14px 16px 16px; }
+.news .opt { background: #fff; border: 1px solid #a9abbd; border-radius: 6px; } .news .opt > span:first-child { color: #14141c; } .news .opt small { color: #5a5b70; } .news .r1 { color: #13743a; } .news .r2 { color: #8a5a00; } .news .r3 { color: #b3261e; }
+.dk.news > div { color: #e6e6f0; } .dk.news h1 { color: #fff; } .news .opt:hover { background: #eef0f6; } .dk.news .opt:hover { background: rgba(255,255,255,.18); } .dk.news .opt { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.42); } .dk.news .opt > span:first-child { color: #fff; } .dk.news .opt small { color: #d3d5e4; } .dk.news .r1 { color: #6ee7a0; } .dk.news .r2 { color: #fcd34d; } .dk.news .r3 { color: #ffb0b0; }
+.strap { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 16px; font-size: 14px; }
+.tab .strap { background: #d8101f; color: #fff; padding: 7px 14px; } .tab .strap b { font: italic 900 29px/1 Archivo, sans-serif; font-stretch: 62%; } .tab h1 { font-weight: 900; font-stretch: 62%; font-size: 52px; line-height: .9; letter-spacing: -.015em; } .tab p { font-weight: 600; line-height: 1.4; }
+.tv > div { background: #0b1f4b; } .tv .strap { background: #ffd400; color: #10131f; font-weight: 800; font-stretch: 112%; font-size: 16px; } .tv .copy { padding: 0 0 2px; } .tv h1 { background: #c20f2b; padding: 13px 16px; font-size: 24px; } .tv p { padding: 0 16px; }
+.broad .strap { margin: 0 16px; padding: 13px 0 7px; border-bottom: 3px double #333; font-family: Georgia, 'Times New Roman', serif; color: #333; } .broad h1 { font: 700 29px/1.16 Georgia, 'Times New Roman', serif; letter-spacing: -.01em; font-stretch: normal; } .broad p { font: 17px/1.5 Georgia, 'Times New Roman', serif; }
+.cable > div { background: #10244f; } .cable .strap { padding: 0; background: #b5121b; color: #fff; } .cable .strap b { background: #fff; color: #b5121b; font-weight: 900; font-size: 21px; padding: 8px 30px 8px 16px; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); } .cable .strap span { padding-right: 16px; font-weight: 700; } .cable h1 { font-size: 27px; font-weight: 900; font-stretch: 88%; text-transform: uppercase; }
+.web .strap { border-bottom: 1px solid #d4d4dc; color: #55565f; } .web .strap b { background: #b80000; color: #fff; padding: 3px 9px; } .web h1 { font: 700 26px/1.2 Helvetica, Arial, sans-serif; letter-spacing: -.01em; font-stretch: normal; } .web p { font-family: Helvetica, Arial, sans-serif; }
+.pay > div { background: #0a0a0c; border: 2px solid #e5197d; } .pay .strap { background: #c4106a; color: #fff; } .pay .strap b { font-weight: 900; font-stretch: 125%; font-style: italic; } .pay h1 { font-size: 30px; font-weight: 900; font-stretch: 125%; line-height: 1.04; }
+.news .opt > span:first-child { font-size: 16px; } .news .risk i::before, .news .risk i::after, .news .risk i u { border-color: currentColor; } .news .risk i::before, .news .r2 i u, .news .r3 i u, .news .r3 i::after { background: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .col u.new { animation: grow .6s var(--ease) backwards; animation-delay: calc(var(--i) * 55ms); } .arrive, .news > div { animation: arrive .5s var(--ease); } .shout { animation: shout 1.5s var(--ease); }
+  .t, .offer, .tile, .dial, .six div, .opts .opt, .vote li { animation: arrive .55s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); } .tiles .t:nth-child(2) { --i: 2; } .tiles .t:nth-child(3) { --i: 3; } .tiles .t:nth-child(4) { --i: 4; } .tiles .t:nth-child(n+5) { --i: 5; }
+  .offer:nth-child(2), .tile:nth-child(2), .dial:nth-child(2), .opts .opt:nth-child(2), .six div:nth-child(2) { --i: 1; } .offer:nth-child(3), .tile:nth-child(3), .dial:nth-child(3), .opts .opt:nth-child(3), .six div:nth-child(3) { --i: 2; } .offer:nth-child(4), .tile:nth-child(4), .six div:nth-child(n+4) { --i: 3; }
+  .flake { animation: snow linear infinite; } .rays { animation: glow 3.2s ease-in-out infinite alternate; } .sky i { animation: grow .7s var(--ease) backwards; animation-delay: calc(var(--i) * 28ms); } .cup { animation: cup .9s var(--ease); } .bit { animation: fall linear forwards; } .chosen { animation: flip .6s var(--ease); } .chosen .art { animation: trace 1.1s var(--ease); } .art .mv { animation: bob 3s ease-in-out infinite !important; } .medal { animation: arrive .5s var(--ease) backwards; animation-delay: calc(.3s + var(--i, 0) * .12s); }
+  @keyframes grow { from { transform: scaleY(0); } } @keyframes arrive { from { opacity: 0; transform: translateY(18px); } } @keyframes shout { 0% { opacity: 0; transform: translateX(-50%) scale(.6); } 18%, 75% { opacity: 1; transform: translateX(-50%); } 100% { opacity: 0; transform: translateX(-50%) translateY(-20px); } }
+  @keyframes bob { 50% { transform: translateY(2px); } } @keyframes trace { from { opacity: 0; } } @keyframes snow { to { transform: translate(24px, 110vh); } } @keyframes glow { from { opacity: .6; } } @keyframes cup { from { opacity: 0; transform: scale(.5); } } @keyframes fall { to { transform: translate(var(--x), 108vh) rotate(var(--r)); } } @keyframes flip { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .flake, .bit, .shout { display: none; } }
+@media (max-width: 360px) { .offer b { font-size: 17px; } .offer .price { font-size: 20px; } .hero-t { grid-template-columns: 1fr 112px; } .hero-t .main { font-size: 54px; } .gauge { width: 100px; } .t.third .big { font-size: 21px; } .t.half .big { font-size: 26px; } .six b { font-size: 19px; } table { font-size: 13px; } th + th, td + td { padding-left: 6px !important; } .dial b { font-size: 13px; } .hero-mark { font-size: 88px; } .finale h1 { font-size: 44px; } }
+@media (min-width: 700px) { body { padding: 28px 0; } #app { min-height: calc(100dvh - 56px); border-radius: 14px; border: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div id="app" class="pg-grape"></div>
+<noscript>Career Mode needs JavaScript switched on.</noscript>
+<script src="career-clubs.js"></script>
+<script src="career-county2.js"></script>
+<script src="career-county3-players.js"></script>
+<script src="career-events.js"></script>
+<script src="career-engine.js"></script>
+<script src="career-art.js"></script>
+<script src="career-scores.js"></script>
+<script>
+(() => {
+  const E = CareerEngine, { art, cup, medal } = CareerArt, app = document.getElementById('app'), $ = q => app.querySelector(q), MS = 950, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem('c190-' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('c190-' + k, JSON.stringify(v)); } catch (e) {} } };
+  const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+  const SITE = 'https://www.19-0.co.uk/career.html', nf = n => Number(n).toLocaleString('en-GB');
+  let S = null, draft = null, timer = null;
+  const load = k => { const s = store.get(k); return s && s.v === E.VERSION ? s : null; };
+  const save = () => store.set(S.daily ? 'daily' : 'save', S);
+  const dailySave = () => { const s = load('daily'); return s && s.daily === today() ? s : null; };
+  function dailySetup() { const d = today(), r = E.rng(E.hash('daily|' + d)); return { daily: d, seed: 'daily-' + d, type: E.pick(r, Object.keys(E.TYPES)), league: E.pick(r, Object.keys(E.LEAGUES)) }; }
+  const an = w => `${/^[aeiou]/.test(w) ? 'an' : 'a'} <b>${esc(w)}</b>`;
+  const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  const bat = () => S.role === 'bat', unit = (n = 2) => bat() ? (n === 1 ? 'run' : 'runs') : (n === 1 ? 'wicket' : 'wickets');
+  const best = t => bat() ? `${t.hs}${t.hsno ? '*' : ''}` : t.bb ? `${t.bb}-${t.bbr}` : '-', avg = t => (bat() ? t.runs : t.wkts) ? t.avg.toFixed(1) : '-';
+  const on = (q, f) => app.querySelectorAll(q).forEach((el, i) => el.addEventListener('click', () => f(i, el)));
+  const money = k => k >= 1000 ? `£${(k / 1000).toFixed(k % 1000 ? 2 : 0).replace(/\.?0+$/, '')}m` : `£${k}k`;
+  const foll = s => { const n = E.followers(s); return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'm' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'k' : String(n); };
+  const BRIGHT = ['sun', 'sky', 'mint', 'pink', 'tomato', 'lilac', 'orange'].map(c => `var(--${c})`);
+
+  // ── Team colours ────────────────────────────────────────────────────
+  const kit = E.teamLook;
+  const mine = () => S && S.team ? kit(S.team.tier, S.intl ? 'England' : S.team.name) : '#252535', vars = k => `--a:${k}`;
+  function draw(page, html) { clearTimeout(timer); app.className = 'pg-' + page; app.style.setProperty('--a', mine()); app.innerHTML = html; scrollTo(0, 0); focusOn($('[data-focus]')); count(app); }
+  function focusOn(h) { if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  // Numbers roll up to their value
+  function count(root) { if (calm) return; root.querySelectorAll('[data-n]').forEach(el => { const to = +el.dataset.n, d = +(el.dataset.d || 0), f = v => el.textContent = (el.dataset.p || '') + (d ? v.toFixed(d) : nf(Math.round(v))) + (el.dataset.s || ''), t0 = performance.now(); f(0); const go = t => { const x = Math.min(1, (t - t0) / 1000); f(to * (1 - Math.pow(1 - x, 4))); if (x < 1 && el.isConnected) requestAnimationFrame(go); }; requestAnimationFrame(go); }); }
+  function confetti(n = 60) { if (calm) return; setTimeout(() => { for (let i = 0; i < n; i++) { const b = document.createElement('span'); b.className = 'bit'; b.style.cssText = `left:${Math.random() * 100}%;background:${BRIGHT[i % 7]};--x:${(Math.random() - .5) * 160}px;--r:${(Math.random() - .5) * 1400}deg;animation-duration:${2 + Math.random() * 2.4}s;animation-delay:${Math.random() * .7}s`; ($('.gala') || document.body).append(b); setTimeout(() => b.remove(), 5600); } }); }
+
+  const word = (v, l) => l[v < 30 ? 0 : v < 45 ? 1 : v < 62 ? 2 : v < 78 ? 3 : 4], heat = v => v < 40 ? 'var(--tomato)' : v < 62 ? 'var(--sun)' : 'var(--mint)';
+  function state() {
+    const c = [['Form', word(S.form, ['Very poor', 'Poor', 'Steady', 'Good', 'Excellent']), S.form], ['Coach', word(S.trust, ['Losing faith', 'Unsure', 'Happy', 'Trusts you', 'Relies on you']), S.trust], ['Fitness', word(S.body, ['Breaking down', 'Struggling', 'Tired', 'Good', 'Fully fit']), S.body]];
+    return c.map(([l, w, v]) => `<div>${l}<b>${w}</b><i style="--v:${v / 100};--c:${heat(v)}"></i></div>`).join('');
+  }
+  const band = () => `<header class="band"><div class="id"><div class="who">${esc(S.name)}</div><div class="where"><i></i>${esc(E.side(S))}, age ${S.age}<br>${esc(E.tierLabel(S))}</div></div><div class="ovr"><b>${E.ovr(S)}</b><span>Overall</span></div><div class="state" id="state">${state()}</div></header>`;
+  const fxHTML = fx => fx && fx.length ? `<div class="fx">${fx.map(([k, v]) => k === 'D' || k === 'Z' ? `<span class="${k === 'Z' ? 'up' : 'down'}">${k === 'Z' ? 'On a high' : 'Distracted'} for ${v} month${v > 1 ? 's' : ''}</span>` : `<span class="${v > 0 ? 'up' : 'down'}">${k === '£' ? money(Math.abs(v)) : `${esc(k)} ${Math.abs(v)}`}</span>`).join('')}</div>` : '';
+
+  // One bar per innings, coloured by competition
+  const HUE = { lg: 'mint', cc: 'tomato', od: 'sun', t20: 'sky', test: 'orange', odi: 'mint', t20i: 'lilac', fr: 'pink' }, hue = k => `var(--${HUE[k]})`;
+  function chart(log, weights, o) {
+    const top = bat() ? 160 : 8, line = bat() ? [[50, '50'], [100, '100']] : [[5, '5']], big = bat() ? 100 : 5, val = e => bat() ? e.r : e.w, n0 = log.filter(e => e.m === -1).length, pre = n0 && Math.max(6, n0 + 1), ks = [...new Set(log.map(e => e.k))];
+    const col = m => log.filter(e => e.m === m).map((e, i) => `<u class="${val(e) >= big ? 'big ' : ''}${e.star ? 'star ' : ''}${o.fresh === m ? 'new' : ''}" style="--c:${hue(e.k)};--h:${Math.min(92, val(e) / top * 100)}%;--i:${i}"></u>`).join(''), W = pre ? [[-1, pre], ...weights.map((w, m) => [m, w])] : weights.map((w, m) => [m, w]);
+    return `<div class="chart" role="img" aria-label="Every innings this season: ${log.map(val).join(', ') || 'none yet'}"><div class="plot">${line.map(([y, l]) => `<div class="grid-l" style="bottom:${y / top * 100}%"><span>${l}</span></div>`).join('')}${W.map(([m, w]) => `<div class="col" style="flex:${w} 1 0">${col(m)}</div>`).join('')}</div>
+      <div class="axis" aria-hidden="true">${W.map(([m, w]) => `<span class="${o.now === m ? 'now' : ''}" style="flex:${w} 1 0">${m < 0 ? 'Winter' : E.MONTHS[m].slice(0, 3)}</span>`).join('')}</div><div class="key">${ks.map(k => `<span><i style="--c:${hue(k)}"></i>${esc(E.compName(S, k))}</span>`).join('') || '&nbsp;'}</div></div>`;
+  }
+  const weights = () => E.MONTHS.map((_, m) => { let n = 0; for (const k in S.sea.fx) n += S.sea.fx[k][m] * E.COMPS[k].inns; return Math.max(3.4, n + 1); });
+
+  // ── Home and setup ──────────────────────────────────────────────────
+  // The skyline on the front page is a season's chart: one bar per innings
+  const SKYLINE = [22, 41, 8, 57, 30, 74, 12, 35, 100, 26, 49, 5, 63, 38, 18, 82, 44, 10, 55, 91, 28, 36, 15, 68, 47, 96, 20, 60];
+  function home() {
+    S = null; const sv = load('save'), live = sv && sv.phase !== 'end', d = dailySetup(), ds = dailySave(), res = store.get('daily-result'), done = res && res.date === today(), ids = E.VERDICTS.map(v => v[0]), got = (store.get('endings') || []).filter(i => ids.includes(i)), top = store.get('best');
+    draw('grape', `<div class="top"><span></span><a href="/">All games</a></div><main style="padding-top:0"><div class="hero-mark">19-0</div>
+      <h1 data-focus style="margin-top:12px">Career Mode</h1><p class="lead">Start at your local club at sixteen. Pick your teams, handle the headlines and try to become the best in the world.</p>
+      <div class="sky" aria-hidden="true">${SKYLINE.map((h, i) => `<i style="--h:${h}%;--i:${i};--c:${['var(--tomato)', 'var(--sky)', 'var(--sun)', 'var(--mint)'][Math.floor(i / 7)]}"></i>`).join('')}</div>
+      <div style="display:grid;gap:9px;margin-top:16px">${live ? `<button class="cta" id="cont">Carry on: ${esc(sv.name)}, age ${sv.age}</button><button class="ghost" id="new">Start a new career</button>` : '<button class="cta" id="new">Start a career</button>'}<a class="ghost" href="/?board=career" style="color:#fff;text-decoration:none">Leaderboard</a></div>
+      <section class="block" style="margin-top:20px"><div><h2>Today's career</h2><p style="margin-top:5px">${done ? `You finished as <b>${esc(res.title)}</b> with a career score of ${nf(res.score)}. A new one starts at midnight.` : `Everyone gets the same player and the same luck. Today: ${an(E.TYPES[d.type].name.toLowerCase())} in the ${esc(E.LEAGUES[d.league].name)}. You get one go.`}</p></div>${done ? '' : `<button class="ghost" id="daily">${ds ? `Carry on with today's career, age ${ds.age}` : "Play today's career"}</button>`}</section>
+      ${top ? `<section class="block" style="margin-top:9px"><div><h2>Best career score: ${nf(top.score)}</h2><p class="soft" style="margin-top:4px">${esc(top.name)}, ${esc(top.title.toLowerCase())}</p></div></section>` : ''}<section class="block" style="margin-top:9px"><div><h2>Endings found: ${got.length} of ${ids.length}</h2>${got.length ? `<ul class="cab">${E.VERDICTS.filter(v => got.includes(v[0])).map(v => `<li>${esc(v[1])}</li>`).join('')}</ul>` : '<p class="soft" style="margin-top:4px">Finish a career to find your first.</p>'}</div></section><p class="soft" style="margin-top:18px;font-size:13px">19-0 is an unofficial fan project. Real names are only used to identify clubs, counties, leagues and players. Everything that happens in the game is made up. <a href="/about.html">About</a>, <a href="/how-to-play.html">how to play</a>, <a href="/privacy.html">privacy policy</a>.</p></main>`);
+    on('#cont', () => { S = sv; show(); });
+    on('#new', () => { if (live && !confirm(`Start again? ${sv.name}'s career will be lost.`)) return; draft = { name: store.get('name') || '', role: 'bat', type: 'middle', league: store.get('league') || 'yorkshire_north' }; setup(); });
+    on('#daily', () => { if (ds) { S = ds; show(); } else { draft = { ...d, name: store.get('name') || '' }; setup(); } });
+  }
+  function setup() {
+    const d = draft, T = E.TYPES[d.type], picks = (id, o, cur, cls = '') => `<div class="pick ${cls}" id="${id}">${o.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${esc(n)}</button>`).join('')}</div>`;
+    draw('grape', `<div class="top"><span class="mark">19-0</span><button id="back">Back</button></div><main style="padding-top:4px"><h1 data-focus style="margin-bottom:16px">${d.daily ? "Today's player" : 'Create your player'}</h1><div class="stack">
+      <div><label for="nm">Name</label><input type="text" id="nm" maxlength="18" autocomplete="off" placeholder="Sam Carter" value="${esc(d.name)}"></div>
+      ${d.daily ? `<p style="font-size:17px">You are ${an(T.name.toLowerCase())}, starting in the <b>${esc(E.LEAGUES[d.league].name)}</b>. ${esc(T.line)}</p>` : `<fieldset><legend>What do you do?</legend>${picks('role', [['bat', 'Batter'], ['bowl', 'Bowler']], d.role)}</fieldset>
+      <fieldset><legend>What type?</legend>${picks('type', Object.entries(E.TYPES).filter(([, t]) => t.role === d.role).map(([k, t]) => [k, t.name]), d.type, 'three')}<p class="soft" style="margin-top:8px">${esc(T.line)}</p></fieldset>
+      <div><label for="lg">Home league</label><select id="lg">${Object.entries(E.LEAGUES).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([k, l]) => `<option value="${k}"${k === d.league ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select><p class="soft" style="margin-top:8px">Your home county is ${esc(E.LEAGUES[d.league].county)}.</p></div>`}
+      </div><div class="push"><button class="cta" id="go">Find a club</button></div></main>`);
+    const keep = () => { d.name = $('#nm').value; if ($('#lg')) d.league = $('#lg').value; }, again = q => { keep(); const y = scrollY; setup(); scrollTo(0, y); const b = $(q); if (b) b.focus({ preventScroll: true }); };
+    on('#back', home); on('#role button', (i, el) => { d.role = el.dataset.k; d.type = d.role === 'bat' ? 'middle' : 'seamer'; again('#role [aria-pressed=true]'); }); on('#type button', (i, el) => { d.type = el.dataset.k; again('#type [aria-pressed=true]'); });
+    if ($('#lg')) $('#lg').addEventListener('change', () => again('#lg'));
+    on('#go', () => { keep(); store.set('name', d.name.trim()); if (!d.daily) store.set('league', d.league); S = E.create({ ...d, seed: d.seed || Math.random().toString(36).slice(2, 9) }); step(); });
+  }
+
+  // ── Offers ──────────────────────────────────────────────────────────
+  const RISKW = k => !k ? 'No risk, you know the place' : k < .22 ? 'Low risk' : k < .34 ? 'Some risk' : 'High risk', PLAY = p => p > .9 ? 'every game' : p > .7 ? 'most games' : 'about half', TEACH = c => c > 1.2 ? 'Excellent' : c < .95 ? 'Basic' : 'Good';
+  const offerCard = (o, name, k, line, last) => `<button class="offer" style="${vars(k)}"><span class="top2"><b>${esc(name)}</b><b class="price">${o.wage ? money(o.wage) : 'Unpaid'}</b></span><p>${esc(line)}</p><span class="facts"><span><small>Role</small>${esc(o.role)}, ${PLAY(o.play)}</span><span><small>Contract</small>${o.years} year${o.years > 1 ? 's' : ''}${o.keep ? ' left' : ''}</span><span><small>${last[0]}</small>${esc(last[1])}</span>${S.season ? `<span><small>Settling in</small>${RISKW(E.riskOf(S, o))}</span>` : ''}</span></button>`;
+  function offers() {
+    const first = !S.season, R = S.report, up = !first && S.offers.some(o => o.tier > S.team.tier);
+    draw('sky', `${first ? '<div class="top"><span class="mark">19-0</span></div>' : band()}<main><h1 data-focus>${first ? 'Choose your first club' : R.released ? 'You have been released' : up ? 'You have earned a move up' : 'Your contract is up'}</h1>
+      <p style="margin-top:8px">${first ? `All three play in the ${esc(E.LEAGUES[S.league].name)}. Better coaching improves you faster, but you will play less.` : R.released ? 'They thank you for everything you have done. These are your options.' : `${up ? `${R.tier === 1 ? 'County cricket' : 'First-team county cricket'} is a harder level. ` : ''}Pay is per year. Moving can pay off, but if you do not settle you will play badly at first.`}</p>
+      <div class="opts">${S.offers.map(o => offerCard(o, (o.stay ? 'Stay at ' : '') + E.teamLabel(o), kit(o.tier, o.name), (o.tier === 3 ? `Division ${S.div[o.name] === 1 ? 'One' : 'Two'}. ` : '') + o.pitch, ['Coaching', TEACH(o.coach)])).join('')}</div></main>`);
+    on('.offer', i => { E.chooseOffer(S, i); step(); });
+  }
+  function franchise() {
+    draw('pink', `${band()}<main><h1 data-focus>${S.fr ? 'Another team wants you' : 'Franchise offers'}</h1><p style="margin-top:8px">${S.fr ? `You are under contract with ${esc(S.fr.team)}, but other teams want you. Leaving means paying to end your deal.` : `${S.report.frDone ? `Your deal with ${esc(S.report.frDone.team)} is finished. ` : ''}Better leagues pay more and improve your ${esc(E.ATTR[S.role].p.toLowerCase())} more, but some clash with your other cricket.`} Pay is per year.</p>
+      <div class="opts">${S.frOffers.map(o => offerCard(o, (o.stay ? 'Stay: ' : '') + o.team, E.frLook(o.team), `${o.league}, ${o.when}. ${o.line}${o.fee ? ` Costs you ${money(o.fee)} to leave.` : ''}`, ['You miss', o.misses])).join('')}</div>${S.fr ? '' : '<button class="ghost" id="none" style="margin-top:12px">No franchise cricket this year</button><p class="soft" style="margin-top:8px;text-align:center">Turning them down helps your fitness and your coach\'s trust.</p>'}</main>`);
+    on('.offer', i => { E.chooseFranchise(S, i); step(); }); on('#none', () => { E.chooseFranchise(S, -1); step(); });
+  }
+  const FOCUS = { all: ['Every format', 'Tests and T20s', 'More caps, but it wears you out faster.'], red: ['Red ball only', 'Tests', 'Easier to get picked for Tests. Technique grows, power fades. Franchises pay you less.'], white: ['White ball only', 'T20s and one-day cricket', 'Easier to get picked for white-ball teams. Power grows, technique fades. Franchises pay you more.'] };
+  const focusLine = k => { const A = E.ATTR[S.role]; return FOCUS[k][2].replace(/technique/i, m => m[0] === 'T' ? A.a : A.a.toLowerCase()).replace(/power/i, m => m[0] === 'P' ? A.p : A.p.toLowerCase()); };
+  function focus() {
+    draw('mint', `${band()}<main><h1 data-focus>You are an England player. What do you want to play?</h1><p style="margin-top:8px">You can change this every winter. If you focus on one format and lose your place in it, England will drop you.</p>
+      <div class="opts">${Object.keys(FOCUS).map((k, i) => `<button class="opt" data-k="${k}" style="--c:${['var(--lilac)', 'var(--tomato)', 'var(--sky)'][i]}"><span>${FOCUS[k][0]}<small>${FOCUS[k][1]}. ${focusLine(k)}</small></span></button>`).join('')}</div></main>`);
+    on('.opt', (i, el) => { E.chooseFocus(S, el.dataset.k); step(); });
+  }
+
+  // ── The live season ─────────────────────────────────────────────────
+  const RISK = ['', 'Safe', 'Bold', 'Gamble'], NAME = { X: 'fame', F: 'form', C: 'coach', B: 'fitness', '£': 'money', '%': 'money', D: 'focus', Z: 'mood' };
+  const hints = o => { // what an option touches; signs only when the result is certain
+    const a = E.ATTR[S.role], n = x => NAME[x] || (a[x] || '').toLowerCase(), g = (o[3] || '').split(' ').filter(x => x && n(x[0]));
+    if (!o[1]) return g.map(x => x[0] === 'D' ? '−focus' : x[0] === 'Z' ? '+mood' : `${x[1]}${n(x[0])}`).join(', ').replace(/-/g, '−');
+    const names = (t, sign) => [...new Set((t || '').split(' ').filter(x => x && n(x[0]) && (x[1] === '-' ? '-' : '+') === (x[0] === 'D' ? '+' : sign)).map(x => n(x[0])))].slice(0, 3).join(', '), up = names((o[3] || '').replace(/D\d/g, ''), '+'), down = [names((o[5] || '').replace(/[DZ]\d/g, ''), '-'), /D\d/.test(o[5] || '') ? 'focus' : ''].filter(Boolean).join(', ');
+    return [up && `Could help ${up}`, down && `Could hurt ${down}`].filter(Boolean).join('. '); };
+  function live() {
+    const Q = S.sea; Q.seen = Q.seen || 0; const w = weights(), last = S.phase === 'live' ? S.hist[S.hist.length - 1] : S.hist[S.hist.length - 2];
+    draw('ink', `${band()}<main><div id="board"></div><div class="stage" id="stage" aria-live="polite"></div></main>`);
+    let shown = 0;
+    const board = (n, fresh) => {
+      const log = Q.log.filter(e => e.m < n), t = E.sum(S.role, log), rt = E.rate(S, log), end = n === 6;
+      const how = !log.length ? ['#fff', n ? 'Not picked yet' : 'About to start'] : rt >= 7.5 ? ['var(--mint)', end ? 'Very good season' : 'Flying'] : rt >= 6.7 ? ['var(--sky)', end ? 'Solid season' : 'Going well'] : rt >= 5.8 ? ['var(--sun)', end ? 'Below par' : 'A bit below par'] : ['var(--tomato)', end ? 'Poor season' : 'Struggling'];
+      $('#board').innerHTML = `<div class="tally"><div class="num"><span id="big">${nf(t.main)}</span><small>${unit(t.main)}</small></div><div><span class="pace" style="--c:${how[0]}">${how[1]}</span>${last ? `<br>Last season ${nf(last.t.main)}` : ''}</div></div>
+        <div class="trio"><div><b class="num">${avg(t)}</b><span>Average</span></div><div><b class="num">${bat() ? t.tons : t.fifers}</b><span>${bat() ? 'Hundreds' : 'Five-fors'}</span></div><div><b class="num">${log.length ? rt.toFixed(1) : '-'}</b><span>Rating</span></div></div>${chart(log, w, { fresh, now: n - 1 })}`;
+      if (!calm && t.main !== shown) { const from = shown, el = $('#big'), t0 = performance.now(), go = x => { const p = Math.min(1, (x - t0) / 700); el.textContent = nf(Math.round(from + (t.main - from) * (1 - Math.pow(1 - p, 3)))); if (p < 1 && el.isConnected) requestAnimationFrame(go); }; requestAnimationFrame(go); } shown = t.main;
+      const top = fresh === undefined ? null : log.filter(e => e.m === fresh && !e.star && (bat() ? e.r >= 100 : e.w >= 5)).sort((a, b) => bat() ? b.r - a.r : b.w - a.w)[0];
+      if (top) { const p = document.createElement('div'); p.className = 'shout'; p.textContent = bat() ? `${top.r}${top.no ? '*' : ''}!` : `${top.w} for ${top.c}!`; app.append(p); setTimeout(() => p.remove(), 1500); }
+    };
+    const lastDone = () => { const o = Q.done[Q.done.length - 1]; if (!o) { const t = [S.intl ? null : S.settle, S.fr && S.fr.settle].find(Boolean); return t ? `<div class="out ${t.k === 'well' ? 'good' : t.k === 'bad' ? 'bad' : ''} arrive"><div><b>New team: ${esc(t.team)}</b><p>${{ well: 'You feel at home already.', slow: 'It is taking you a while to settle.', bad: 'You are struggling to settle. Expect a hard start.' }[t.k]}</p></div></div>` : ''; } const c = o.sure ? '' : o.ok ? 'good' : 'bad'; return `<div class="out ${c} arrive">${o.score ? `<div class="num">${esc(o.score)}</div>` : ''}<div><b>${esc(o.title)}</b><p>${esc(o.text)}</p>${fxHTML(o.fx)}</div></div>`; };
+    const stage = h => { $('#stage').innerHTML = h; }, target = () => S.phase === 'live' ? Q.month + 1 : 6;
+    const stop = () => {
+      const ev = E.current(S), m = Q.stops[Q.at].m, k = E.eventComp(S);
+      const optsHTML = ev.opts.map(o => `<button class="opt k${o[1]}"><span>${esc(E.say(S, o[0]))}<small>${esc(hints(o))}</small></span>${o[1] ? `<span class="risk r${o[1]}"><i><u></u></i>${RISK[o[1]]}</span>` : ''}</button>`).join('');
+      const picked = i => { E.choose(S, i); save(); app.querySelectorAll('[inert]').forEach(x => x.inert = false); $('#state').innerHTML = state(); $('.ovr b').textContent = S.phase === 'live' ? E.ovr(S) : S.report.from; board(Q.seen); scrollTo(0, 0); const o = Q.done[Q.done.length - 1]; if (o && o.ok && o.score && o.good) confetti(26); play(2400); };
+      if (ev.news) {
+        const O = { tab: ['', '<b>EXCLUSIVE</b><span>Sport</span>'], tv: ['dk', '<span>BREAKING NEWS</span><span>Live</span>'], broad: ['', `<span>Cricket</span><span>${E.MONTHS[m]} ${S.year}</span>`], cable: ['dk', '<b>ALERT</b><span>Developing story</span>'], web: ['', '<b>Live</b><span>Posted 4 minutes ago</span>'], pay: ['dk', '<b>BREAKING</b><span>Cricket</span>'] }[S.ctx.outlet];
+        stage(`<div class="news ${S.ctx.outlet} ${O[0]}" role="dialog" aria-modal="true" aria-labelledby="hl"><div><div class="strap">${O[1]}</div><div class="copy"><h1 id="hl">${esc(S.ctx.head)}</h1><p>${esc(E.say(S, ev.text))}</p></div><div class="opts">${optsHTML}</div></div></div>`);
+        const hl = $('#hl'); for (let z = parseFloat(getComputedStyle(hl).fontSize); hl.scrollWidth > hl.clientWidth && z > 18;) hl.style.fontSize = (z -= 2) + 'px'; $('.band').inert = $('#board').inert = true; focusOn($('.news h1')); return on('.opt', picked);
+      }
+      stage(`<section class="scene arrive"><div class="when">${E.MONTHS[m]}${k ? `, ${esc(k === 'test' ? 'Test' : E.compName(S, k))} v ${esc(S.ctx.opps)}` : ''}</div><h1>${esc(E.say(S, ev.title))}</h1><p>${esc(E.say(S, ev.text))}</p></section><div class="opts">${optsHTML}</div>`);
+      focusOn($('.scene h1')); const b = $('.opt:last-child').getBoundingClientRect(), floor = innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--adh')) || 0); if (b.bottom > floor) scrollTo({ top: scrollY + b.bottom - floor + 18, behavior: calm ? 'auto' : 'smooth' });
+      on('.opt', picked);
+    };
+    const finish = () => { stage(`${lastDone()}<div class="push"><button class="cta" id="rep">See your season report</button></div>`); on('#rep', () => { Q.over = true; step(); }); };
+    const play = wait => {
+      if (Q.seen >= target()) { save(); return S.phase === 'live' ? stop() : finish(); }
+      stage(`${lastDone()}<div class="push"><button class="ghost" id="skip">Skip ahead</button></div>`);
+      const tick = () => { Q.seen++; board(Q.seen, Q.seen - 1); if (Q.seen >= target()) { save(); timer = setTimeout(() => S.phase === 'live' ? stop() : finish(), 650); } else timer = setTimeout(tick, MS); };
+      on('#skip', () => { clearTimeout(timer); Q.seen = target(); board(Q.seen); save(); S.phase === 'live' ? stop() : finish(); }); timer = setTimeout(tick, wait);
+    };
+    board(Q.seen); play(Q.seen ? 500 : 900);
+  }
+
+  // ── Awards night ────────────────────────────────────────────────────
+  function gala(done) {
+    const R = S.report, A = (R.awards || []).slice().sort((a, b) => ['star', 'young', 'top', 'avg'].indexOf(a.kind) - ['star', 'young', 'top', 'avg'].indexOf(b.kind)), B = R.ballon, pages = [];
+    if (A.length) pages.push(() => { const a = A[0]; confetti(70); return ['', `${cup(a.kind)}<h1 id="gh">${esc(a.t)}</h1><p class="by">${esc(a.by)}, ${R.year}</p>${A.length > 1 ? `<div class="medals">${A.slice(1).map((x, i) => `<span class="medal" style="--i:${i}">${medal()}<span>${esc(x.t)}, ${esc(x.by)}</span></span>`).join('')}</div>` : ''}`]; });
+    if (B) pages.push(() => { const win = B.rank === 1; if (win) confetti(140); return [win ? 'gold' : '', `${cup('ball')}<h1 id="gh">${win ? "You have won the Ballon B'all" : `Ballon B'all: you came ${ord(B.rank)}`}</h1><p class="by">${win ? 'The writers have voted you the best cricketer in the world.' : 'The world\'s cricket writers vote for the best player alive.'}</p><ol class="vote">${B.list.slice(0, win ? 5 : B.rank <= 10 ? 10 : 5).map((p, i, l) => `<li class="${p.me ? 'me' : ''}" style="--i:${(l.length - i) * 2}"><b class="num">${i + 1}</b>${esc(p.n)}<span>${esc(p.c)}</span></li>`).join('')}</ol>`]; });
+    const next = () => { const f = pages.shift(); if (!f) { R.shown = 1; save(); return done(); } const [cls, h] = f(); draw('ink', `<div class="gala ${cls}" role="dialog" aria-modal="true" aria-labelledby="gh"><div class="rays"></div><div class="in">${h}<button class="cta" id="clap">${pages.length ? 'And there is more' : 'See your season report'}</button></div></div>`); focusOn($('#gh')); on('#clap', next); }; next();
+  }
+
+  // ── The report ──────────────────────────────────────────────────────
+  const chip = (now, was, low) => { if (was === undefined || was === null) return ''; const x = Math.round((now - was) * 10) / 10; return x ? `<span class="d">${(x > 0) !== !!low ? '▲' : '▼'} ${Math.abs(x)} ${x > 0 ? 'more' : 'less'}</span>` : '<span class="d">Same as last year</span>'; };
+  function report() {
+    const R = S.report, t = R.t, P = R.prev; if (!R.shown && ((R.awards || []).length || R.ballon)) return gala(report);
+    const chg = R.to - R.from, bigs = bat() ? t.tons : t.fifers, rc = `var(--${R.rating >= 7.5 ? 'mint' : R.rating >= 6.7 ? 'sky' : R.rating >= 5.8 ? 'sun' : 'tomato'})`, C = 2 * Math.PI * 43, scale = v => Math.max(.05, Math.min(1, (v - 25) / 75));
+    draw('sun', `${band()}<main style="padding-top:12px" data-adspot><div><div class="tiles card">
+      <div class="t hero-t" style="--c:${rc}"><div class="l"><p>${R.year}, ${esc(R.team)}</p><h1 data-focus>${R.verdict}</h1><div class="num main" data-n="${t.main}">${nf(t.main)}</div><p>${unit(t.main)}${R.top ? `, your most in a season` : P ? `, ${nf(P.main)} last season` : ''}</p></div><div class="r"><svg class="gauge" viewBox="0 0 104 104" role="img" aria-label="Rating ${R.rating.toFixed(1)} out of 10"><circle cx="52" cy="52" r="43" fill="#0a0a0f" stroke="#2a2a42" stroke-width="8"/><circle class="arc" cx="52" cy="52" r="43" fill="none" stroke="${rc}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${calm ? C * (1 - R.rating / 10) : C}" data-to="${C * (1 - R.rating / 10)}" transform="rotate(-90 52 52)"/><text x="52" y="58" fill="#fff" text-anchor="middle">${R.rating.toFixed(1)}</text><text x="52" y="74" fill="#a0a0b8" text-anchor="middle" style="font:400 12px var(--font);letter-spacing:0">out of 10</text></svg></div></div>
+      <div class="t third c-sky"><b class="num big">${avg(t)}</b>Average<br>${chip(t.avg, P && P.avg, !bat())}</div><div class="t third c-pink"><b class="num big" data-n="${bigs}">${bigs}</b>${bat() ? 'Hundreds' : 'Five-fors'}<br>${chip(bigs, P && P.big)}</div><div class="t third c-mint"><b class="num big">${best(t)}</b>Best<br>${R.best && R.best.v ? `<span class="d">Top month: ${R.best.n.slice(0, 3)}</span>` : ''}</div>
+      ${R.won.length || (R.awards || []).length || R.ballon ? `<div class="t c-sun"><h2>${R.won.length ? 'Silverware' : 'Awards'}</h2><div class="medals">${[...(R.ballon && R.ballon.rank === 1 ? ["Ballon B'all"] : []), ...R.won, ...(R.awards || []).map(a => `${a.t}, ${a.by}`)].map((x, i) => `<span class="medal" style="--i:${i}">${medal()}<span>${esc(x)}</span></span>`).join('') || `<span class="medal">${medal()}<span>${ord(R.ballon.rank)} in the Ballon B'all</span></span>`}</div></div>` : ''}
+      <div class="t plain"><h2 style="margin-bottom:11px">How each competition went</h2>${R.comps.map(c => `<details class="ticket" style="--c:${hue(c.k)}"><summary><span><b>${esc(c.name)}</b>${esc(c.res || '')}</span><span class="num">${c.main}</span></summary><div class="more"><span><b>${bat() ? c.inns : c.apps}</b>${bat() ? 'Innings' : 'Games'}</span><span><b>${avg(c)}</b>Average</span><span><b>${bat() ? c.tons : c.fifers}</b>${bat() ? 'Hundreds' : 'Five-fors'}</span><span><b>${best(c)}</b>Best</span></div></details>`).join('')}</div>
+      <div class="t plain"><h2>${chg > 0 ? `Overall up ${chg}, to ${R.to}` : chg < 0 ? `Overall down ${-chg}, to ${R.to}` : `Overall stays at ${R.to}`}</h2><div class="grow">${R.attr.map(([n, v, c], i) => `<div><div class="tube"><i style="--c:${['var(--sun)', 'var(--sky)', 'var(--pink)'][i]};--v:${scale(calm ? v : v - c)}" data-v="${scale(v)}"></i><b class="num">${v}</b>${c ? `<em class="${c > 0 ? 'up' : 'dn'}">${c > 0 ? '+' : '−'}${Math.abs(c)}</em>` : ''}</div><span>${n}</span></div>`).join('')}</div><p style="margin-top:12px;font-size:15px">${R.why.map(esc).join(' ')}</p></div>
+      ${R.notes.length ? `<div class="t c-orange"><h2>Also this season</h2>${R.notes.map(n => `<p style="margin-top:5px">${esc(n)}</p>`).join('')}</div>` : ''}
+      <div class="t half c-lilac"><b class="num big">${money(R.earned)}</b>earned this year<br><span class="d">${S.money ? money(S.money) : 'Nothing'} in the bank</span></div><div class="t half c-tomato"><b class="num big">${foll(S)}</b>followers<br><span class="d">${R.sponsor ? `${money(R.sponsor)} from sponsors` : 'No sponsors yet'}</span></div>
+      </div></div><button class="ghost" id="hist" style="margin-top:12px">Your career so far</button></main><div class="dock"><button class="cta" id="on">${S.forced ? 'Your career is over' : S.offers ? 'See your offers' : S.intl && !S.focusSet ? 'Play for England' : S.frOffers ? 'See franchise offers' : 'On to the winter'}</button></div>`);
+    if (!calm) requestAnimationFrame(() => requestAnimationFrame(() => { app.querySelectorAll('.arc').forEach(a => a.style.strokeDashoffset = a.dataset.to); app.querySelectorAll('.tube i').forEach(a => a.style.setProperty('--v', a.dataset.v)); }));
+    on('#hist', () => history(report)); on('#on', () => { if (S.forced) return retire(); E.leaveReport(S); step(); });
+  }
+  let view = 'season';
+  const row = (t, cls = '') => `<tr class="${cls}"><td>${esc(t.name)}</td><td>${t.apps}</td><td>${nf(t.main)}</td><td>${avg(t)}</td><td>${bat() ? t.tons : t.fifers}</td><td>${best(t)}</td></tr>`;
+  const head = l => `<thead><tr><th>${l}</th><th>Gms</th><th>${bat() ? 'Runs' : 'Wkts'}</th><th>Avg</th><th>${bat() ? '100s' : '5w'}</th><th>Best</th></tr></thead>`;
+  function careerTable() {
+    if (view === 'team') return `<table>${head('Team')}<tbody>${E.breakdown(S, 'team').map(t => row(t, 'team') + (t.parts.length > 1 ? t.parts.map(p => row(p, 'part')).join('') : '')).join('')}</tbody></table>`;
+    if (view === 'format') return `<table>${head('Format')}<tbody>${E.breakdown(S, 'format').map(t => row(t)).join('')}</tbody></table>`;
+    return `<table><thead><tr><th>Season</th><th>${bat() ? 'Runs' : 'Wkts'}</th><th>Avg</th><th>Rating</th></tr></thead><tbody>${S.hist.slice().reverse().map(h => `<tr><td>${h.year} <span style="font-weight:400">${esc(h.team)}</span></td><td>${nf(h.t.main)}</td><td>${avg(h.t)}</td><td>${h.rating.toFixed(1)}</td></tr>`).join('')}</tbody></table>`;
+  }
+  const split = () => `<div class="seg" id="seg" role="group" aria-label="Show career by">${[['season', 'By season'], ['team', 'By team'], ['format', 'By format']].map(([k, l]) => `<button data-k="${k}" aria-pressed="${view === k}">${l}</button>`).join('')}</div><div id="split">${careerTable()}</div>`;
+  const wireSplit = () => on('#seg button', (i, el) => { view = el.dataset.k; app.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b === el)); $('#split').innerHTML = careerTable(); });
+  const totals = () => { const T = S.tot; return bat() ? [['Runs', nf(T.runs)], ['Average', (T.runs / Math.max(1, T.outs)).toFixed(1)], ['Hundreds', T.tons]] : [['Wickets', nf(T.wkts)], ['Average', T.wkts ? (T.conc / T.wkts).toFixed(1) : '-'], ['Five-fors', T.fifers]]; };
+  const six = a => `<div class="six">${a.map(([l, v], i) => `<div style="--c:${BRIGHT[i]}"><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+  const tallyUp = l => { const c = {}; l.forEach(h => c[h.t] = (c[h.t] || 0) + 1); return Object.entries(c).map(([k, n]) => n > 1 ? `${k} (${n})` : k); }, honours = () => tallyUp(S.honours), prizes = () => tallyUp(S.awards);
+  const shelf = l => l.length ? `<div class="medals">${l.map((x, i) => `<span class="medal" style="--i:${Math.min(i, 8)}">${medal()}<span>${esc(x)}</span></span>`).join('')}</div>` : '<p class="soft">None yet.</p>';
+  function history(back) {
+    view = 'season';
+    draw('ink', `${band()}<main><h1 data-focus style="margin-bottom:14px">Your career so far</h1><p style="margin:-6px 0 14px">Career score <b>${nf(E.score(S).total)}</b></p>${six([...totals(), ['Games', S.tot.apps], ['Test caps', S.caps.test], ['Earned', money(S.earned)]])}<div style="margin-top:18px">${split()}</div><h2 style="margin-top:22px">Trophies</h2>${shelf(honours())}<h2 style="margin-top:20px">Awards</h2>${shelf(prizes())}</main><div class="dock"><button class="cta" id="b">Back</button></div>`);
+    on('#b', back); wireSplit();
+  }
+
+  // ── One choice between seasons ──────────────────────────────────────
+  function deal() {
+    const d = E.deal0(S), cols = E.pick(E.rng(E.hash(S.seed + S.season)), [[0, 1, 5, 3], [6, 3, 1, 0], [1, 0, 3, 4], [5, 6, 0, 1]]);
+    draw('mint', `${band()}<main><h1 data-focus>${esc(d.q)}</h1><p style="margin-top:8px">${esc(d.text)} You have <b>${S.money ? money(S.money) : 'no money'}</b>.</p>
+      <div class="shelf">${d.opts.map((o, i) => `<button class="tile" style="--c:${BRIGHT[cols[i % 4]]}"${o.cost > S.money ? ' disabled' : ''}><span class="art">${art(o.art)}</span><span class="tx"><b>${esc(o.n)}</b><small>${esc(o.l)}</small><em>${o.cost ? money(o.cost) : 'Free'}</em></span></button>`).join('')}</div></main>`);
+    on('.tile', i => {
+      const R = E.chooseDeal(S, i); save(); const c = BRIGHT[cols[i % 4]];
+      draw('mint', `${band()}<main><div class="chosen" style="--c:${c}"><span class="art">${art(R.art)}</span><div class="tx"><h1 data-focus>${esc(R.name)}</h1><p>${esc(R.text)}</p>${fxHTML(R.fx)}</div></div><div class="push"><button class="cta" id="next">On to training</button></div></main>`);
+      if (R.ok && R.fx.some(f => f[0] === '£' && f[1] > 100)) confetti(60); on('#next', step);
+    });
+  }
+
+  // ── Winter ──────────────────────────────────────────────────────────
+  function winter() {
+    const A = E.ATTR[S.role], C = 2 * Math.PI * 34, L = [['a', A.a, 'Four-day cricket', 'var(--tomato)'], ['p', A.p, 'T20', 'var(--sky)'], ['n', A.n, 'Big moments', 'var(--sun)']]; let sel = null;
+    draw('ice', `${band()}<main>${calm ? '' : Array.from({ length: 16 }, (_, i) => `<i class="flake" style="left:${(i * 61) % 100}%;animation-duration:${6 + i % 5}s;animation-delay:-${(i * 1.7) % 9}s;scale:${.5 + (i % 4) * .25}"></i>`).join('')}
+      <h1 data-focus>Winter training</h1><p style="margin-top:7px">${S.body < 45 ? 'Your body needs a rest. Injuries are likely if you push on.' : S.age >= 29 ? 'Training now is mostly about holding on to what you have.' : 'Pick one thing to work on. It gets extra attention.'}</p>
+      ${S.intl ? `<h2 style="margin:16px 0 8px">England focus</h2><div class="seg" id="foc" role="group">${[['all', 'Every format'], ['red', 'Red ball'], ['white', 'White ball']].map(([k, n]) => `<button data-k="${k}" aria-pressed="${S.focus === k}">${n}</button>`).join('')}</div><p class="soft" id="focl" style="margin-top:7px">${focusLine(S.focus)}</p>` : ''}
+      <div id="train"><div class="dials">${L.map(([k, n, l, c]) => { const v = S[k] / 100; return `<button class="dial" data-k="${k}" aria-pressed="false" style="--c:${c}"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="#0a0a0f" stroke="#2a2a42" stroke-width="7"/><circle class="gain" cx="42" cy="42" r="34" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="${C * (v + .05)} ${C}" transform="rotate(-90 42 42)"/><circle class="arc2" cx="42" cy="42" r="34" fill="none" stroke="${c}" stroke-width="7" stroke-dasharray="${C * v} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="50" fill="#fff" text-anchor="middle">${Math.round(S[k])}</text></svg><b>${n}</b><small>${l}</small></button>`; }).join('')}</div>
+      <button class="rest" data-k="rest" aria-pressed="false" style="--c:var(--lilac)"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="#0a0a0f" stroke="#2a2a42" stroke-width="8"/><circle class="arc2" cx="42" cy="42" r="34" fill="none" stroke="var(--lilac)" stroke-width="8" stroke-dasharray="${C * S.body / 100} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="51" fill="#fff" text-anchor="middle">${Math.round(S.body)}</text></svg><span><b>Rest and recover</b><small>Bring your fitness back up</small></span></button></div>
+      <div class="push" style="display:grid;gap:9px"><button class="cta" id="start" disabled>Choose one to start ${S.year + 1}</button>${E.canRetire(S) ? '<button class="ghost" id="ret">Retire from cricket</button>' : ''}</div></main>`);
+    on('#train button', (i, el) => { sel = el.dataset.k; app.querySelectorAll('#train button').forEach(b => b.setAttribute('aria-pressed', b === el)); const b = $('#start'); b.disabled = false; b.textContent = `Start the ${S.year + 1} season`; });
+    on('#foc button', (i, el) => { E.chooseFocus(S, el.dataset.k); save(); app.querySelectorAll('#foc button').forEach(b => b.setAttribute('aria-pressed', b === el)); $('#focl').textContent = focusLine(S.focus); });
+    on('#start', () => { E.chooseWinter(S, sel); step(); }); on('#ret', () => { if (confirm('Retire now? This ends your career.')) retire(); });
+  }
+  function retire() { E.finish(S); const v = store.get('endings') || []; if (!v.includes(S.end.id)) { v.push(S.end.id); store.set('endings', v); S.end.isNew = true; } const top = store.get('best'); if (!top || S.end.score > top.score) { S.end.best1 = !!top; store.set('best', { score: S.end.score, name: S.name, title: S.end.title }); } store.set('scores', [{ ...E.entry(S), at: new Date().toISOString() }, ...(store.get('scores') || [])].slice(0, 30)); if (S.daily) store.set('daily-result', { date: S.daily, title: S.end.title, score: S.end.score }); step(); }
+
+  // ── The end ─────────────────────────────────────────────────────────
+  const span = () => `${S.hist[0].year} to ${S.hist[S.hist.length - 1].year}`, HOMES = { flat: 'in a city flat', cottage: 'in a country cottage', town: 'in a smart townhouse', manor: 'in a country manor', pent: 'in a glass penthouse', farm: 'on a farm with nets in the barn' };
+  const endStats = () => [...totals(), ['Test caps', S.caps.test], ['White-ball caps', S.caps.t20], ['Career score', nf(S.end.score)]];
+  function end() {
+    view = 'team'; const e = S.end, b = e.season, mo = (x, l) => x ? `<div><h2>${l}</h2><p><b>${esc(x.title)}, ${x.y}${x.score ? ` <span style="white-space:nowrap">(${esc(x.score)})</span>` : ''}.</b> ${esc(x.text)}</p></div>` : '';
+    draw('ink', `<section class="finale"><p>${esc(S.name)}, ${span()}</p><h1 data-focus>${esc(e.title)}</h1><p class="lead">${esc(e.line)}</p></section><main>${six(endStats())}
+      <h2 style="margin-top:22px">How you scored ${nf(e.score)}</h2><table><tbody>${E.score(S).parts.map(([l, n]) => `<tr><td>${esc(l)}</td><td>${nf(n)}</td></tr>`).join('')}</tbody></table>${e.best1 ? '<p class="soft" style="margin-top:8px">Your best career score yet.</p>' : ''}
+      <h2 style="margin-top:22px">Awards</h2>${shelf(prizes())}<h2 style="margin-top:20px">Trophies</h2>${shelf(honours())}<div data-adspot><div style="margin-top:22px">${split()}</div>
+      <div class="story" style="margin:22px 0 4px"><div><h2>Best season</h2><p><b>${b.year}, ${esc(b.team)}.</b> ${nf(b.t.main)} ${unit()} at ${avg(b.t)}, rated ${b.rating.toFixed(1)}.</p></div>${mo(e.best, 'Your best moment')}${mo(e.worst, 'The one that got away')}<div><h2>Money and fame</h2><p>You earned ${money(S.earned)} and finished with ${foll(S)} followers${S.own.home ? `, and you live ${HOMES[S.own.home.k]}` : ''}.${S.ballon ? ` Your best Ballon B'all finish was ${ord(S.ballon)}.` : ''}</p></div><div><h2>Afterwards</h2><p>${esc(e.after)}</p></div></div></div>
+      <div class="push" style="display:grid;gap:9px"><p class="toast" role="status" id="posted"></p><button class="cta" id="share">Share your career</button><a class="ghost" id="board" href="/?board=${S.daily ? 'daily' : 'career'}" style="color:#fff;text-decoration:none">See the leaderboard</a><button class="ghost" id="again">${S.daily ? 'Back to the start' : 'Play again'}</button><p class="toast" role="status" id="toast">${e.isNew ? 'New ending found.' : ''}</p></div></main>`);
+    if (!e.party) { e.party = 1; save(); confetti(90); } wireSplit(); on('#share', share); on('#again', home); post();
+  }
+  // Puts the score on the leaderboard for signed-in players, and says so once it is there
+  async function post() {
+    const seed = S.seed, say = t => { const el = $('#posted'); if (el && S && S.seed === seed) el.textContent = t; };
+    if (!CareerScores.signedIn()) { const b = $('#board'); b.href += '&signin=1'; b.textContent = 'Sign in to join the leaderboard'; return; }
+    await CareerScores.send(); const st = CareerScores.state(seed);
+    say(st === 'yes' ? 'Your score is on the leaderboard.' : st === 'already' ? (seed.startsWith('daily-') ? "Your first go at today's career is the one that counts." : 'Your score is on the leaderboard.') : st === 'refused' ? 'This score could not be added to the leaderboard.' : 'We could not reach the leaderboard. We will try again next time you visit.');
+  }
+  function step() { save(); show(); }
+  function show() { if (S.sea && !S.sea.over && (S.phase === 'live' || S.phase === 'report')) return live(); (({ offers, franchise, focus, deal, report, winter, end })[S.phase] || home)(); }
+
+  async function card() {
+    const F = (w, s) => `${w} ${s}px system-ui, -apple-system, sans-serif`, c = document.createElement('canvas'), W = c.width = 1080, H = c.height = 1350, x = c.getContext('2d'), e = S.end;
+    const glow = (X, Y, r, col) => { const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, col); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    x.fillStyle = '#0d0d12'; x.fillRect(0, 0, W, H); glow(W / 2, 0, 900, 'rgba(249,115,22,.38)');
+    x.font = F(900, 190); x.letterSpacing = '-10px'; const g = x.createLinearGradient(60, 0, 440, 0); g.addColorStop(0, '#f9c846'); g.addColorStop(.55, '#f97316'); g.addColorStop(1, '#e11d48'); x.fillStyle = g; x.fillText('19-0', 52, 215); x.letterSpacing = '0px';
+    x.textAlign = 'right'; x.fillStyle = '#c0c0d8'; x.font = F(700, 36); x.fillText(S.daily ? 'Daily career' : 'Career Mode', W - 60, 120); if (S.daily) x.fillText(S.daily.split('-').reverse().join('/'), W - 60, 170); x.textAlign = 'left';
+    x.font = F(500, 36); x.fillText(`${S.name}, ${E.TYPES[S.type].name.toLowerCase()}, ${span()}`, 60, 355); let z = 118; x.font = F(900, z); while (x.measureText(e.title).width > 960) x.font = F(900, --z); x.fillStyle = '#fff'; x.fillText(e.title, 56, 375 + z);
+    const cols = ['#f9c846', '#60a5fa', '#4ade80', '#f472b6', '#f87171', '#c084fc']; endStats().forEach(([l, v], i) => { const X = 60 + (i % 3) * 325, Y = 560 + Math.floor(i / 3) * 186; x.beginPath(); x.roundRect(X, Y, 310, 170, 20); x.fillStyle = '#13131f'; x.fill(); x.fillStyle = cols[i] + '1c'; x.fill(); x.strokeStyle = cols[i] + '88'; x.lineWidth = 2; x.stroke(); x.fillStyle = cols[i]; x.font = F(900, 72); x.fillText(String(v), X + 24, Y + 88); x.fillStyle = '#c0c0d8'; x.font = F(500, 29); x.fillText(l, X + 24, Y + 136); });
+    const all = [...prizes(), ...honours()].sort((a, b) => /Ballon/.test(b) - /Ballon/.test(a)); x.fillStyle = '#fff'; x.font = F(800, 36); if (all.length) x.fillText('Won along the way', 60, 1000); x.font = F(400, 33); x.fillStyle = '#c0c0d8'; all.slice(0, 4).forEach((t, i) => x.fillText(t, 60, 1054 + i * 47)); if (all.length > 4) x.fillText(`and ${all.length - 4} more`, 60, 1054 + 4 * 47);
+    x.fillStyle = '#f9c846'; x.font = F(700, 34); x.textAlign = 'right'; x.fillText('19-0.co.uk/career.html', W - 60, 1305); // Not toBlob: Chrome can leave it waiting forever on a page with nothing moving (reduced motion)
+    return new Blob([Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]), ch => ch.charCodeAt(0))], { type: 'image/png' });
+  }
+  async function share() {
+    const say = t => { const el = $('#toast'); if (el) el.textContent = t; }, e = S.end, text = `${S.daily ? "Today's 19-0 career" : 'My 19-0 career'}: ${e.title}. ${totals().map(([l, v]) => `${v} ${l.toLowerCase()}`).join(', ')}. Career score ${nf(e.score)}.`;
+    try {
+      const blob = await card(), file = new File([blob], '19-0-career.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `${text} ${SITE}` }); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      await navigator.clipboard.writeText(`${text} ${SITE}`).then(() => say('Picture saved, and the words are copied.'), () => say('Picture saved.'));
+    } catch (err) { if (err.name !== 'AbortError') say('That did not work. Take a screenshot instead.'); }
+  }
+  home();
+  // The front page links straight to a game: #carry, #new or #daily
+  const want = { '#carry': '#cont', '#new': '#new', '#daily': '#daily' }[location.hash];
+  if (location.hash) window.history.replaceState(null, '', location.pathname);
+  if (want && $(want)) $(want).click();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Vercel serves this folder as the website, and a deploy from the command line
+# uploads everything on disk, git-ignored files included. So this blocks
+# everything, then lets through only the site's own files. When the site gains
+# a new file, add a "!/name" line for it or it won't deploy.
+/*
+!/index.html
+!/about.html
+!/faq.html
+!/how-to-play.html
+!/partners.html
+!/privacy.html
+!/strategy-guide.html
+!/static.css
+!/t20-players.js
+!/test-players.js
+!/wc-players.js
+!/career-clubs.js
+!/career-county2.js
+!/career.html
+!/career-county3-players.js
+!/career-events.js
+!/career-engine.js
+!/career-art.js
+!/career-scores.js
+!/ads.js
+!/archivo.woff2
+!/manifest.json
+!/robots.txt
+!/sitemap.xml
+!/vercel.json
+!/favicon.ico
+!/favicon.svg
+!/favicon-96x96.png
+!/apple-touch-icon.png
+!/web-app-manifest-192x192.png
+!/web-app-manifest-512x512.png
+!/og-image.png
+!/banner-sale.png
+!/oddballs-bg.png
+!/oddballs-white.png

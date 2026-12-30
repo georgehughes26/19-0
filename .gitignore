@@ -6,3 +6,18 @@ node_modules/
 # Contains real user PII (emails) — never commit exports of these
 *emails*.csv
 *emails*.txt
+
+# Cricsheet raw data (4GB), never deployed
+all_male_json/
+
+# Supabase CLI cache
+supabase/.temp/
+
+# Local design-review screenshots
+.impeccable/review/
+
+# Installed packages (npm install recreates them)
+node_modules/
+
+# Vercel CLI project link
+.vercel/

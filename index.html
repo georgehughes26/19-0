@@ -2,9 +2,10 @@
 <html lang="en-GB">
 
 <head>
-  <!-- Mediavine ads paused — to restore, put the Universal Script Wrapper back here
-       (as early in <head> as possible, not gated behind the cookie-consent logic below):
-       <script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.scriptwrapper.com/tags/db33b470-04cc-4fc0-a12f-05a0891073ea.js"></script> -->
+  <!-- Mediavine ads. ads.js first: it holds the settings the wrapper reads. Keep both early in <head>
+       and not behind our own cookie choice, because Mediavine asks for its own consent. -->
+  <script src="ads.js"></script>
+  <script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.scriptwrapper.com/tags/db33b470-04cc-4fc0-a12f-05a0891073ea.js"></script>
   <meta name='impact-site-verification' value='04456982-13b0-478c-a782-0b5758d84269'>
   <!-- Google Analytics — loads only after cookie consent. -->
   <script>
@@ -52,8 +53,8 @@
 
   <!-- ── PRIMARY META ─────────────────────────────────────────────────────── -->
   <title>19-0</title>
-  <meta name="description" content="Cricket Management and Simulation Game">
-  <meta name="keywords" content="cricket management game, T20 Blast, county cricket, cricket draft, cricket simulator, T20 cricket game, Vitality Blast, Test cricket, WTC, cricket fantasy, 19-0 game">
+  <meta name="description" content="Free cricket games. Take one player from club cricket to England in Career Mode, or draft an all-time XI and try to go unbeaten in the T20 Blast, Test cricket or the World Cup.">
+  <meta name="keywords" content="cricket career mode, cricket career game, cricket management game, T20 Blast, county cricket, cricket draft, cricket simulator, T20 cricket game, Vitality Blast, Test cricket, WTC, cricket fantasy, 19-0 game">
   <meta name="author" content="19-0">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.19-0.co.uk/">
@@ -62,10 +63,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.19-0.co.uk/">
   <meta property="og:title" content="19-0">
-  <meta property="og:description" content="Cricket Management and Simulation Game">
-  <meta property="og:image" content="https://www.19-0.co.uk/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:description" content="Free cricket games. Take one player from club cricket to England in Career Mode, or draft an all-time XI and try to go unbeaten in the T20 Blast, Test cricket or the World Cup.">
+  <meta property="og:image" content="https://www.19-0.co.uk/og-image.png?v=3">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="19-0, the free cricket draft and career game">
   <meta property="og:site_name" content="19-0">
   <meta property="og:locale" content="en_GB">
 
@@ -73,8 +76,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.19-0.co.uk/">
   <meta name="twitter:title" content="19-0">
-  <meta name="twitter:description" content="Cricket Management and Simulation Game">
-  <meta name="twitter:image" content="https://www.19-0.co.uk/og-image.png">
+  <meta name="twitter:description" content="Free cricket games. Take one player from club cricket to England in Career Mode, or draft an all-time XI and try to go unbeaten in the T20 Blast, Test cricket or the World Cup.">
+  <meta name="twitter:image" content="https://www.19-0.co.uk/og-image.png?v=3">
+  <meta name="twitter:image:alt" content="19-0, the free cricket draft and career game">
 
   <!-- ── ICONS ────────────────────────────────────────────────────────────── -->
   <!-- Favicons -->
@@ -98,7 +102,7 @@
     "@type": "WebApplication",
     "name": "19-0",
     "url": "https://www.19-0.co.uk/",
-    "description": "Cricket Management and Simulation Game",
+    "description": "Free cricket games. Take one player from club cricket to England in Career Mode, or draft an all-time XI and try to go unbeaten in the T20 Blast, Test cricket or the World Cup.",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript",
@@ -179,16 +183,6 @@
     }
     .btn-cookie-decline:hover { color: #9090a8; border-color: #363650 }
 
-    /* FOOTER */
-    .site-footer {
-      width: 100%; max-width: 480px;
-      text-align: center; padding: 28px 0 80px;
-      border-top: 1px solid #1a1a22; margin-top: 40px
-    }
-    .site-footer p { font-size: 11px; color: #4a4a60; line-height: 1.8 }
-    .site-footer a { color: #606080; text-decoration: underline; cursor: pointer }
-    .site-footer a:hover { color: #9090a8 }
-
     body {
       background: #0f0f13;
       min-height: 100vh;
@@ -214,14 +208,6 @@
     }
 
     /* HOME */
-    .home-badge {
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: #9090a8;
-      margin-bottom: 20px;
-      text-transform: uppercase
-    }
-
     .home-hero {
       font-size: 86px;
       font-weight: 800;
@@ -1793,30 +1779,6 @@
       .ovh-perfect::after { animation: none !important }
     }
 
-    /* Leaderboard podium — rank 1 gets the one gold "hero" treatment (Floodlight Rule) */
-    .lb-podium-1 {
-      background: linear-gradient(160deg, #2a1c06, #1a1000 55%, #14141a);
-      border: 1px solid #d4af37;
-      border-radius: 14px;
-      padding: 22px 12px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .lb-podium-1::after {
-      content: '';
-      position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
-      background: linear-gradient(115deg, transparent 0%, rgba(255,224,140,.3) 45%, transparent 90%);
-      transform: skewX(-20deg);
-      animation: mvp-sweep 3.5s ease-in-out infinite;
-      animation-delay: 1s;
-      pointer-events: none
-    }
-    .lb-podium-me { outline: 2px solid #4040a0 }
-    @media (prefers-reduced-motion: reduce) {
-      .lb-podium-1::after { animation: none !important }
-    }
-
     .ov-icon {
       font-size: 48px;
       margin-bottom: 10px;
@@ -3352,10 +3314,6 @@
       border-radius: 8px; border: 1px solid #252530; cursor: pointer;
       letter-spacing: 0.5px; transition: background .15s, color .15s, border-color .15s
     }
-    /* Four leaderboard modes share one row at phone width — tighter tracking and
-       side padding keep "Career Mode" on one line beside "Test Cricket". */
-    .lb-mode-tabs .stats-tab { letter-spacing: 0; padding-left: 4px; padding-right: 4px; white-space: nowrap }
-    @media (max-width: 359px) { .lb-mode-tabs .stats-tab { white-space: normal } }
     .stats-tab-active   { background: #1e1e2e; color: #fff; border-color: #3a3a50 }
     .stats-tab-inactive { background: transparent; color: #9090a8; border-color: #1a1a24 }
     .stats-tab-inactive:hover { color: #c0c0d8; border-color: #252535 }
@@ -3721,39 +3679,9 @@
       0%, 100% { box-shadow: 0 0 0 rgba(249,200,70,0); }
       50% { box-shadow: 0 0 20px rgba(249,200,70,.4); }
     }
-    #s-home .home-badge,
-    #s-home .auth-bar,
-    #s-home .home-sub,
-    #s-home #team-name-input,
-    #s-home .home-stats {
-      animation: home-in .5s var(--ease-out-strong) both;
-    }
-    #s-home .home-badge  { animation-delay: 0ms;   }
-    #s-home .auth-bar     { animation-delay: 20ms;  }
-    #s-home .home-sub     { animation-delay: 110ms; }
-    #s-home #team-name-input { animation-delay: 260ms; }
-    #s-home .home-stats   { animation-delay: 360ms; }
-
-    #s-home .home-hero {
-      background-size: 200% auto;
-      animation: home-pop .55s var(--ease-pop) both, hero-shimmer 6s ease-in-out .65s infinite;
-    }
-    #s-home .btn-start {
-      animation: home-in .5s var(--ease-out-strong) .3s both, cta-breathe 3.2s ease-in-out 1.3s infinite;
-    }
-    #s-home .mode-btn {
-      animation: home-in .45s var(--ease-out-strong) both;
-    }
-    #s-home .mode-selector .mode-btn:nth-child(1) { animation-delay: 140ms; }
-    #s-home .mode-selector .mode-btn:nth-child(2) { animation-delay: 190ms; }
-    #s-home .mode-selector .mode-btn:nth-child(3) { animation-delay: 240ms; }
-    #s-home .setting-panel {
-      animation: home-in .4s var(--ease-out-strong) both;
-    }
-    #s-home .setting-panel:nth-child(1) { animation-delay: 210ms; }
-    #s-home .setting-panel:nth-child(2) { animation-delay: 250ms; }
-    #s-home .setting-panel:nth-child(3) { animation-delay: 290ms; }
-    #s-home .setting-panel:nth-child(4) { animation-delay: 330ms; }
+    #s-home .hm-top, #s-home .hm-carry, #s-home .hm-career, #s-home .hm-draft { animation: home-in .45s var(--ease-out-strong) both; }
+    #s-home .hm-career { animation-delay: 60ms; }
+    #s-home .hm-draft { animation-delay: 120ms; }
 
     /* Partners page — ad-format mockup cards feel tappable, like real in-game UI */
     .partner-card {
@@ -3770,66 +3698,201 @@
       .ov-header .ov-icon, .mvp-shine::after, .chip-boost, .rating-boost { animation: none !important; }
       .partner-card { transition: none !important; }
       .bar-fill { transition: none !important; }
-      #s-home .home-badge, #s-home .auth-bar, #s-home .home-sub, #s-home #team-name-input,
-      #s-home .home-stats, #s-home .home-hero, #s-home .btn-start, #s-home .mode-btn, #s-home .setting-panel {
+      #s-home .hm-top, #s-home .hm-carry, #s-home .hm-career, #s-home .hm-draft {
         animation: none !important;
       }
     }
+
+    /* ── Home and mode screens ──────────────────────────────────────────
+       Home only asks which game to play. Settings live on #s-mode. --m is the mode's colour. */
+    .m-t20, #s-mode { --m: #60a5fa; } .m-test, #s-mode[data-mode=test] { --m: #f87171; } .m-wc, #s-mode[data-mode=wc] { --m: #c084fc; }
+    .hm-art { display: block; fill: none; stroke: var(--m); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    #s-home, #s-mode { text-align: left; align-items: stretch; gap: 16px; margin-top: -22px; }
+    #s-home h2, .md-title { margin: 0; color: #fff; font-weight: 900; letter-spacing: -.035em; line-height: 1.05; }
+    #s-home button, #s-home a, #s-mode button { font-family: inherit; }
+    #s-home :focus-visible, #s-mode :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .md-title:focus { outline: none; }
+
+    .nw { white-space: nowrap; }
+    .hm-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .hm-top .home-hero { font-size: 40px; font-weight: 900; letter-spacing: -.05em; margin: 0; padding-right: 3px; }
+    .hm-top .auth-bar { display: contents; }
+    .hm-top button { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #2f2f45; background: #111118; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .hm-top button:hover, .hm-carry > *:hover { border-color: #5a5a7a; }
+    .hm-user { min-width: 0; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 800; } .hm-user i { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #4ade80; vertical-align: 2px; }
+    .hm-top nav { flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; } .hm-top nav button { padding: 0 4px; color: #d0d0e2; }
+
+    .hm-carry { display: grid; gap: 8px; } .hm-carry:empty { display: none; }
+    .hm-carry > * { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 60px; padding: 10px 15px; border: 1px solid #2f2f45; border-radius: 12px; background: #13131f; color: #fff; text-align: left; text-decoration: none; cursor: pointer; }
+    .hm-carry span { min-width: 0; } .hm-carry b { display: block; font-size: 16px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .hm-carry small { display: block; margin-top: 2px; font-size: 14px; color: #c0c0d8; } .hm-carry svg { flex: none; color: #c0c0d8; }
+
+    .hm-career { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #f9c84699; border-radius: 14px; background: #f9c84614; }
+    .hm-ladder { display: block; width: 100%; height: auto; } .hm-career h2 { font-size: 31px; margin-top: 2px; } .hm-career p { margin: -4px 0 0; font-size: 16px; line-height: 1.4; color: #d6d6e6; }
+    .hm-cta, .hm-ghost { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 10px; border-radius: 10px; text-align: center; text-decoration: none; }
+    .hm-cta { background: linear-gradient(135deg, #f9c846, #f97316); color: #0f0f13; font-size: 17px; font-weight: 900; } .hm-cta:hover { filter: brightness(1.07); }
+    .hm-ghost { border: 1px solid #55556f; color: #fff; font-size: 15px; font-weight: 700; } .hm-ghost:hover { background: #ffffff0f; }
+
+    .hm-draft h2 { font-size: 21px; } .hm-draft > p { margin: 3px 0 11px; font-size: 14px; color: #c0c0d8; }
+    .hm-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .hm-tile { display: flex; flex-direction: column; gap: 7px; padding: 12px 10px 13px; border: 1px solid color-mix(in srgb, var(--m) 60%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--m) 14%, #0d0d12); color: #fff; text-align: left; cursor: pointer; transition: background-color .2s, border-color .2s; }
+    .hm-tile:hover { border-color: var(--m); background: color-mix(in srgb, var(--m) 22%, #0d0d12); }
+    .hm-tile .hm-art { width: 64px; height: 64px; margin: 0 auto; } .hm-tile b { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2; } .hm-tile small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.3; color: #d0d0e2; }
+    .hm-more, .hm-foot { margin-top: 12px; } #s-home .hm-more h2, #s-home .hm-foot h2 { font-size: 21px; }
+    .hm-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
+    .hm-links .hm-tile { flex-direction: row; align-items: center; gap: 10px; min-height: 68px; padding: 10px; text-decoration: none; } .hm-links .hm-art { flex: none; width: 34px; height: 34px; margin: 0; stroke-width: 5; } .hm-links .hm-tile span { min-width: 0; } .hm-links .hm-tile b { font-size: 15px; }
+    .hm-foot p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #c0c0d8; } .hm-foot p.hm-small { margin-top: 12px; font-size: 13px; color: #9a9ab4; }
+    .hm-foot nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .hm-foot nav > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #2f2f45; border-radius: 8px; background: #111118; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; } .hm-foot nav > *:hover { border-color: #5a5a7a; }
+    @media (max-width: 359px) { .hm-tile { padding-inline: 8px; } .hm-tile b { font-size: 14px; } .hm-links .hm-tile { gap: 8px; padding: 9px 8px; } .hm-links .hm-tile b { font-size: 14px; } .hm-links .hm-art { width: 26px; height: 26px; } }
+
+    .md-top button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .md-art { display: flex; justify-content: center; padding: 14px; border: 1px solid color-mix(in srgb, var(--m) 60%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--m) 12%, #0d0d12); } .md-art .hm-art { width: 120px; height: 120px; stroke-width: 2; }
+    .md-title { font-size: 38px; }
+    #s-mode .home-sub { margin: -8px 0 18px; max-width: none; font-size: 16px; line-height: 1.45; color: #d6d6e6; text-align: left; }
+    #s-mode .btn-start { width: 100%; min-height: 56px; padding: 0 16px; border-radius: 10px; font-size: 18px; font-weight: 900; }
+    .md-h { margin: 28px 0 10px; font-size: 19px; font-weight: 900; letter-spacing: -.02em; color: #fff; }
+    #s-mode .setting-label { font-size: 15px; } #s-mode .setting-desc { font-size: 13px; color: #a8a8c0; } #s-mode .sopt { min-height: 44px; font-size: 14px; color: #b4b4cc; }
+    #s-mode .sopt-green.on { color: #4ade80; } #s-mode .sopt-amber.on { color: #fbbf24; } #s-mode .sopt-red.on { color: #f87171; } #s-mode .sopt-neutral.on { color: #60a5fa; }
+
+    /* Wide screens: the career on the left, the draft modes down the right */
+    @media (min-width: 900px) {
+      #s-home { max-width: 940px; display: none; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; } #s-home.on { display: grid; }
+      #s-home > * { grid-column: 1 / -1; } #s-home > .hm-career { grid-column: 1; padding: 24px; } #s-home > .hm-draft { grid-column: 2; display: flex; flex-direction: column; }
+      .hm-carry { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } .hm-top nav { flex: none; order: 1; width: 330px; } .hm-user { margin-left: auto; max-width: 300px; } .hm-user + nav { order: 2; }
+      .hm-draft h2 { font-size: 31px; } .hm-draft > p { font-size: 16px; } .hm-tiles { flex: 1; grid-template-columns: 1fr; gap: 12px; } .hm-tile { flex-direction: row; align-items: center; gap: 20px; padding: 14px 20px; } .hm-tile .hm-art { width: 84px; height: 84px; margin: 0; } .hm-tile b { font-size: 22px; } .hm-tile small { font-size: 15px; }
+      .hm-links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .hm-links .hm-tile { padding: 14px 16px; gap: 14px; } .hm-links .hm-tile .hm-art { width: 40px; height: 40px; } .hm-links .hm-tile b { font-size: 17px; } .hm-links .hm-tile small { font-size: 14px; } .hm-foot > p { max-width: 760px; }
+    }
+
+    /* ── Leaderboard and stats ──────────────────────────────────────────
+       Same parts on both screens. --m is the game's colour. */
+    #s-leaderboard, #s-stats { --m: #f9c846; text-align: left; align-items: stretch; gap: 14px; margin-top: -22px; }
+    #s-leaderboard button, #s-stats button { font-family: inherit; } #s-leaderboard :focus-visible, #s-stats :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .bd-top { display: flex; justify-content: space-between; } .bd-top button:last-child { padding: 0 16px; border: 1px solid #2f2f45; border-radius: 8px; background: #111118; font-size: 14px; } .bd-top button:last-child:hover { border-color: #5a5a7a; }
+    .bd-user { margin: -8px 0 0; font-size: 16px; color: #d6d6e6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bd-games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .bd-games button { display: flex; flex-direction: column; align-items: center; gap: 5px; min-height: 76px; padding: 10px 2px 9px; border: 1px solid #2f2f45; border-radius: 12px; background: #13131f; color: #d0d0e2; font-size: 13px; font-weight: 700; cursor: pointer; transition: background-color .2s, border-color .2s; }
+    .bd-games .hm-art { width: 34px; height: 34px; stroke-width: 5; opacity: .75; } .bd-games button:hover { border-color: var(--m); }
+    .bd-games [aria-pressed=true] { border-color: var(--m); background: color-mix(in srgb, var(--m) 20%, #0d0d12); color: #fff; } .bd-games [aria-pressed=true] .hm-art { opacity: 1; }
+    .bd-periods { display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; border: 1px solid #2f2f45; border-radius: 10px; background: #13131f; }
+    .bd-periods button { min-height: 44px; padding: 0 2px; border: 0; border-radius: 7px; background: none; color: #c0c0d8; font-size: 14px; font-weight: 700; cursor: pointer; } .bd-periods button:hover { color: #fff; } .bd-periods [aria-pressed=true] { background: #33334d; color: #fff; }
+
+    .bd-hero { position: relative; overflow: hidden; padding: 16px 18px 17px; border: 1px solid color-mix(in srgb, var(--m) 60%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--m) 12%, #0d0d12); }
+    .bd-hero p { margin: 0; font-size: 15px; line-height: 1.4; color: #d6d6e6; } .bd-hero strong { display: block; margin: 3px 0 7px; font-size: 50px; font-weight: 900; line-height: 1; letter-spacing: -.045em; color: var(--m); font-variant-numeric: tabular-nums; } .bd-hero strong small { font-size: 17px; letter-spacing: 0; }
+    .bd-hero h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 2px; font-size: 21px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2; color: #fff; }
+    .bd-first .hm-art { position: absolute; top: 12px; right: 12px; width: 84px; height: 84px; stroke-width: 2.4; }
+    .bd-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #lb-panel em { flex: none; padding: 1px 8px; border-radius: 5px; background: var(--m); color: #0f0f13; font-size: 13px; font-style: normal; font-weight: 800; letter-spacing: 0; }
+
+    .bd-list { list-style: none; margin: 14px 0 0; padding: 0 14px; border: 1px solid #2a2a40; border-radius: 14px; background: #13131f; } .md-h + .bd-list { margin-top: 0; }
+    .bd-list li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 9px 0; } .bd-list li + li { border-top: 1px solid #242438; }
+    .bd-list li.me { margin: 0 -14px; padding: 9px 14px; background: color-mix(in srgb, var(--m) 16%, #13131f); } .bd-list li.me:first-child { border-radius: 13px 13px 0 0; } .bd-list li.me:last-child { border-radius: 0 0 13px 13px; } .bd-list li.me:only-child { border-radius: 13px; }
+    .bd-rank { flex: none; min-width: 25px; font-size: 15px; font-weight: 700; color: #a8a8c0; font-variant-numeric: tabular-nums; }
+    .bd-main { flex: 1; min-width: 0; overflow-wrap: anywhere; } .bd-main b { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; line-height: 1.3; color: #fff; } .bd-main small { display: block; margin-top: 1px; font-size: 13px; line-height: 1.35; color: #b4b4cc; }
+    .bd-val { flex: none; font-size: 17px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; } .bd-list .won b { color: #f9c846; }
+    #s-stats .bd-val { color: #d6d6e6; font-size: 16px; }
+
+    .bd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 9px; margin-top: 12px; }
+    .bd-tiles div { padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--c) 10%, #0d0d12); } .bd-tiles b { display: block; font-size: 30px; font-weight: 900; line-height: 1.1; letter-spacing: -.035em; color: var(--c); font-variant-numeric: tabular-nums; } .bd-tiles small { font-size: 14px; color: #d0d0e2; }
+    .bd-bars { list-style: none; display: grid; gap: 14px; margin: 0; padding: 0; } .bd-bars li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 15px; color: #e0e0ee; } .bd-bars b { font-weight: 700; color: #b4b4cc; }
+    .bd-bars i { grid-column: 1 / -1; height: 8px; border-radius: 4px; overflow: hidden; background: #242438; } .bd-bars u { display: block; height: 100%; border-radius: 4px; background: var(--m); }
+    .bd-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; } .bd-chips li { padding: 6px 12px; border: 1px solid #f9c84666; border-radius: 8px; background: #f9c84614; font-size: 14px; font-weight: 600; color: #fff; }
+    .bd-note { padding: 22px 16px; text-align: center; } .bd-note p { margin: 0; font-size: 16px; line-height: 1.45; color: #d6d6e6; } .bd-note > :not(p) { width: 100%; max-width: 280px; margin: 14px auto 0; box-sizing: border-box; border-width: 0; cursor: pointer; } .bd-note .hm-ghost { border: 1px solid #55556f; background: none; }
+    @media (max-width: 359px) { .bd-tiles b { font-size: 25px; } .bd-first .hm-art { display: none; } .bd-games button { padding-inline: 0; letter-spacing: -.03em; } }
+    .bd-how { margin: 14px 2px 0; font-size: 14px; line-height: 1.45; color: #b4b4cc; }
+    @media (min-width: 700px) { #s-leaderboard, #s-stats { max-width: 620px; } .bd-games .hm-art { width: 42px; height: 42px; } .bd-games button { font-size: 15px; } #s-stats .bd-tiles { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } .bd-first .hm-art { width: 108px; height: 108px; right: 18px; } }
 
   </style>
 </head>
 
 <body>
 
-  <!-- Static crawlable nav — the real footer with these same links is built by JS further
-       down and appended on DOMContentLoaded, which not every crawler (Bing, link-preview
-       bots) executes. This duplicate stays out of the accessibility tree since the real,
-       visible footer nav already covers screen reader users. -->
-  <nav aria-hidden="true" style="display:none">
-    <a href="about.html">About</a>
-    <a href="how-to-play.html">How to Play</a>
-    <a href="faq.html">FAQ</a>
-    <a href="strategy-guide.html">Strategy Guide</a>
-    <a href="privacy.html">Privacy policy</a>
-  </nav>
-
   <!-- HOME -->
   <div id="s-home" class="screen on">
-    <div class="home-badge" id="home-badge">T20 Blast · Draft Simulator</div>
-    <div class="auth-bar" id="auth-bar"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="art-ladder" viewBox="0 0 350 192">
+        <g fill="#13131f"><rect x="10" y="146" width="106" height="64" rx="6"/><rect x="122" y="108" width="106" height="102" rx="6"/><rect x="234" y="68" width="106" height="142" rx="6"/></g>
+        <g stroke-width="2"><rect x="10" y="146" width="106" height="64" rx="6" fill="#4ade80" fill-opacity=".13" stroke="#4ade80"/><path d="M55 146v-26M63 146v-26M71 146v-26" stroke="#4ade80"/>
+        <rect x="122" y="108" width="106" height="102" rx="6" fill="#60a5fa" fill-opacity=".13" stroke="#60a5fa"/><path d="M167 108V82M175 108V82M183 108V82" stroke="#60a5fa"/>
+        <rect x="234" y="68" width="106" height="142" rx="6" fill="#f9c846" fill-opacity=".13" stroke="#f9c846"/><path d="M279 68V42M287 68V42M295 68V42" stroke="#f9c846"/></g>
+        <g fill="#fff" stroke="none" font-size="16" font-weight="800" text-anchor="middle"><text x="63" y="173">Club</text><text x="175" y="135">County</text><text x="287" y="95">England</text></g>
+        <path d="M20 108C60 70 92 74 116 92C146 40 196 34 224 56C246 14 282 6 306 14" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round" opacity=".75"/><circle cx="318" cy="16" r="8" fill="#0d0d12" stroke="#fff" stroke-width="2"/>
+      </symbol>
+      <symbol id="art-career" viewBox="0 0 100 100"><path d="M12 86V66h25v20zM37 86V48h25v38zM62 86V30h25v56z" fill="#13131f"/><path d="M14 46C26 26 42 24 54 28M54 28l-9-7M54 28l-9 6" opacity=".6"/></symbol>
+      <symbol id="art-t20" viewBox="0 0 100 100"><circle cx="60" cy="42" r="26" fill="#13131f"/><path d="M46 21c9 11 13 26 11 46M53 17c10 12 14 28 12 50" stroke-dasharray="5 4"/><path d="M31 60L10 81M42 70L25 88M25 47L8 62" opacity=".6"/></symbol>
+      <symbol id="art-test" viewBox="0 0 100 100"><path d="M32 88V30M50 88V30M68 88V30M30 24h18M52 24h18"/><path d="M14 88h72" opacity=".6"/><circle cx="82" cy="70" r="9" fill="#13131f"/><path d="M78 63c4 4 5 9 3 15"/></symbol>
+      <symbol id="art-wc" viewBox="0 0 100 100"><path d="M30 16h40v22c0 14-8 24-20 24S30 52 30 38z" fill="#13131f"/><path d="M30 22H16c0 16 6 24 16 25M70 22h14c0 16-6 24-16 25M50 62v14M36 86h28M41 76h18v10H41z"/></symbol>
+    </svg>
 
-    <h1 class="home-hero">19-0<span class="sr-only"> — Free Cricket Draft &amp; Simulation Game</span></h1>
+    <header class="hm-top">
+      <h1 class="home-hero">19-0<span class="sr-only">: free cricket draft and career game</span></h1>
+      <div class="auth-bar" id="auth-bar"></div>
+    </header>
 
-    <!-- Mode selector -->
-    <div class="mode-selector">
-      <button class="mode-btn active" id="mode-btn-t20" onclick="selectMode('t20')">
-        <span class="mode-icon">⚡</span>
-        <span class="mode-label">T20 Blast</span>
-      </button>
-      <button class="mode-btn" id="mode-btn-test" onclick="selectMode('test')">
-        <span class="mode-icon">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
-        <span class="mode-label">Test Cricket</span>
-      </button>
-      <button class="mode-btn" id="mode-btn-wc" onclick="selectMode('wc')" style="display:none">
-        <span class="mode-beta-badge">NEW</span>
-        <span class="mode-icon">🏆</span>
-        <span class="mode-label">World Cup</span>
-      </button>
-    </div>
+    <!-- Saved games, filled by renderCarry(). Empty and hidden when there are none. -->
+    <div class="hm-carry" id="hm-carry"></div>
 
-    <button id="career-dev-entry-btn" onclick="enterCareerMode()" style="display:block;width:100%;margin-bottom:20px;padding:12px;background:#1a1400;border:1px solid #f9c846;border-radius:10px;color:#f9c846;font-size:13px;font-weight:700;cursor:pointer">⚡ Career Mode (Beta)</button>
-    <button id="career-dev-county2-btn" onclick="enterCareerModeDevCounty2()" style="display:none;width:100%;margin-bottom:20px;padding:12px;background:#1a1400;border:1px solid #f9c846;border-radius:10px;color:#f9c846;font-size:13px;font-weight:700;cursor:pointer">⚡ Skip to County 2 (Dev)</button>
+    <section class="hm-career">
+      <svg class="hm-ladder" viewBox="0 0 350 192" aria-hidden="true"><use href="#art-ladder"/></svg>
+      <h2>Career Mode</h2>
+      <p>Start at your local club at sixteen. Make the big calls. Try to play for England.</p>
+      <a class="hm-cta" href="/career.html#new">Start a career</a>
+      <a class="hm-ghost" id="hm-daily" href="/career.html#daily">Play today's career</a>
+    </section>
+
+    <section class="hm-draft">
+      <h2>Draft a team</h2>
+      <p>Pick an all-time XI and play the season.</p>
+      <div class="hm-tiles">
+        <button class="hm-tile m-t20" id="mode-btn-t20" onclick="selectMode('t20')"><svg class="hm-art" aria-hidden="true"><use href="#art-t20"/></svg><span><b>T20 Blast</b><small>Try to go <span class="nw">19-0</span></small></span></button>
+        <button class="hm-tile m-test" id="mode-btn-test" onclick="selectMode('test')"><svg class="hm-art" aria-hidden="true"><use href="#art-test"/></svg><span><b>Test Cricket</b><small>Try to go <span class="nw">21-0</span></small></span></button>
+        <button class="hm-tile m-wc" id="mode-btn-wc" onclick="selectMode('wc')"><svg class="hm-art" aria-hidden="true"><use href="#art-wc"/></svg><span><b>World Cup</b><small>Try to go <span class="nw">11-0</span></small></span></button>
+      </div>
+    </section>
+
+    <section class="hm-more">
+      <h2>More from 19-0</h2>
+      <div class="hm-links">
+        <a class="hm-tile" style="--m:#67e8f9" href="https://x.com/19_0app" target="_blank" rel="noopener"><svg class="hm-art" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 22l52 56M76 22L24 78"/></svg><span><b>Follow on X</b><small>@19_0app</small></span></a>
+        <a class="hm-tile" style="--m:#f9c846" href="https://www.buymeacoffee.com/19_0" target="_blank" rel="noopener" onclick="pingEvent('Coffee_Click',{source:'footer'})"><svg class="hm-art" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 40h46v24a16 16 0 0 1-16 16H38a16 16 0 0 1-16-16z" fill="#13131f"/><path d="M68 46h6a10 10 0 0 1 0 20h-6M36 30c-4-6 4-8 0-15M54 30c-4-6 4-8 0-15"/></svg><span><b>Enjoying <span class="nw">19-0?</span></b><small>Buy me a coffee</small></span></a>
+        <a class="hm-tile" style="--m:#4ade80" href="mailto:george.19-0@outlook.com"><svg class="hm-art" viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="26" width="68" height="48" rx="6" fill="#13131f"/><path d="M18 31l32 24 32-24"/></svg><span><b>Contact us</b><small>Send an email</small></span></a>
+        <a class="hm-tile" style="--m:#f472b6" href="partners.html" onclick="pingEvent('Partner_Click',{source:'footer'})"><svg class="hm-art" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 42v16h12l32 18V24L32 42zM74 40c6 5 6 15 0 20" fill="#13131f"/><path d="M36 60l5 20h9l-4-15"/></svg><span><b>Advertise</b><small>Partner with us</small></span></a>
+      </div>
+    </section>
+
+    <footer class="hm-foot">
+      <h2>About 19-0</h2>
+      <p>19-0 is a set of free cricket games made by one fan. Career Mode follows one player from a local club to England. The draft modes let you build an all-time team in the T20 Blast, Test cricket or the World Cup, then try to win every game.</p>
+      <nav aria-label="More pages"><a href="about.html">About</a><a href="how-to-play.html">How to play</a><a href="faq.html">FAQ</a><a href="strategy-guide.html">Strategy guide</a><a href="privacy.html">Privacy policy</a><button onclick="showCookieBanner()">Cookie settings</button></nav>
+      <p class="hm-small">19-0 is an unofficial fan project. It is not affiliated with or endorsed by the ECB, the ICC, or any other cricket board, league, team, county, club or player. Real names are used only to identify the players, teams and leagues in the game. Everything that happens in it is made up, including matches, stats, ratings, quotes, headlines, contracts and awards. T20 Blast, The Hundred, IPL, BBL, PSL, SA20, MLC, CPL, ETPL and other competition names belong to their owners. The Ashes and the Cricket World Cup are used as descriptive terms only.</p>
+      <p class="hm-small">&copy; 2026 19-0</p>
+    </footer>
+  </div>
+
+  <!-- ONE MODE: opened from a home tile by selectMode() -->
+  <div id="s-mode" class="screen">
+    <div class="md-top"><button onclick="go('s-home')"><svg viewBox="0 0 10 16" width="9" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L2 8l6 6"/></svg>All games</button></div>
+    <div class="md-art"><svg class="hm-art" aria-hidden="true"><use id="md-use" href="#art-t20"/></svg></div>
+    <h2 class="md-title" id="md-title" tabindex="-1">T20 Blast</h2>
 
     <!-- T20 content -->
     <div id="home-t20-content">
-    <p class="home-sub">Spin the county. Spin the year. Draft your all-time T20 Blast XI. 16 group games, then
-      Quarter-Final, Semi Final and Final. Can you go 19-0?</p>
+    <p class="home-sub">Spin a county and a year, then pick a player. Do it 11 times to build your XI. Win all 16 group games, the quarter-final, the semi-final and the final, and you go <span class="nw">19-0.</span></p>
 
-    <button class="settings-toggle" type="button" aria-expanded="false" onclick="toggleSettings(this)">
-      <span>Customize settings</span><span class="settings-toggle-chevron">›</span>
-    </button>
-    <div class="settings-collapse">
-     <div class="settings-collapse-inner">
+
+
+    <div style="width:100%;margin-bottom:24px">
+      <input id="team-name-input" type="text" maxlength="20" placeholder="Your XI"
+        style="width:100%;background:#0d0d12;border:1px solid #252535;border-radius:8px;
+               padding:13px 16px;font-size:15px;font-weight:700;color:#fff;outline:none;
+               font-family:system-ui,-apple-system,sans-serif;text-align:center;
+               transition:border-color .15s"
+        oninput="SETTINGS.teamName=this.value.trim()||'Your XI';updateNameCounter(this,'name-counter')"
+        onfocus="if(this.value==='Your XI'){this.value='';this.style.borderColor='#4040a0'}"
+        onblur="if(this.value===''){this.value='Your XI';document.getElementById('name-counter').textContent=''};this.style.borderColor='#252535'"
+      >
+      <div style="font-size:13px;color:#9a9ab4;text-align:center;margin-top:6px">Your team name, up to 20 letters <span id="name-counter"></span></div>
+    </div>
+    <button class="btn-start" onclick="startT20Draft()">Draft your XI</button>
+
+      <h3 class="md-h">Settings</h3>
       <div class="settings-block">
 
       <!-- Difficulty -->
@@ -3870,26 +3933,11 @@
           <button class="sopt sopt-green on" onclick="setSetting('budget','normal',this)">Normal</button>
           <button class="sopt sopt-red" onclick="setSetting('budget','budget',this)">Budget · £1m</button>
         </div>
-        <div class="setting-desc" id="desc-budget">No budget limit — draft freely</div>
+        <div class="setting-desc" id="desc-budget">No budget limit</div>
       </div>
 
       </div>
-     </div>
-    </div>
 
-    <div style="width:100%;margin-bottom:24px">
-      <input id="team-name-input" type="text" maxlength="20" placeholder="Your XI"
-        style="width:100%;background:#0d0d12;border:1px solid #252535;border-radius:8px;
-               padding:13px 16px;font-size:15px;font-weight:700;color:#fff;outline:none;
-               font-family:system-ui,-apple-system,sans-serif;text-align:center;
-               transition:border-color .15s"
-        oninput="SETTINGS.teamName=this.value.trim()||'Your XI';updateNameCounter(this,'name-counter')"
-        onfocus="if(this.value==='Your XI'){this.value='';this.style.borderColor='#4040a0'}"
-        onblur="if(this.value===''){this.value='Your XI';document.getElementById('name-counter').textContent=''};this.style.borderColor='#252535'"
-      >
-      <div style="font-size:10px;color:#404055;text-align:center;margin-top:5px;letter-spacing:.5px">Your team name · optional · 20 chars max <span id="name-counter"></span></div>
-    </div>
-    <button class="btn-start" onclick="startT20Draft()">Start New Run</button>
 
 
     <div class="home-stats">
@@ -3910,13 +3958,17 @@
 
     <!-- TEST mode home content -->
     <div id="home-test-content" style="display:none;width:100%">
-      <p class="home-sub">Draft your all-time England Test XI. Compete in the World Test Championship across 6 series. Manage form, injuries and media drama. Can you reach the WTC Final?</p>
+      <p class="home-sub">Draft a squad of 15 England players from 2000 to today. Win all 20 Tests across six series, Ashes included, then the World Test Championship final, and you go <span class="nw">21-0.</span></p>
 
-      <button class="settings-toggle" type="button" aria-expanded="false" onclick="toggleSettings(this)">
-        <span>Customize settings</span><span class="settings-toggle-chevron">›</span>
+
+
+      <button id="continue-test-btn" onclick="continueTestGame()" style="display:none;width:100%;margin-bottom:16px;padding:14px 16px;background:#0a1420;border:1px solid #1a4060;border-radius:12px;cursor:pointer;flex-direction:column;align-items:center;gap:3px">
+        <div style="font-size:14px;font-weight:800;color:#60a5fa;letter-spacing:0.5px">▶ Continue Saved Game</div>
+        <div id="continue-test-date" style="font-size:11px;color:#6090b8;letter-spacing:0.5px"></div>
       </button>
-      <div class="settings-collapse">
-       <div class="settings-collapse-inner">
+      <button class="btn-start" onclick="startTestDraft()">Draft your squad</button>
+
+      <h3 class="md-h">Settings</h3>
         <div class="settings-block">
           <div class="setting-panel">
             <div class="setting-label">Difficulty</div>
@@ -3936,14 +3988,7 @@
             <div class="setting-desc" id="desc-test-show">Ratings shown during draft</div>
           </div>
         </div>
-       </div>
-      </div>
 
-      <button id="continue-test-btn" onclick="continueTestGame()" style="display:none;width:100%;margin-bottom:16px;padding:14px 16px;background:#0a1420;border:1px solid #1a4060;border-radius:12px;cursor:pointer;flex-direction:column;align-items:center;gap:3px">
-        <div style="font-size:14px;font-weight:800;color:#60a5fa;letter-spacing:0.5px">▶ Continue Saved Game</div>
-        <div id="continue-test-date" style="font-size:11px;color:#6090b8;letter-spacing:0.5px"></div>
-      </button>
-      <button class="btn-start" onclick="startTestDraft()">Start New Run</button>
 
 
       <div class="home-stats">
@@ -3954,13 +3999,17 @@
     </div><!-- /home-test-content -->
 
     <div id="home-wc-content" style="display:none;width:100%">
-      <p class="home-sub">Draft an all-time World Cup XI from any nation and era. Play 6 group stage matches, reach the Super Sixes, then semi-final and final. Can you take on the World's Best?</p>
+      <p class="home-sub">Draft a squad of 16 from any nation and any World Cup since 1992. Win all six group games, three Super Six games, the semi-final and the final, and you go <span class="nw">11-0.</span></p>
 
-      <button class="settings-toggle" type="button" aria-expanded="false" onclick="toggleSettings(this)">
-        <span>Customize settings</span><span class="settings-toggle-chevron">›</span>
+
+
+      <button id="continue-wc-btn" onclick="continueWCGame()" style="display:none;width:100%;margin-bottom:16px;padding:14px 16px;background:#0a1420;border:1px solid #1a4060;border-radius:12px;cursor:pointer;flex-direction:column;align-items:center;gap:3px">
+        <div style="font-size:14px;font-weight:800;color:#60a5fa;letter-spacing:0.5px">▶ Continue Saved Game</div>
+        <div id="continue-wc-date" style="font-size:11px;color:#6090b8;letter-spacing:0.5px"></div>
       </button>
-      <div class="settings-collapse">
-       <div class="settings-collapse-inner">
+      <button class="btn-start" onclick="startWCDraft()">Draft your squad</button>
+
+      <h3 class="md-h">Settings</h3>
         <div class="settings-block">
           <div class="setting-panel">
             <div class="setting-label">Difficulty</div>
@@ -3986,17 +4035,10 @@
               <button class="sopt sopt-neutral" onclick="setWCSetting('speed','five',this)">5 Over Intervals</button>
               <button class="sopt sopt-neutral" onclick="setWCSetting('speed','innings',this)">Innings</button>
             </div>
-            <div class="setting-desc" id="desc-wc-speed">Plays out over-by-over, live'</div>
+            <div class="setting-desc" id="desc-wc-speed">Plays out over-by-over, live</div>
           </div>
         </div>
-       </div>
-      </div>
 
-      <button id="continue-wc-btn" onclick="continueWCGame()" style="display:none;width:100%;margin-bottom:16px;padding:14px 16px;background:#0a1420;border:1px solid #1a4060;border-radius:12px;cursor:pointer;flex-direction:column;align-items:center;gap:3px">
-        <div style="font-size:14px;font-weight:800;color:#60a5fa;letter-spacing:0.5px">▶ Continue Saved Game</div>
-        <div id="continue-wc-date" style="font-size:11px;color:#6090b8;letter-spacing:0.5px"></div>
-      </button>
-      <button class="btn-start" onclick="startWCDraft()">Start New Run</button>
 
       <div class="home-stats">
         <div><div class="hs-n">14</div><div class="hs-l">Teams</div></div>
@@ -4005,7 +4047,6 @@
       </div>
     </div><!-- /home-wc-content -->
 
-    <p style="font-size:12px;color:#6a6a84;line-height:1.7;margin-top:24px;text-align:center;max-width:420px">19-0 is a free cricket draft and simulation game. Build an all-time XI from any era across county T20 cricket, Test cricket, or the ODI World Cup, then play out a full campaign: squad selection, match simulation, and a season review at the end.</p>
 
   </div>
 
@@ -4197,8 +4238,10 @@
     <div class="ov-season-stats ov-stagger" id="ov-season-stats"></div>
     <div id="ov-mvp" style="width:100%"></div>
     <button class="btn-share-season" onclick="openShareModal()" style="margin-top:4px;margin-bottom:16px">📸 Share your season</button>
-    <div id="ov-table" style="width:100%"></div>
-    <div id="ov-matches" style="width:100%"></div>
+    <div data-adspot style="width:100%">
+      <div id="ov-table" style="width:100%"></div>
+      <div id="ov-matches" style="width:100%"></div>
+    </div>
     <div class="section-lbl">Your XI</div>
     <div class="squad-list ov-stagger" id="ov-squad" style="margin-bottom:24px"></div>
     <button class="btn-new" onclick="startT20Draft()" style="margin-bottom:8px">Play Again</button>
@@ -4208,6 +4251,7 @@
   <script src="t20-players.js"></script>
   <script src="test-players.js"></script>
   <script src="wc-players.js"></script>
+  <script src="career-scores.js"></script>
   <script src="career-clubs.js"></script>
   <script src="career-county2.js"></script>
   <script>
@@ -4273,7 +4317,7 @@
       diff: { easy: 'Unlimited re-spins', medium: '3 re-spins per draft', hard: 'No re-spins (unless no players available)' },
       rating: { year: 'Rating reflects that specific season', prime: "Always uses each player's career-best rating" },
       show: { visible: 'Ratings shown during draft', hidden: 'Ratings revealed only after draft is complete' },
-      budget: { normal: 'No budget limit — draft freely', budget: '£1m budget · player prices based on rating' }
+      budget: { normal: 'No budget limit', budget: '£1m to spend. Better players cost more' }
     };
 
     // ── BUDGET MODE ────────────────────────────────────────────────────────────────
@@ -4327,21 +4371,13 @@
     }
     fullReset();
 
-    function go(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("on")); document.getElementById(id).classList.add("on"); window.scrollTo(0, 0); if (id === 's-home') { animateHomeStats(); resetSettingsToggles(); } }
+    function go(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("on")); document.getElementById(id).classList.add("on"); window.scrollTo(0, 0); if (id === 's-mode') animateHomeStats(); if (id === 's-home' && typeof renderCarry === 'function') { renderCarry(); maybeNudgeSignup(); } }
 
     function toggleSettings(btn) {
       const wrap = btn.nextElementSibling;
       const expanded = wrap.classList.toggle('expanded');
       btn.classList.toggle('open', expanded);
       btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    }
-
-    function resetSettingsToggles() {
-      document.querySelectorAll('#s-home .settings-toggle').forEach(btn => {
-        btn.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        btn.nextElementSibling.classList.remove('expanded');
-      });
     }
 
     function updateNameCounter(input, counterId) {
@@ -4361,7 +4397,7 @@
 
     function animateHomeStats() {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.querySelectorAll('#s-home .hs-n').forEach(node => {
+      document.querySelectorAll('#s-mode .hs-n').forEach(node => {
         // Cache the true target once so re-entrant calls (e.g. re-navigating home
         // mid-animation) can't misread a partially-animated display value as the target.
         if (!node.dataset.value) node.dataset.value = node.textContent.replace(/,/g, '');
@@ -4938,16 +4974,6 @@
       return { win: "66/1", qf: "9/1", fd: "28/1" };
     }
 
-    function getBookiesOdds(ovr) {
-      // Win odds: roughly inverse of quality squared
-      if (ovr >= 87) return { win: "9/2", qf: "4/7", fd: "11/8" };
-      if (ovr >= 82) return { win: "6/1", qf: "8/13", fd: "2/1" };
-      if (ovr >= 77) return { win: "10/1", qf: "Evens", fd: "3/1" };
-      if (ovr >= 73) return { win: "16/1", qf: "6/4", fd: "5/1" };
-      if (ovr >= 68) return { win: "25/1", qf: "9/4", fd: "8/1" };
-      if (ovr >= 63) return { win: "40/1", qf: "7/2", fd: "14/1" };
-      return { win: "66/1", qf: "5/1", fd: "22/1" };
-    }
 
     function generateMediaQuotes(ovr, bat, bowl, star, weak, county, group, predPos, predKO) {
       const isBat = bat > bowl + 5, isBowl = bowl > bat + 5;
@@ -5839,43 +5865,6 @@
       nextOver2();
     }
 
-    function renderLiveBatting2(batters, total, wkts) {
-      const el = document.getElementById("sc-bat-table2");
-      if (!el) return;
-      const rows = batters.map(b => {
-        const isBatting = b.batting && !b.out;
-        const hasBatted = b.batted || b.out;
-
-        if (!hasBatted && !isBatting) {
-          return `<div class="sc-batter-row" style="border-bottom:1px solid #0f0f14;opacity:0.22">
-        <span class="sc-batter-name" style="color:#2a2a3a">${b.name}</span>
-        <span class="sc-batter-how"></span>
-        <span class="sc-batter-runs"></span>
-        <span class="sc-batter-balls"></span>
-      </div>`;
-        }
-
-        const nameStyle = isBatting ? "color:#f9c846;font-weight:800" : "color:#c0c0d8";
-        const howStyle = b.out ? "color:#8080a0" : "color:#4ade80";
-        return `<div class="sc-batter-row" style="border-bottom:1px solid #0f0f14">
-      <span class="sc-batter-name" style="${nameStyle}">${isBatting ? "▶ " : ""}${b.name}</span>
-      <span class="sc-batter-how" style="${howStyle}">${b.how || ""}</span>
-      <span class="sc-batter-runs${b.runs >= 50 ? " fifty" : b.runs >= 25 ? " good" : ""}">${hasBatted ? b.runs : ""}</span>
-      <span class="sc-batter-balls">${b.balls > 0 ? "(" + b.balls + ")" : ""}</span>
-    </div>`;
-      }).join("");
-
-      el.innerHTML = `<div class="sc-innings" style="margin-bottom:6px">
-    <div style="display:flex;padding:5px 14px 4px;background:#0a0a0f;border-bottom:1px solid #111">
-      <span style="font-size:9px;color:#606070;letter-spacing:1px;text-transform:uppercase;flex:1;font-weight:700">Batter</span>
-      <span style="font-size:9px;color:#606070;letter-spacing:1px;text-transform:uppercase;min-width:80px;text-align:center;font-weight:700">Dismissal</span>
-      <span style="font-size:9px;color:#606070;letter-spacing:1px;text-transform:uppercase;min-width:32px;text-align:right;font-weight:700">R</span>
-      <span style="font-size:9px;color:#606070;letter-spacing:1px;text-transform:uppercase;min-width:28px;text-align:right;font-weight:700">B</span>
-    </div>
-    ${rows}
-    <div class="sc-extras">Extras: ${batters[0] ? Math.floor(Math.random() * 8 + 2) : 2}</div>
-  </div>`;
-    }
 
     let scTimer = null;
 
@@ -6060,65 +6049,7 @@
   </div>`;
     }
 
-    function renderLiveBatting(batters, total, wkts, oversSoFar) {
-      const el = document.getElementById("sc-bat-table");
-      if (!el) return;
-      const rows = batters.map(b => {
-        const isBatting = b.batting && !b.out;
-        const hasBatted = b.batted || b.out;
 
-        if (!hasBatted && !isBatting) {
-          // Not yet come in — show name dimmed, no stats
-          return `<div class="sc-batter-row" style="border-bottom:1px solid #0f0f14;opacity:0.22">
-        <span class="sc-batter-name" style="color:#2a2a3a">${b.name}</span>
-        <span class="sc-batter-how"></span>
-        <span class="sc-batter-runs"></span>
-        <span class="sc-batter-balls"></span>
-      </div>`;
-        }
-
-        const nameStyle = isBatting ? "color:#f9c846;font-weight:800" : "color:#c0c0d8";
-        const howStyle = b.out ? "color:#8080a0" : "color:#4ade80";
-        return `<div class="sc-batter-row" style="border-bottom:1px solid #0f0f14">
-      <span class="sc-batter-name" style="${nameStyle}">${isBatting ? "▶ " : ""}${b.name}</span>
-      <span class="sc-batter-how" style="${howStyle};font-size:10px">${b.how || ""}</span>
-      <span class="sc-batter-runs${b.runs >= 50 ? " fifty" : b.runs >= 25 ? " good" : ""}">${hasBatted ? b.runs : ""}</span>
-      <span class="sc-batter-balls">${b.balls > 0 ? "(" + b.balls + ")" : ""}</span>
-    </div>`;
-      }).join("");
-
-      const extras = Math.floor(Math.random() * 8 + 2);
-      el.innerHTML = `<div class="sc-innings" style="margin-bottom:6px">
-    <div style="display:grid;grid-template-columns:1fr 90px 36px 36px;padding:5px 14px 4px;background:#0a0a0f;border-bottom:1px solid #111">
-      <span style="font-size:9px;color:#606070;letter-spacing:1px;text-transform:uppercase;font-weight:700">Batter</span>
-      <span style="font-size:9px;color:#606070;letter-spacing:1px;text-transform:uppercase;text-align:center;font-weight:700">Dismissal</span>
-      <span style="font-size:9px;color:#606070;letter-spacing:1px;text-transform:uppercase;text-align:right;font-weight:700">R</span>
-      <span style="font-size:9px;color:#606070;letter-spacing:1px;text-transform:uppercase;text-align:right;font-weight:700">B</span>
-    </div>
-    ${rows}
-    <div class="sc-extras">Extras: ${extras}</div>
-  </div>`;
-    }
-
-    function buildBowlingTable(bowlers) {
-      if (!bowlers || !bowlers.length) return "";
-      const rows = bowlers.map(b => `
-    <div class="sc-bowler-row">
-      <span class="sc-bowler-name">${b.name}</span>
-      <span class="sc-bowler-stat">${b.overs}</span>
-      <span class="sc-bowler-stat">${b.maidens}</span>
-      <span class="sc-bowler-stat">${b.runs}</span>
-      <span class="sc-bowler-wkts ${b.wickets >= 3 ? "haul" : ""}">${b.wickets}</span>
-    </div>`).join("");
-      return `<div class="sc-innings">
-    <div class="sc-bowling-header">
-      <span class="sc-bowl-th" style="flex:1">Bowler</span>
-      <span class="sc-bowl-th">O</span><span class="sc-bowl-th">M</span>
-      <span class="sc-bowl-th">R</span><span class="sc-bowl-th">W</span>
-    </div>
-    ${rows}
-  </div>`;
-    }
 
     function renderResult(matchData, myInvolved, won) {
       const el = document.getElementById("sc-result-wrap");
@@ -6336,11 +6267,6 @@
       showScorecard(matchData, stagePills[phase], matchData._next);
     }
 
-    function myResultBanner(match, MY, winText, lossText) {
-      if (!match) return "";
-      const won = match.w === MY;
-      return `<div class="my-result-banner ${won ? "mrb-win" : "mrb-loss"}"><div class="mrb-icon">${won ? "✅" : "❌"}</div><div class="mrb-text"><div class="mrb-headline">${won ? winText : lossText}</div><div class="mrb-sub">${match.ws}/${10 - match.wk} · ${match.ls} · vs ${won ? match.l : match.w}</div></div></div>`;
-    }
 
     // ── OVERVIEW ───────────────────────────────────────────────────────────────────
     function showOverview() {
@@ -6708,8 +6634,8 @@
 
   <!-- ── COOKIE BANNER ─────────────────────────────────────── -->
   <div id="cookie-banner" style="display:none">
-    <p>19-0 uses Google Analytics cookies to see how the game is played — accept or
-      decline below, the game works the same either way.
+    <p>19-0 uses Google Analytics cookies to see how the game is played. You can accept or decline.
+      The game works the same either way.
       <a href="privacy.html">Privacy policy</a>
     </p>
     <div class="cookie-btns">
@@ -6718,12 +6644,19 @@
     </div>
   </div>
 
-  <!-- ── FOOTER (appended to body, visible on home screen) ─── -->
   <script>
-    // Append footer to home screen
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof animateHomeStats === 'function') animateHomeStats();
       var params = new URLSearchParams(window.location.search);
+
+      if (params.get('career') === 'matches') { location.replace('/career.html'); return; } // an old link to the original Career Mode
+      // /?board=career opens a leaderboard (career, daily, t20, test or wc). &signin=1 asks for an account on top.
+      const board = params.get('board');
+      if (board === 'daily' || Object.hasOwn(BOARD_GAMES, board || '')) {
+        history.replaceState(null, '', '/');
+        showLeaderboard(board === 'daily' ? 'career' : board, board === 'daily' ? 'daily' : 'all');
+        if (params.get('signin') && !AUTH_USER) openAuthModal();
+      }
 
       // Deep link straight to the Partners page — e.g. https://19-0.app/?partners=1
       // (or /#partners) — so a link handed to a sponsor skips the home screen entirely.
@@ -6733,21 +6666,6 @@
         loadPartnerMetrics();
       }
 
-      var home = document.getElementById('s-home');
-      if (home) {
-        var footer = document.createElement('div');
-        footer.className = 'site-footer';
-        footer.innerHTML =
-          '<a href="https://x.com/19_0app" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;background:#111118;border:1px solid #252535;border-radius:10px;padding:11px;text-decoration:none;color:#c0c0d8;font-size:13px;font-weight:700;width:100%;box-sizing:border-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.73-8.835L1.254 2.25H8.08l4.259 5.622 5.905-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> Follow @19_0app on X</a>' +
-          '<div style="display:flex;gap:8px;margin-bottom:8px">' +
-            '<a href="https://www.buymeacoffee.com/19_0" target="_blank" rel="noopener" onclick="pingEvent(\'Coffee_Click\',{source:\'footer\'})" style="flex:1;display:block;background:linear-gradient(135deg,#f9c846,#f97316);color:#0f0f13;text-align:center;padding:11px 8px;border-radius:10px;font-size:13px;font-weight:800;text-decoration:none;">☕ Enjoying 19-0?</a>' +
-            '<a href="mailto:george.19-0@outlook.com" style="flex:1;display:block;background:#16161f;border:1px solid #252535;color:#c0c0d8;text-align:center;padding:11px 8px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Contact Us</a>' +
-          '</div>' +
-          '<a href="partners.html" onclick="pingEvent(\'Partner_Click\',{source:\'footer\'})" style="width:100%;display:block;background:#16161f;border:1px solid #2a2a3a;color:#f9c846;text-align:center;padding:11px 8px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:16px;cursor:pointer;font-family:inherit;text-decoration:none;box-sizing:border-box">🤝 Advertise on 19-0 — Partner With Us</a>' +
-          '<p>19-0 is an unofficial fan project, not affiliated with or endorsed by the ECB, Vitality T20 Blast, the ICC, any county cricket club, national cricket board, or any international cricket board. Player names, country names, team names, pundit quotes, and match simulations are used for entertainment purposes only and do not represent real individuals or organisations. T20 Blast is a registered trademark of the England and Wales Cricket Board. The Ashes and the Cricket World Cup are used as descriptive terms only.</p>' +
-          '<p style="margin-top:8px">&copy; 2026 19-0 &nbsp;·&nbsp; <a href="about.html">About</a> &nbsp;·&nbsp; <a href="how-to-play.html">How to Play</a> &nbsp;·&nbsp; <a href="faq.html">FAQ</a> &nbsp;·&nbsp; <a href="strategy-guide.html">Strategy Guide</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy policy</a> &nbsp;·&nbsp; <a onclick="showCookieBanner()">Cookie settings</a></p>';
-        home.appendChild(footer);
-      }
 
       // Show cookie banner if no decision yet
       if (!localStorage.getItem('cookie_consent')) {
@@ -7121,6 +7039,11 @@
 
     // ── SUPABASE + AUTH ───────────────────────────────────────────────────────
 
+    // Anything another player typed (usernames, career player names) goes
+    // through esc() before it touches innerHTML, so a crafted name renders as
+    // text instead of running as code in everyone else's browser.
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
     // PIN hashing via SubtleCrypto (no external lib needed)
     async function hashPin(pin) {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(pin)));
@@ -7133,62 +7056,77 @@
     function loadSession() {
       try { AUTH_USER = JSON.parse(localStorage.getItem('19_0_user') || 'null'); } catch(e) { AUTH_USER = null; }
       renderAuthBar();
-      // Nudges signed-out visitors to create an account — nothing to nudge
-      // someone already signed in toward.
-      if (!AUTH_USER) setTimeout(openSignupNudge, 1200);
+      CareerScores.send(); // any that did not get through last time
     }
 
     function saveSession(user) {
       AUTH_USER = user;
       localStorage.setItem('19_0_user', JSON.stringify(user));
       renderAuthBar();
+      CareerScores.send(); // careers finished before signing in
+      if (document.getElementById('s-leaderboard').classList.contains('on')) loadLeaderboard();
     }
 
     function signOut() {
       AUTH_USER = null;
       localStorage.removeItem('19_0_user');
       renderAuthBar();
-      if (typeof GAME_MODE !== 'undefined' && GAME_MODE === 'wc' && typeof selectMode === 'function') selectMode('t20');
     }
 
-    // World Cup and Career Mode are open to everyone now — this just keeps the
-    // dev-only buttons (WC/T20 auto-draft, Career skip-to-County-2) restricted,
+    // Keeps the dev-only buttons (World Cup and T20 auto-draft) restricted,
     // re-checked on every sign-in/sign-out.
     function updateWCModeVisibility() {
-      const wcBtn = document.getElementById('mode-btn-wc');
-      if (wcBtn) wcBtn.style.display = '';
       const isDev = AUTH_USER && AUTH_USER.username === 'ghughesy';
       const wcDevBtn = document.getElementById('wc-dev-autodraft-btn');
       if (wcDevBtn) wcDevBtn.style.display = isDev ? '' : 'none';
       const t20DevBtn = document.getElementById('t20-dev-autodraft-btn');
       if (t20DevBtn) t20DevBtn.style.display = isDev ? '' : 'none';
-      const careerDevCounty2Btn = document.getElementById('career-dev-county2-btn');
-      if (careerDevCounty2Btn) careerDevCounty2Btn.style.display = isDev ? 'block' : 'none';
     }
 
     function renderAuthBar() {
       updateWCModeVisibility();
       const bar = document.getElementById('auth-bar');
       if (!bar) return;
-      if (AUTH_USER) {
-        bar.innerHTML = `
-          <div style="min-width:0;flex:1 1 100%">
-            <div class="auth-bar-user">${AUTH_USER.username}</div>
-            <div class="auth-bar-sub"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:6px;vertical-align:middle"></span>Signed in</div>
-          </div>
-          <div style="display:flex;gap:6px;width:100%;flex:1 1 100%">
-            <button class="btn-auth-small" onclick="showStats()" style="flex:1;text-align:center;border-color:#3a5a9a;color:#60a5fa">Stats</button>
-            <button class="btn-auth-small" onclick="showLeaderboard()" style="flex:1;text-align:center;border-color:#5a3a8a;color:#c084fc">Leaderboard</button>
-            <button class="btn-auth-small" onclick="signOut()" style="flex:1;text-align:center;border-color:#8a2a2a;color:#f87171">Sign out</button>
-          </div>`;
-      } else {
-        bar.innerHTML = `
-          <div>
-            <div class="auth-bar-user" style="color:#8080a0">Not signed in</div>
-            <div class="auth-bar-sub">Sign in to track your stats</div>
-          </div>
-          <button class="btn-auth-small" onclick="openAuthModal()">Sign in</button>`;
-      }
+      bar.innerHTML = AUTH_USER
+        ? `<div class="hm-user"><i></i>${esc(AUTH_USER.username)}</div><nav aria-label="Your account"><button onclick="showStats()">Stats</button><button onclick="showLeaderboard()">Leaderboard</button><button onclick="signOut()">Sign out</button></nav>`
+        : '<button onclick="openAuthModal()">Sign in</button>';
+      renderCarry();
+    }
+
+    // ── HOME: "CARRY ON" ──────────────────────────────────────────────────────
+    // Career Mode saves live in this browser (written by career.html, only good for the
+    // engine version that made them). The draft modes save to the account.
+    const CAREER_SAVE_VERSION = 10; // same as VERSION in career-engine.js, checked by scripts/test-career.js
+    let carryRun = 0;
+    async function renderCarry() {
+      const box = document.getElementById('hm-carry'), daily = document.getElementById('hm-daily');
+      if (!box || !daily) return;
+      const read = k => { try { return JSON.parse(localStorage.getItem('c190-' + k)); } catch (e) { return null; } };
+      const live = s => s && s.v === CAREER_SAVE_VERSION && s.phase !== 'end' && s.team ? s : null;
+      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+      const save = live(read('save')), day = live(read('daily')), done = read('daily-result');
+      const where = s => s.intl ? 'England' : s.team.name + (s.team.tier === 2 ? ' 2nds' : '');
+      const link = (href, title, sub) => `<a href="${href}"><span><b>${esc(title)}</b><small>${esc(sub)}</small></span>${CARRY_ARROW}</a>`;
+      const local = save ? link('/career.html#carry', `Carry on: ${save.name}`, `Career Mode, ${where(save)}, age ${save.age}`) : '';
+      if (done && done.date === today) { daily.textContent = `Today's career: ${Number(done.score).toLocaleString('en-GB')} points`; daily.href = '/career.html'; }
+      else { daily.textContent = day && day.daily === today ? `Carry on with today's career, age ${day.age}` : "Play today's career"; daily.href = '/career.html#daily'; }
+      const run = ++carryRun;
+      if (!AUTH_USER) { box.innerHTML = local; return; }
+      if (!box.innerHTML) box.innerHTML = local;
+      const saves = await Promise.all([['test_saves', 'Test Cricket', 'continueTestGame()'], ['wc_saves', 'World Cup', 'continueWCGame()']].map(async ([table, name, act]) => {
+        try { const { data } = await sb.from(table).select('updated_at').eq('user_id', AUTH_USER.id).maybeSingle(); return data ? { name, act, at: new Date(data.updated_at) } : null; } catch (e) { return null; }
+      }));
+      if (run !== carryRun) return; // signed out, or drawn again, while we waited
+      box.innerHTML = local + saves.filter(Boolean).map(s => `<button onclick="${s.act}"><span><b>Carry on: ${s.name}</b><small>Last saved ${s.at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</small></span>${CARRY_ARROW}</button>`).join('');
+    }
+    const CARRY_ARROW = '<svg viewBox="0 0 10 16" width="9" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg>';
+    window.addEventListener('pageshow', e => { if (e.persisted) renderCarry(); }); // back from Career Mode
+
+    // Asks for an account once, on the way home from someone's first finished run.
+    function runFinished() { if (!AUTH_USER) try { localStorage.setItem('19_0_finished', '1'); } catch (e) {} }
+    function maybeNudgeSignup() {
+      try { if (AUTH_USER || !localStorage.getItem('19_0_finished') || localStorage.getItem('19_0_nudged')) return; localStorage.setItem('19_0_nudged', '1'); } catch (e) { return; }
+      setTimeout(() => { if (!AUTH_USER && document.getElementById('s-home').classList.contains('on')) openSignupNudge(); }, 700);
     }
 
     // ── AUTH MODAL ────────────────────────────────────────────────────────────
@@ -7359,7 +7297,7 @@
           // any client, including on a successful match, so it can't be read off the wire.
           const { data: rows, error } = await sb.rpc('verify_login', { p_username: username, p_pin_hash: hash });
           const data = rows && rows[0];
-          if (error) { console.log('Login error:', JSON.stringify(error)); errEl.textContent = 'Something went wrong. Please try again.'; return; }
+          if (error) { errEl.textContent = /too many/i.test(error.message || '') ? error.message : 'Something went wrong. Please try again.'; return; }
           if (!data) { errEl.textContent = 'Incorrect username or PIN.'; return; }
           saveSession({ id: data.id, username: data.username, email: data.email });
           pingEvent('Sign_In', { league: 'T20 Blast' });
@@ -7372,7 +7310,7 @@
           const pin2     = document.getElementById('reg-pin2').value.trim();
 
           if (!username || !email || !pin || !pin2) { errEl.textContent = 'Please fill in all fields.'; return; }
-          if (username.length < 3) { errEl.textContent = 'Username must be at least 3 characters.'; return; }
+          if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{2,19}$/.test(username)) { errEl.textContent = 'Usernames are 3–20 letters, numbers, spaces, dots, dashes or underscores.'; return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = 'Please enter a valid email.'; return; }
           if (pin.length !== 4 || !/^\d{4}$/.test(pin)) { errEl.textContent = 'PIN must be exactly 4 digits.'; return; }
           if (pin !== pin2) { errEl.textContent = 'PINs do not match.'; return; }
@@ -7403,6 +7341,7 @@
 
     // ── SAVE RUN ──────────────────────────────────────────────────────────────
     async function saveRun() {
+      runFinished();
       if (!AUTH_USER) return;
       try {
         const MY = S.myTeam;
@@ -7503,675 +7442,227 @@
       }, 90);
     }
 
-    // ── STATS SCREEN ──────────────────────────────────────────────────────────
-    let _statsMode = 't20'; // persists toggle state between opens
+    // ── STATS AND LEADERBOARD ─────────────────────────────────────────────────
+    // Two screens, same four games. Each game is described once in BOARD_GAMES and both screens read it.
+    const nfmt = n => Number(n || 0).toLocaleString('en-GB');
+    const bdDate = (iso, year) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}) });
+    const plural = (n, one, many) => `${nfmt(n)}\u00a0${n === 1 ? one : many || one + 's'}`;
+    const CAREER_ENDINGS = 21; // same as E.VERDICTS in career-engine.js, checked by scripts/test-career.js
+    const t20Ko = r => [r.qf_won, r.sf_won, r.final_won].filter(Boolean).length;
+
+    const BOARD_GAMES = {
+      career: { name: 'Career', art: 'art-career', m: '#f9c846' },
+      t20: {
+        name: 'T20 Blast', art: 'art-t20', m: '#60a5fa', table: 'runs', win: 'group_wins', runs: 'seasons', one: 'Best season', trophy: 'Blast titles',
+        empty: 'Finish a T20 Blast season and your stats will show here.',
+        won: r => (r.group_wins || 0) + t20Ko(r), lost: r => 16 - (r.group_wins || 0) + (r.qualified && !r.final_won ? 1 : 0),
+        rank: r => r.final_won ? 40 : r.sf_won ? 30 : r.qf_won ? 20 : r.qualified ? 15 : 10 - (r.group_pos || 9),
+        result: r => r.final_won ? 'Champions' : r.sf_won ? 'Runners-up' : r.qf_won ? 'Out in the semi-final' : r.qualified ? 'Out in the quarter-final' : `${ordinal(r.group_pos || 9)} in the group`,
+        stages: [['Reached the knockouts', r => r.qualified], ['Reached the semi-final', r => r.qf_won], ['Reached the final', r => r.sf_won], ['Won the Blast', r => r.final_won]],
+      },
+      test: {
+        name: 'Test', art: 'art-test', m: '#f87171', table: 'test_runs', win: 'wins', runs: 'campaigns', one: 'Best campaign', trophy: 'Championships',
+        empty: 'Finish a Test Championship and your stats will show here.',
+        // Older winning runs were saved without the final itself
+        won: r => (r.wins || 0) + (r.final_won && (r.wins || 0) + (r.draws || 0) + (r.losses || 0) < 21 ? 1 : 0), lost: r => r.losses || 0, drawn: r => r.draws || 0,
+        rank: r => r.final_won ? 40 : r.qualified ? 30 : 10 - (r.wtc_pos || 9),
+        result: r => r.final_won ? 'Champions' : r.qualified ? 'Runners-up' : `${ordinal(r.wtc_pos || 9)} in the table`,
+        stages: [['Reached the final', r => r.qualified], ['Won the Championship', r => r.final_won]],
+      },
+      wc: {
+        name: 'World Cup', art: 'art-wc', m: '#c084fc', table: 'wc_runs', win: 'wins', runs: 'World Cups', one: 'Best World Cup', trophy: 'World Cups won',
+        empty: 'Finish a World Cup and your stats will show here.',
+        won: r => r.wins || 0, lost: r => r.losses || 0,
+        rank: r => r.final_won ? 40 : r.semi_reached ? 30 : r.qualified ? 20 : 14 - (r.group_pos || 14),
+        result: r => r.final_won ? 'Champions' : r.semi_reached ? 'Reached the semi-final' : r.qualified ? 'Out in the Super Sixes' : `${ordinal(r.group_pos || 14)} in the group`,
+        stages: [['Reached the Super Sixes', r => r.qualified], ['Reached the semi-final', r => r.semi_reached], ['Won the World Cup', r => r.final_won]],
+      },
+    };
+
+    // A row of buttons where one is on. Pressing one calls pick with its key.
+    function bdTabs(id, items, on, pick) {
+      const box = document.getElementById(id);
+      box.innerHTML = items.map(([k, html, m]) => `<button data-k="${k}" aria-pressed="${k === on}"${m ? ` style="--m:${m}"` : ''}>${html}</button>`).join('');
+      box.onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        pick(b.dataset.k);
+      };
+    }
+    const bdGameTabs = (id, on, pick) => bdTabs(id, Object.entries(BOARD_GAMES).map(([k, g]) => [k, `<svg class="hm-art" aria-hidden="true"><use href="#${g.art}"/></svg><span>${g.name}</span>`, g.m]), on, pick);
+    const bdNote = (text, btn = '') => `<div class="bd-note"><p>${text}</p>${btn}</div>`;
+    const bdRow = (a, b, val, cls = '') => `<li class="${cls}"><span class="bd-main"><b>${a}</b>${b ? `<small>${b}</small>` : ''}</span>${val === '' ? '' : `<span class="bd-val">${val}</span>`}</li>`;
+
+    // ── Stats ──
+    let _statsGame = 'career', _statsData = {}, _statsId = 0;
 
     async function showStats() {
       if (!AUTH_USER) { openAuthModal(); return; }
       document.getElementById('stats-username-title').textContent = AUTH_USER.username;
-      document.getElementById('stats-loading').style.display  = 'block';
-      document.getElementById('stats-loading').textContent    = 'Loading stats…';
-      document.getElementById('stats-content').style.display  = 'none';
+      _statsData = {};
       go('s-stats');
-
-      try {
-        const [{ data: runs, error: e1 }, { data: testRuns }, { data: wcRuns }] = await Promise.all([
-          sb.from('runs').select('*').eq('user_id', AUTH_USER.id).order('created_at', { ascending: false }),
-          sb.from('test_runs').select('*').eq('user_id', AUTH_USER.id).order('created_at', { ascending: false }),
-          sb.from('wc_runs').select('*').eq('user_id', AUTH_USER.id).order('created_at', { ascending: false }),
-        ]);
-
-        if (e1) { document.getElementById('stats-loading').textContent = 'Could not load stats.'; return; }
-
-        document.getElementById('stats-loading').style.display = 'none';
-        document.getElementById('stats-content').style.display = 'block';
-
-        function renderStatsTab(mode) {
-          _statsMode = mode;
-          document.getElementById('stats-tab-t20').classList.toggle('stats-tab-active', mode === 't20');
-          document.getElementById('stats-tab-test').classList.toggle('stats-tab-active', mode === 'test');
-          document.getElementById('stats-tab-wc').classList.toggle('stats-tab-active', mode === 'wc');
-          document.getElementById('stats-tab-t20').classList.toggle('stats-tab-inactive', mode !== 't20');
-          document.getElementById('stats-tab-test').classList.toggle('stats-tab-inactive', mode !== 'test');
-          document.getElementById('stats-tab-wc').classList.toggle('stats-tab-inactive', mode !== 'wc');
-
-          const panel = document.getElementById('stats-panel');
-          panel.innerHTML = mode === 't20' ? buildT20Stats(runs || []) : mode === 'test' ? buildTestStats(testRuns || []) : buildWCStats(wcRuns || []);
-          requestAnimationFrame(() => wireReveals(panel));
-        }
-
-        document.getElementById('stats-content').innerHTML = `
-          <div class="ov-reveal" style="display:flex;gap:6px;margin-bottom:18px">
-            <button id="stats-tab-t20"  class="stats-tab stats-tab-active"  onclick="renderStatsTab('t20')">T20 Blast</button>
-            <button id="stats-tab-test" class="stats-tab stats-tab-inactive" onclick="renderStatsTab('test')">Test Cricket</button>
-            <button id="stats-tab-wc"   class="stats-tab stats-tab-inactive" onclick="renderStatsTab('wc')">World Cup</button>
-          </div>
-          <div id="stats-panel"></div>`;
-
-        // expose renderStatsTab globally for inline onclick
-        window.renderStatsTab = renderStatsTab;
-        requestAnimationFrame(() => wireReveals(document.getElementById('s-stats')));
-        renderStatsTab(_statsMode);
-
-      } catch(e) {
-        document.getElementById('stats-loading').textContent = 'Could not load stats.';
-        console.error(e);
-      }
+      bdGameTabs('stats-games', _statsGame, loadStats);
+      return loadStats(_statsGame);
     }
 
-    // ── LEADERBOARD ───────────────────────────────────────────────────────────
-    let _lbMode = 't20';
-    // 'all' | 'month' | 'week' | 'today' — calendar periods (week starts Monday), local time.
+    async function loadStats(game) {
+      _statsGame = game;
+      const id = ++_statsId, g = BOARD_GAMES[game], panel = document.getElementById('stats-panel');
+      document.getElementById('s-stats').style.setProperty('--m', g.m);
+      if (!_statsData[game]) {
+        panel.innerHTML = bdNote('Loading your stats');
+        let rows = null;
+        try {
+          if (game === 'career') await CareerScores.send(); // so a career finished a moment ago is counted
+          const { data, error } = await sb.from(g.table || 'quick_careers')
+            .select(g.table ? '*' : 'created_at,daily,name,role,score,ending_id,ending,seasons,level,franchises,peak,runs,wickets,hs,hundreds,bb,bbr,fifers,tests,t20s,trophies,awards,ballons')
+            .eq('user_id', AUTH_USER.id).order('created_at', { ascending: false });
+          if (!error) rows = data || [];
+        } catch (e) { console.error(e); }
+        if (game === 'career') { // careers still waiting in this browser count too
+          const local = CareerScores.all().filter(x => x.sent !== 'refused' && x.sent !== 'already' && (!rows || !x.sent)).map(x => ({ ...CareerScores.row(x), created_at: x.at }));
+          if (rows || local.length) rows = [...local, ...(rows || [])];
+        }
+        if (id !== _statsId) return;
+        if (!rows) { panel.innerHTML = bdNote('We could not load your stats.', '<button class="hm-ghost" onclick="loadStats(_statsGame)">Try again</button>'); return; }
+        _statsData[game] = rows;
+      }
+      const rows = _statsData[game];
+      if (rows.length) panel.innerHTML = game === 'career' ? careerStats(rows) : draftStats(g, rows);
+      else panel.innerHTML = bdNote(g.empty || 'Finish a career and your stats will show here.', game === 'career' ? '<a class="hm-cta" href="/career.html#new">Start a career</a>' : `<button class="hm-cta" onclick="selectMode('${game}')">Draft a team</button>`);
+    }
+
+    const bdTiles = list => `<div class="bd-tiles">${list.map(([l, v, c]) => `<div style="--c:${c}"><b>${v}</b><small>${l}</small></div>`).join('')}</div>`;
+    const bdBars = (rows, stages) => `<ul class="bd-bars">${stages.map(([l, f]) => { const n = rows.filter(f).length; return `<li><span>${l}</span><b>${n} of ${rows.length}</b><i><u style="width:${n / rows.length * 100}%"></u></i></li>`; }).join('')}</ul>`;
+    const bdHero = (label, big, title, sub) => `<div class="bd-hero"><p>${label}</p><strong>${big}</strong><h2>${title}</h2><p>${sub}</p></div>`;
+
+    function careerStats(rows) {
+      const sum = k => rows.reduce((t, r) => t + (r[k] || 0), 0), top = k => Math.max(0, ...rows.map(r => r[k] || 0));
+      const best = rows.reduce((a, r) => r.score > a.score ? r : a), days = rows.filter(r => r.daily), dayTop = Math.max(0, ...days.map(r => r.score));
+      const haul = rows.filter(r => r.bb).sort((a, b) => b.bb - a.bb || a.bbr - b.bbr)[0];
+      const found = [...new Map(rows.map(r => [r.ending_id, r.ending])).values()];
+      const did = r => r.role === 'bowl' ? plural(r.wickets, 'wicket') : plural(r.runs, 'run');
+      const records = [
+        top('hs') && ['Highest score', nfmt(top('hs'))], top('hundreds') && ['Most hundreds in a career', nfmt(top('hundreds'))],
+        haul && ['Best bowling', `${haul.bb} for ${haul.bbr}`], top('fifers') && ['Most five-wicket hauls in a career', nfmt(top('fifers'))],
+        ['Best Overall', nfmt(top('peak'))], ['Longest career', plural(top('seasons'), 'season')],
+        top('tests') && ['Most Test caps in a career', nfmt(top('tests'))], sum('ballons') && ["Ballon B'all wins", nfmt(sum('ballons'))],
+        days.length && ['Daily careers finished', nfmt(days.length)], days.length && ['Best daily score', nfmt(dayTop)],
+      ].filter(Boolean);
+      return `${bdHero('Best career score', nfmt(best.score), esc(best.ending), `${esc(best.name)}, ${plural(best.seasons, 'season')}, ${did(best)}${best.tests ? `, ${plural(best.tests, 'Test')}` : ''}`)}
+        ${bdTiles([['Careers finished', nfmt(rows.length), '#f9c846'], ['Runs', nfmt(sum('runs')), '#60a5fa'], ['Wickets', nfmt(sum('wickets')), '#4ade80'], ['England caps', nfmt(sum('tests') + sum('t20s')), '#f472b6'], ['Trophies', nfmt(sum('trophies')), '#fb923c'], ['Awards', nfmt(sum('awards')), '#c084fc']])}
+        <h2 class="md-h">How far you got</h2>${bdBars(rows, [['Played first-team county cricket', r => r.level >= 3], ['Signed for a franchise', r => r.franchises > 0], ['Played for England', r => r.level >= 4], ["Won the Ballon B'all", r => r.ballons > 0]])}
+        <h2 class="md-h">Your records</h2><ul class="bd-list">${records.map(([l, v]) => bdRow(l, '', v)).join('')}</ul>
+        <h2 class="md-h">Endings found: ${found.length} of ${CAREER_ENDINGS}</h2><ul class="bd-chips">${found.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <h2 class="md-h">Latest careers</h2><ul class="bd-list">${rows.slice(0, 10).map(r => bdRow(esc(r.ending), `${esc(r.name)}, ${did(r)}${r.created_at ? `, ${bdDate(r.created_at)}` : ''}${r.daily ? ', daily career' : ''}`, nfmt(r.score))).join('')}</ul>`;
+    }
+
+    function draftStats(g, rows) {
+      const total = rows.length, avg = f => rows.reduce((t, r) => t + f(r), 0) / total, best = [...rows].sort((a, b) => g.rank(b) - g.rank(a) || g.won(b) - g.won(a))[0];
+      const tally = r => `${g.won(r)} won, ${g.drawn && g.drawn(r) ? `${g.drawn(r)} drawn, ` : ''}${g.lost(r)} lost`;
+      const count = {};
+      rows.forEach(r => (r.squad || []).forEach(p => { if (p.n) count[p.n] = (count[p.n] || 0) + 1; }));
+      const picks = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      return `${bdHero(g.one, `${g.won(best)}-${g.lost(best)}`, g.result(best), `Team rating ${nfmt(best.team_rating)}, ${bdDate(best.created_at, true)}`)}
+        ${bdTiles([[`${g.runs[0].toUpperCase()}${g.runs.slice(1)} played`, nfmt(total), '#60a5fa'], [g.trophy, nfmt(rows.filter(r => r.final_won).length), '#f9c846'], ['Average wins', avg(g.won).toFixed(1), '#4ade80'], ['Average team rating', Math.round(avg(r => r.team_rating || 0)), '#f472b6']])}
+        <h2 class="md-h">How far you got</h2>${bdBars(rows, g.stages)}
+        ${picks.length ? `<h2 class="md-h">Players you pick most</h2><ul class="bd-list">${picks.map(([n, c]) => bdRow(esc(n), '', plural(c, 'time'))).join('')}</ul>` : ''}
+        <h2 class="md-h">Latest ${g.runs}</h2><ul class="bd-list">${rows.slice(0, 10).map(r => bdRow(g.result(r), `${tally(r)}, team rating ${nfmt(r.team_rating)}`, bdDate(r.created_at), r.final_won ? 'won' : '')).join('')}</ul>`;
+    }
+
+    // ── Leaderboard ──
+    let _lbGame = 'career';
+    // 'all' | 'month' | 'week' | 'today' | 'daily'. Calendar periods, week starts Monday, local time.
+    // 'daily' is Career Mode only: scores from today's career, where everyone has the same player.
     let _lbPeriod = 'all';
-    // Bumped on every load so a slow response from a period the user has
-    // already tapped away from can't overwrite the newer one.
+    // Bumped on every load, so a slow answer cannot overwrite a newer one.
     let _lbLoadId = 0;
 
     function lbPeriodSince(period) {
       const d = new Date();
       d.setHours(0, 0, 0, 0);
       if (period === 'month') d.setDate(1);
-      else if (period === 'today') {}
       else if (period === 'week') d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-      else return null;
+      else if (period !== 'today') return null;
       return d.toISOString();
     }
 
-    function setLbPeriod(period) {
-      _lbPeriod = period;
-      document.querySelectorAll('#lb-period-tabs .stats-tab').forEach(btn => {
-        const on = btn.dataset.period === period;
-        btn.classList.toggle('stats-tab-active', on);
-        btn.classList.toggle('stats-tab-inactive', !on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      loadLeaderboard();
-    }
-
-    async function showLeaderboard() {
+    function showLeaderboard(game, period) {
+      if (game) _lbGame = game;
+      if (period) _lbPeriod = period;
       go('s-leaderboard');
+      bdGameTabs('lb-games', _lbGame, g => { _lbGame = g; lbPeriods(); loadLeaderboard(); });
+      lbPeriods();
       return loadLeaderboard();
     }
 
-    async function loadLeaderboard() {
-      const loadId = ++_lbLoadId;
-      document.getElementById('lb-loading').textContent = 'Loading…';
-      document.getElementById('lb-loading').style.display = 'block';
-      document.getElementById('lb-content').style.display = 'none';
+    function lbPeriods() {
+      const last = _lbGame === 'career' ? 'daily' : 'today';
+      if (_lbPeriod === 'daily' || _lbPeriod === 'today') _lbPeriod = last;
+      bdTabs('lb-periods', [['all', 'All time'], ['month', 'Month'], ['week', 'Week'], [last, last === 'daily' ? 'Daily' : 'Today']], _lbPeriod, p => { _lbPeriod = p; loadLeaderboard(); });
+    }
 
-      try {
-        const since = lbPeriodSince(_lbPeriod);
-        const inPeriod = q => since ? q.gte('created_at', since) : q;
-        const topRating = squad => squad && squad.length ? Math.max(...squad.map(p => p.r || 0)) : 0;
-        const fmtDate = iso => iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    // Every fetch gives { list, mine }: the top 100, and your own best when it is outside them.
+    async function careerBoard(since) {
+      const day = _lbPeriod === 'daily' ? new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date()) : null;
+      await CareerScores.send();
+      const { data, error } = await sb.rpc('quick_career_leaderboard', { since, day, me: AUTH_USER ? AUTH_USER.id : null });
+      if (error) throw error;
+      const list = (data || []).map(r => ({
+        rank: Number(r.rank), name: r.username || 'Player', me: !!AUTH_USER && r.user_id === AUTH_USER.id, val: nfmt(r.score), unit: 'points',
+        sub: `${esc(r.ending)}, ${r.role === 'bowl' ? plural(r.wickets, 'wicket') : plural(r.runs, 'run')}${r.tests ? `, ${plural(r.tests, 'Test')}` : ''}`,
+      }));
+      return { list: list.filter(r => r.rank <= 100), mine: list.find(r => r.me && r.rank > 100) };
+    }
 
-        // Fetch top 100 winning runs + user's own best winning run (1 row each)
-        const myWinQueries = AUTH_USER ? [
-          inPeriod(sb.from('runs').select('user_id,group_wins,team_rating,squad,created_at').eq('user_id', AUTH_USER.id).eq('final_won', true)).order('group_wins', { ascending: false }).order('team_rating', { ascending: false }).order('created_at', { ascending: false }).limit(1),
-          inPeriod(sb.from('test_runs').select('user_id,wins,draws,losses,team_rating,squad,created_at').eq('user_id', AUTH_USER.id).eq('final_won', true)).order('wins', { ascending: false }).order('team_rating', { ascending: false }).order('created_at', { ascending: false }).limit(1),
-          inPeriod(sb.from('wc_runs').select('user_id,wins,losses,team_rating,squad,created_at').eq('user_id', AUTH_USER.id).eq('final_won', true)).order('wins', { ascending: false }).order('team_rating', { ascending: false }).order('created_at', { ascending: false }).limit(1),
-        ] : [Promise.resolve({data:[]}), Promise.resolve({data:[]}), Promise.resolve({data:[]})];
-
-        // Career Mode ranks careers, not single winning runs — career_leaderboard
-        // (sql/career_leaderboard.sql) sums each career's seasons in the period,
-        // ranks by MVP points and returns the top 100 plus the user's own careers.
-        const [{ data: allRuns }, { data: allTestRuns }, { data: allWCRuns }, { data: careerRows }, { data: myWinRun }, { data: myTestWinRun }, { data: myWCWinRun }] = await Promise.all([
-          inPeriod(sb.from('runs').select('user_id,group_wins,team_rating,squad,created_at').eq('final_won', true)).order('group_wins', { ascending: false }).order('team_rating', { ascending: false }).order('created_at', { ascending: false }).limit(100),
-          inPeriod(sb.from('test_runs').select('user_id,wins,draws,losses,team_rating,squad,created_at').eq('final_won', true)).order('wins', { ascending: false }).order('team_rating', { ascending: false }).order('created_at', { ascending: false }).limit(100),
-          inPeriod(sb.from('wc_runs').select('user_id,wins,losses,team_rating,squad,created_at').eq('final_won', true)).order('wins', { ascending: false }).order('team_rating', { ascending: false }).order('created_at', { ascending: false }).limit(100),
-          sb.rpc('career_leaderboard', { since, me: AUTH_USER ? AUTH_USER.id : null }),
-          ...myWinQueries,
-        ]);
-
-        // Resolve usernames for top 100
-        const neededIds = [...new Set([...(allRuns||[]), ...(allTestRuns||[]), ...(allWCRuns||[])].map(r => r.user_id))];
-        const { data: allUsers } = neededIds.length ? await sb.from('users_public').select('id,username').in('id', neededIds) : { data: [] };
-        const userMap = {};
-        (allUsers || []).forEach(u => { userMap[u.id] = u.username; });
-
-        // Build boards
-        const t20Board = (allRuns || []).map(r => ({
-          username: userMap[r.user_id] || '—',
-          uid: r.user_id,
-          totalWins: (r.group_wins || 0) + 3,
-          totalLosses: 19 - ((r.group_wins || 0) + 3),
-          rating: r.team_rating || 0,
-          topPlayer: topRating(r.squad),
-          isMe: AUTH_USER && r.user_id === AUTH_USER.id,
-          date: fmtDate(r.created_at),
-        }));
-
-        const testBoard = (allTestRuns || []).map(r => {
-          let wins = r.wins || 0;
-          if (wins + (r.draws||0) + (r.losses||0) < 21) wins += 1;
-          return {
-            username: userMap[r.user_id] || '—',
-            uid: r.user_id,
-            wins,
-            losses: r.losses || 0,
-            rating: r.team_rating || 0,
-            topPlayer: topRating(r.squad),
-            isMe: AUTH_USER && r.user_id === AUTH_USER.id,
-            date: fmtDate(r.created_at),
-          };
-        });
-
-        // WC's stored wins/losses already cover every match actually played across
-        // the whole tournament (group + Super Sixes + semi + final) — no reconstruction
-        // needed, unlike T20's group_wins-only column or Test's possibly-incomplete count.
-        const wcBoard = (allWCRuns || []).map(r => ({
-          username: userMap[r.user_id] || '—',
-          uid: r.user_id,
-          wins: r.wins || 0,
-          losses: r.losses || 0,
-          rating: r.team_rating || 0,
-          topPlayer: topRating(r.squad),
-          isMe: AUTH_USER && r.user_id === AUTH_USER.id,
-          date: fmtDate(r.created_at),
-        }));
-
-        const CAREER_TIER_LABEL = { 1: 'Local Club', 2: 'County 2nd XI' };
-        const careerEntries = (careerRows || []).map(r => ({
-          username: r.username || '—',
-          uid: r.user_id,
-          mvp: r.mvp_points || 0,
-          rating: r.best_ovr || 0,
-          sub: `${r.player_name} · ${CAREER_TIER_LABEL[r.highest_tier] || `Tier ${r.highest_tier}`}`,
-          isMe: AUTH_USER && r.user_id === AUTH_USER.id,
-          date: fmtDate(r.last_season_at),
-          rank: r.rank,
-        }));
-        const careerBoard = careerEntries.filter(e => e.rank <= 100);
-        const myCareerRankEntry = careerEntries.find(e => e.isMe && e.rank > 100) || null;
-
-        // Calculate true rank for signed-in user if they're not in the top 100
-        let myT20RankEntry = null, myTestRankEntry = null, myWCRankEntry = null;
-        if (AUTH_USER) {
-          const inT20Top = t20Board.some(e => e.isMe);
-          if (!inT20Top && myWinRun && myWinRun[0]) {
-            const b = myWinRun[0];
-            const gw = b.group_wins || 0, tr = b.team_rating || 0;
-            const [{ count: c1 }, { count: c2 }, { count: c3 }] = await Promise.all([
-              inPeriod(sb.from('runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).gt('group_wins', gw),
-              inPeriod(sb.from('runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).eq('group_wins', gw).gt('team_rating', tr),
-              inPeriod(sb.from('runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).eq('group_wins', gw).eq('team_rating', tr).gt('created_at', b.created_at),
-            ]);
-            myT20RankEntry = { username: AUTH_USER.username, uid: AUTH_USER.id, totalWins: gw + 3, totalLosses: 19 - (gw + 3), rating: tr, topPlayer: topRating(b.squad), isMe: true, date: fmtDate(b.created_at), rank: (c1||0) + (c2||0) + (c3||0) + 1 };
-          }
-
-          const inTestTop = testBoard.some(e => e.isMe);
-          if (!inTestTop && myTestWinRun && myTestWinRun[0]) {
-            const b = myTestWinRun[0];
-            let wins = b.wins || 0;
-            if (wins + (b.draws||0) + (b.losses||0) < 21) wins += 1;
-            const tr = b.team_rating || 0;
-            const [{ count: c1 }, { count: c2 }, { count: c3 }] = await Promise.all([
-              inPeriod(sb.from('test_runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).gt('wins', b.wins || 0),
-              inPeriod(sb.from('test_runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).eq('wins', b.wins || 0).gt('team_rating', tr),
-              inPeriod(sb.from('test_runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).eq('wins', b.wins || 0).eq('team_rating', tr).gt('created_at', b.created_at),
-            ]);
-            myTestRankEntry = { username: AUTH_USER.username, uid: AUTH_USER.id, wins, losses: b.losses || 0, rating: tr, topPlayer: topRating(b.squad), isMe: true, date: fmtDate(b.created_at), rank: (c1||0) + (c2||0) + (c3||0) + 1 };
-          }
-
-          const inWCTop = wcBoard.some(e => e.isMe);
-          if (!inWCTop && myWCWinRun && myWCWinRun[0]) {
-            const b = myWCWinRun[0];
-            const tr = b.team_rating || 0;
-            const [{ count: c1 }, { count: c2 }, { count: c3 }] = await Promise.all([
-              inPeriod(sb.from('wc_runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).gt('wins', b.wins || 0),
-              inPeriod(sb.from('wc_runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).eq('wins', b.wins || 0).gt('team_rating', tr),
-              inPeriod(sb.from('wc_runs').select('*', { count: 'exact', head: true }).eq('final_won', true)).eq('wins', b.wins || 0).eq('team_rating', tr).gt('created_at', b.created_at),
-            ]);
-            myWCRankEntry = { username: AUTH_USER.username, uid: AUTH_USER.id, wins: b.wins || 0, losses: b.losses || 0, rating: tr, topPlayer: topRating(b.squad), isMe: true, date: fmtDate(b.created_at), rank: (c1||0) + (c2||0) + (c3||0) + 1 };
-          }
-        }
-
-        if (loadId !== _lbLoadId) return;
-        document.getElementById('lb-loading').style.display = 'none';
-        document.getElementById('lb-content').style.display = 'block';
-
-        const periodLabel = _lbPeriod === 'today' ? 'today' : _lbPeriod === 'week' ? 'this week' : _lbPeriod === 'month' ? 'this month' : '';
-
-        function renderLbTab(mode) {
-          _lbMode = mode;
-          ['t20', 'test', 'wc', 'career'].forEach(m => {
-            const tab = document.getElementById('lb-tab-' + m);
-            tab.classList.toggle('stats-tab-active', mode === m);
-            tab.classList.toggle('stats-tab-inactive', mode !== m);
-          });
-
-          const isCareer = mode === 'career';
-          const board = mode === 't20' ? t20Board : mode === 'test' ? testBoard : mode === 'wc' ? wcBoard : careerBoard;
-          if (!board.length) {
-            document.getElementById('lb-panel').innerHTML = `<div style="text-align:center;color:#606080;font-size:13px;padding:40px 0">${isCareer ? 'No career seasons' : 'No winning runs'} ${periodLabel || 'yet'}.</div>`;
-            return;
-          }
-          // Career rows lead with the career's player name + highest tier; the
-          // run boards keep their OVR line.
-          const lbSub = e => e.sub || `OVR ${e.rating||'—'}`;
-
-          const top100 = board.slice(0, 100);
-
-          const wl = (entry, big, countUp) => {
-            if (isCareer) {
-              const ps = big ? '32px' : '16px';
-              const us = big ? '13px' : '10px';
-              const num = countUp ? `<span class="ov-count" data-count="${entry.mvp}" style="font-size:${ps};font-weight:900;color:#fff">0</span>` : `<span style="font-size:${ps};font-weight:900;color:#fff">${entry.mvp.toLocaleString()}</span>`;
-              return `${num}<span style="font-size:${us};font-weight:700;color:#8080a0;margin-left:3px">MVP</span>`;
-            }
-            const w = mode === 't20' ? entry.totalWins : entry.wins;
-            const l = mode === 't20' ? entry.totalLosses : entry.losses;
-            const ws = big ? '32px' : '16px';
-            const ds = big ? '17px' : '13px';
-            const wSpan = countUp ? `<span class="ov-count" data-count="${w}" style="font-size:${ws};font-weight:900;color:#4ade80">0</span>` : `<span style="font-size:${ws};font-weight:900;color:#4ade80">${w}</span>`;
-            const lSpan = countUp ? `<span class="ov-count" data-count="${l}" style="font-size:${ws};font-weight:900;color:#f87171">0</span>` : `<span style="font-size:${ws};font-weight:900;color:#f87171">${l}</span>`;
-            return `${wSpan}<span style="font-size:${ds};font-weight:700;color:#8080a0">-</span>${lSpan}`;
-          };
-
-          // Podium — rank 1 gets a distinct gold treatment (Floodlight Rule's one
-          // permitted highlighted stat) so the top run reads as the hero, not just
-          // another card in a row.
-          const podiumCard = (entry, rank, big) => {
-            if (!entry) return `<div style="flex:1"></div>`;
-            const rankLabel = rank === 1 ? '👑' : rank === 2 ? '🥈' : '🥉';
-            const meHighlight = entry.isMe ? ';outline:2px solid #4040a0' : '';
-            if (rank === 1) {
-              return `<div class="lb-podium-1${entry.isMe?' lb-podium-me':''}" style="width:100%${meHighlight}">
-                <div style="font-size:30px;margin-bottom:6px">${rankLabel}</div>
-                <div style="font-size:19px;font-weight:900;color:${entry.isMe?'#fff':'#ffe9b8'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${entry.username}${entry.isMe?' ✦':''}</div>
-                <div style="font-size:11px;color:#c9a860;margin:5px 0;font-weight:700;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${lbSub(entry)}</div>
-                <div style="margin-top:8px">${wl(entry, true, true)}</div>
-                ${entry.date ? `<div style="font-size:9px;color:#8a7440;margin-top:6px">${entry.date}</div>` : ''}
-              </div>`;
-            }
-            const tint = rank === 2 ? '#15151f' : '#1a140d';
-            const border = rank === 2 ? '#a0a0c0' : '#cd7f32';
-            return `<div style="flex:1;background:${tint};border:1px solid ${border};border-radius:12px;padding:12px 10px;text-align:center${meHighlight}">
-              <div style="font-size:16px;margin-bottom:4px">${rankLabel}</div>
-              <div style="font-size:12px;font-weight:800;color:${entry.isMe?'#f9c846':'#e0e0f0'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${entry.username}${entry.isMe?' ✦':''}</div>
-              <div style="font-size:10px;color:#8080a0;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${lbSub(entry)}</div>
-              <div style="margin-top:4px">${wl(entry, false)}</div>
-              ${entry.date ? `<div style="font-size:9px;color:#606080;margin-top:4px">${entry.date}</div>` : ''}
-            </div>`;
-          };
-
-          const podiumHTML = `
-          <div class="ov-reveal" style="margin-bottom:8px">${podiumCard(board[0], 1, true)}</div>
-          <div class="ov-reveal" style="display:flex;gap:8px;margin-bottom:16px">
-            ${podiumCard(board[1], 2, false)}
-            ${podiumCard(board[2], 3, false)}
-          </div>`;
-
-          const makeRow = (entry, i, highlight) => {
-            const pos = i + 1;
-            const posLabel = `<span style="font-size:12px;color:#8080a0;font-weight:700">${pos}</span>`;
-            const meStyle = highlight ? ';background:#0a0a18;border:1px solid #2a2a50;border-radius:8px' : '';
-            return `<div class="ov-row-reveal" style="display:flex;align-items:center;gap:10px;padding:9px 8px${meStyle};margin-bottom:2px">
-              <div style="width:28px;text-align:center;flex-shrink:0">${posLabel}</div>
-              <div style="flex:1;min-width:0;text-align:left">
-                <div style="font-size:13px;font-weight:${highlight?'900':'700'};color:${highlight?'#f9c846':'#e0e0f0'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${entry.username}${highlight?' ✦':''}</div>
-                <div style="font-size:10px;color:#8080a0;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${lbSub(entry)}${entry.date ? ` · ${entry.date}` : ''}</div>
-              </div>
-              <div style="text-align:right;flex-shrink:0">${wl(entry, false)}</div>
-            </div>`;
-          };
-
-          // Show positions 4–100 in list (1–3 are in podium)
-          const listEntries = top100.slice(3);
-          const rows = listEntries.map((entry, i) => makeRow(entry, i + 3, entry.isMe)).join('');
-
-          // User's best run — show below top 100 if they're not already in it
-          let myRankRow = '';
-          if (AUTH_USER && !board.some(e => e.isMe)) {
-            const myEntry = mode === 't20' ? myT20RankEntry : mode === 'test' ? myTestRankEntry : mode === 'wc' ? myWCRankEntry : myCareerRankEntry;
-            if (myEntry) {
-              myRankRow = `<div class="ov-stagger" style="margin-top:10px;background:#0a0a14;border:1px solid #2a2a50;border-radius:10px;padding:6px">
-                <div style="font-size:10px;color:#8080a0;text-align:center;margin-bottom:4px;font-weight:700;letter-spacing:1px;text-transform:uppercase">${isCareer ? 'Your best career' : 'Your best winning run'} · #${myEntry.rank.toLocaleString()} on leaderboard</div>
-                ${makeRow(myEntry, myEntry.rank - 1, true)}
-              </div>`;
-            }
-          }
-
-          document.getElementById('lb-panel').innerHTML = `
-            ${podiumHTML}
-            <div class="ov-stagger" style="background:#0d0d12;border:1px solid #1a1a24;border-radius:12px;padding:8px 6px">${rows || '<div style="text-align:center;color:#8080a0;font-size:12px;padding:10px">No more entries</div>'}</div>
-            ${myRankRow}
-            <div style="font-size:10px;color:#5a5a70;text-align:center;margin-top:10px">${isCareer
-              ? `Top 100 careers${periodLabel ? ` · seasons finished ${periodLabel}` : ''} · ranked by MVP points (runs + 20 per wicket + 20 per catch/stumping)`
-              : `Winners only · top 100${periodLabel ? ` · ${periodLabel}` : ''} · ranked by wins → OVR → most recent`}</div>`;
-          requestAnimationFrame(() => wireReveals(document.getElementById('lb-panel')));
-        }
-
-        window.renderLbTab = renderLbTab;
-        document.getElementById('lb-content').innerHTML = `
-          <div class="ov-reveal lb-mode-tabs" style="display:flex;gap:6px;margin-bottom:18px">
-            <button id="lb-tab-t20"  class="stats-tab stats-tab-active"  onclick="renderLbTab('t20')">T20 Blast</button>
-            <button id="lb-tab-test" class="stats-tab stats-tab-inactive" onclick="renderLbTab('test')">Test Cricket</button>
-            <button id="lb-tab-wc"   class="stats-tab stats-tab-inactive" onclick="renderLbTab('wc')">World Cup</button>
-            <button id="lb-tab-career" class="stats-tab stats-tab-inactive" onclick="renderLbTab('career')">Career Mode</button>
-          </div>
-          <div id="lb-panel"></div>`;
-
-        requestAnimationFrame(() => wireReveals(document.getElementById('s-leaderboard')));
-        renderLbTab(_lbMode);
-
-      } catch(e) {
-        if (loadId !== _lbLoadId) return;
-        document.getElementById('lb-loading').textContent = 'Could not load leaderboard.';
-        console.error(e);
+    async function draftBoard(g, since) {
+      const won = (cols, opt) => { const q = sb.from(g.table).select(cols, opt).eq('final_won', true); return since ? q.gte('created_at', since) : q; };
+      const sorted = q => q.order(g.win, { ascending: false }).order('team_rating', { ascending: false }).order('created_at', { ascending: false });
+      const cols = `user_id,${g.win},team_rating,created_at,final_won${g.table === 'runs' ? ',qualified,qf_won,sf_won' : ',losses'}${g.drawn ? ',draws' : ''}`;
+      const [top, own] = await Promise.all([sorted(won(cols)).limit(100), AUTH_USER ? sorted(won(cols).eq('user_id', AUTH_USER.id)).limit(1) : { data: [] }]);
+      if (top.error) throw top.error;
+      const rows = top.data || [], ids = [...new Set(rows.map(r => r.user_id))], names = {};
+      if (ids.length) ((await sb.from('users_public').select('id,username').in('id', ids)).data || []).forEach(u => { names[u.id] = u.username; });
+      const entry = (r, rank) => ({
+        rank, name: names[r.user_id] || 'Player', me: !!AUTH_USER && r.user_id === AUTH_USER.id, val: `${g.won(r)}-${g.lost(r)}`,
+        sub: `Team rating ${nfmt(r.team_rating)}, ${g.drawn && g.drawn(r) ? `${g.drawn(r)} drawn, ` : ''}${bdDate(r.created_at, true)}`,
+      });
+      const list = rows.map((r, i) => entry(r, i + 1)), b = (own.data || [])[0];
+      let mine;
+      if (b && !list.some(r => r.me)) {
+        const n = b[g.win] || 0, tr = b.team_rating || 0, count = () => won('*', { count: 'exact', head: true });
+        const above = await Promise.all([count().gt(g.win, n), count().eq(g.win, n).gt('team_rating', tr), count().eq(g.win, n).eq('team_rating', tr).gt('created_at', b.created_at)]);
+        names[b.user_id] = AUTH_USER.username;
+        mine = entry(b, above.reduce((t, a) => t + (a.count || 0), 1));
       }
+      return { list, mine };
     }
 
-    function buildT20Stats(runs) {
-        if (!runs.length) {
-          return `<div style="text-align:center;color:#8080a0;font-size:13px;padding:40px 0">
-            No T20 runs yet — complete a Blast season to see your stats here.
-          </div>`;
-        }
+    async function loadLeaderboard() {
+      const id = ++_lbLoadId, game = _lbGame, g = BOARD_GAMES[game], panel = document.getElementById('lb-panel'), daily = _lbPeriod === 'daily';
+      document.getElementById('s-leaderboard').style.setProperty('--m', g.m);
+      panel.innerHTML = bdNote('Loading the leaderboard');
+      let board;
+      try { const since = lbPeriodSince(_lbPeriod); board = await (game === 'career' ? careerBoard(since) : draftBoard(g, since)); } catch (e) { console.error(e); }
+      if (id !== _lbLoadId) return;
+      if (!board) { panel.innerHTML = bdNote('We could not load the leaderboard.', '<button class="hm-ghost" onclick="loadLeaderboard()">Try again</button>'); return; }
 
-        const total      = runs.length;
-        const qualified  = runs.filter(r => r.qualified).length;
-        const qfWon      = runs.filter(r => r.qf_won).length;
-        const sfWon      = runs.filter(r => r.sf_won).length;
-        const finalWon   = runs.filter(r => r.final_won).length;
-        const totalWinsAll = runs.reduce((s,r) => s + (r.group_wins||0) + (r.qf_won?1:0) + (r.sf_won?1:0) + (r.final_won?1:0), 0);
-        const totalGamesAll = runs.reduce((s,r) => s + 16 + (r.qualified?1:0) + (r.qf_won?1:0) + (r.sf_won?1:0), 0);
-        const avgWins      = totalGamesAll ? (totalWinsAll / total).toFixed(1) : '0.0';
-        const avgRating    = Math.round(runs.reduce((s,r) => s + (r.team_rating||0), 0) / total);
+      const when = { all: 'yet', month: 'this month', week: 'this week', today: 'today', daily: 'today' }[_lbPeriod], { list, mine } = board;
+      const how = game === 'career'
+        ? `${daily ? "Today's career only. Everyone gets the same player and one go." : "Each player's best career."} Top 100 by career score.`
+        : 'Winning teams only. Top 100 by wins, then team rating, then most recent.';
+      const signIn = AUTH_USER ? '' : bdNote('Sign in to get your name on here.', '<button class="hm-ghost" onclick="openAuthModal()">Sign in</button>');
+      const play = game === 'career' ? `<a class="hm-cta" href="/career.html#${daily ? 'daily' : 'new'}">${daily ? "Play today's career" : 'Start a career'}</a>` : `<button class="hm-cta" onclick="selectMode('${game}')">Draft a team</button>`;
+      if (!list.length) { panel.innerHTML = bdNote(game === 'career' ? `Nobody has finished ${daily ? "today's career yet" : `a career ${when}`}. You could be the first.` : `Nobody has won it ${when}. You could be the first.`, play) + signIn; return; }
 
-        const playerCount = {};
-        runs.forEach(r => {
-          if (!r.squad) return;
-          r.squad.forEach(p => { if (!p.n) return; playerCount[p.n] = (playerCount[p.n] || 0) + 1; });
-        });
-        const topPlayers = Object.entries(playerCount).sort((a,b) => b[1] - a[1]).slice(0, 5);
-
-        const resultRank = r => r.final_won ? 6 : r.sf_won ? 5 : r.qf_won ? 4 : r.qualified ? 3 : (10 - (r.group_pos||9));
-        const bestRun = [...runs].sort((a,b) => {
-          const rd = resultRank(b) - resultRank(a);
-          return rd !== 0 ? rd : (b.group_wins||0) - (a.group_wins||0);
-        })[0];
-
-        function pct(n) { return total ? Math.round((n / total) * 100) : 0; }
-        function stageBarRow(label, n, color) {
-          const p = pct(n);
-          return `<div class="stage-bar-row ov-row-reveal">
-            <div class="stage-bar-label">${label}</div>
-            <div class="stage-bar-track"><div class="stage-bar-fill bar-fill" data-pct="${p}" style="width:0%;background:${color}"></div></div>
-            <div class="stage-bar-pct" style="color:${color}">${p}%</div>
-          </div>`;
-        }
-
-        const recentHTML = runs.slice(0, 10).map(r => {
-          let result, col;
-          if      (r.final_won)  { result = '🏆 Champions';   col = '#f9c846'; }
-          else if (r.sf_won)     { result = '🥈 Runners-up';  col = '#c084fc'; }
-          else if (r.qf_won)     { result = '🏟️ Semis';       col = '#818cf8'; }
-          else if (r.qualified)  { result = '🎟️ QF exit';     col = '#60a5fa'; }
-          else                   { result = `${ordinal(r.group_pos||9)} group`; col = '#f87171'; }
-          const dateStr = new Date(r.created_at).toLocaleDateString('en-GB', { day:'numeric', month:'short' });
-          return `<div class="recent-run-row ov-row-reveal">
-            <div style="text-align:left">
-              <div style="font-size:13px;font-weight:700;color:${col}">${result}</div>
-              <div style="font-size:11px;color:#8080a0;margin-top:1px">${r.group_wins||0}W · ${16-(r.group_wins||0)}L · OVR ${r.team_rating||'—'} · ${dateStr}</div>
-            </div>
-          </div>`;
-        }).join('');
-
-        const brResult = bestRun.final_won ? '🏆 Champions' : bestRun.sf_won ? '🥈 Runners-up' : bestRun.qf_won ? '🏟️ Semis' : bestRun.qualified ? '🎟️ QF exit' : `${ordinal(bestRun.group_pos||9)} group`;
-        const brCol    = bestRun.final_won ? '#f9c846' : bestRun.sf_won ? '#c084fc' : bestRun.qf_won ? '#818cf8' : bestRun.qualified ? '#60a5fa' : '#f87171';
-        const brKoW    = (bestRun.qf_won?1:0)+(bestRun.sf_won?1:0)+(bestRun.final_won?1:0);
-        const brKoL    = (bestRun.qualified&&!bestRun.qf_won?1:0)+(bestRun.qf_won&&!bestRun.sf_won?1:0)+(bestRun.sf_won&&!bestRun.final_won?1:0);
-        const brTotalW = (bestRun.group_wins||0) + brKoW;
-        const brTotalL = (16-(bestRun.group_wins||0)) + brKoL;
-        const brDate   = new Date(bestRun.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-
-        const mostUsedHTML = topPlayers.map(([name, count], i) => `
-          <div class="recent-run-row ov-row-reveal">
-            <div style="display:flex;align-items:center;gap:10px;text-align:left">
-              <div style="font-size:13px;font-weight:800;color:${i===0?'#f9c846':'#606070'};width:16px">${i===0?'⭐':''+(i+1)}</div>
-              <div style="font-size:13px;font-weight:${i===0?'800':'700'};color:${i===0?'#f9c846':'#d0d0e8'}">${name}</div>
-            </div>
-            <div style="font-size:12px;font-weight:800;color:${i===0?'#f9c846':'#8080a0'}">${count}× drafted</div>
-          </div>`).join('');
-
-        return `
-          <div class="stats-grid ov-reveal">
-            <div class="stats-box"><div class="stats-n ov-count" data-count="${total}" style="color:#60a5fa">0</div><div class="stats-l">Total drafts</div></div>
-            <div class="stats-box"><div class="stats-n ov-count" data-count="${finalWon}" style="color:#f9c846">0</div><div class="stats-l">Blast Wins</div></div>
-            <div class="stats-box"><div class="stats-n" style="color:#60a5fa">${avgWins}</div><div class="stats-l">Avg wins</div></div>
-            <div class="stats-box"><div class="stats-n" style="color:${ratingColor(avgRating)}">${avgRating||'—'}</div><div class="stats-l">Avg team OVR</div></div>
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin-bottom:8px;text-align:left">Best run</div>
-          <div class="ov-reveal" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:14px 16px;margin-bottom:8px">
-            <div style="display:flex;align-items:center;justify-content:space-between">
-              <div style="text-align:left">
-                <div style="font-size:15px;font-weight:800;color:${brCol}">${brResult}</div>
-                <div style="font-size:11px;color:#8080a0;margin-top:3px">OVR ${bestRun.team_rating||'—'} · ${brDate}</div>
-              </div>
-              <div style="text-align:right">
-                <div style="font-size:22px;font-weight:900;letter-spacing:-1px"><span style="color:#4ade80">${brTotalW}W</span><span style="color:#606070">-</span><span style="color:#f87171">${brTotalL}L</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">
-            Knockout reach
-          </div>
-          <div class="stage-bar ov-stagger">
-            ${stageBarRow('Qualified', qualified, '#60a5fa')}
-            ${stageBarRow('QF won',    qfWon,     '#818cf8')}
-            ${stageBarRow('SF won',    sfWon,     '#c084fc')}
-            ${stageBarRow('Champions', finalWon,  '#f9c846')}
-          </div>
-
-          ${topPlayers.length ? `
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">Most drafted players</div>
-          <div class="ov-stagger" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:4px 16px">${mostUsedHTML}</div>` : ''}
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">Recent runs</div>
-          <div class="ov-stagger" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:4px 16px">${recentHTML}</div>`;
-    }
-
-    function buildTestStats(runs) {
-        if (!runs || !runs.length) {
-          return `<div style="text-align:center;color:#8080a0;font-size:13px;padding:40px 0">
-            No Test cycles yet — complete a WTC cycle to see your stats here.
-          </div>`;
-        }
-
-        const total      = runs.length;
-        const qualified  = runs.filter(r => r.qualified).length;
-        const finalWon   = runs.filter(r => r.final_won).length;
-        const avgWins    = (runs.reduce((s,r) => s + (r.wins||0), 0) / total).toFixed(1);
-        const avgRating  = Math.round(runs.reduce((s,r) => s + (r.team_rating||0), 0) / total);
-
-        const playerCount = {};
-        runs.forEach(r => {
-          if (!r.squad) return;
-          r.squad.forEach(p => { if (!p.n) return; playerCount[p.n] = (playerCount[p.n] || 0) + 1; });
-        });
-        const topPlayers = Object.entries(playerCount).sort((a,b) => b[1] - a[1]).slice(0, 5);
-
-        const resultRank = r => r.final_won ? 1000 : r.qualified ? 100 : (10 - (r.wtc_pos||9));
-        const bestRun = [...runs].sort((a,b) => {
-          const rd = resultRank(b) - resultRank(a);
-          return rd !== 0 ? rd : (b.wins||0) - (a.wins||0);
-        })[0];
-
-        function pct(n) { return total ? Math.round((n / total) * 100) : 0; }
-        function stageBarRow(label, n, color) {
-          const p = pct(n);
-          return `<div class="stage-bar-row ov-row-reveal">
-            <div class="stage-bar-label">${label}</div>
-            <div class="stage-bar-track"><div class="stage-bar-fill bar-fill" data-pct="${p}" style="width:0%;background:${color}"></div></div>
-            <div class="stage-bar-pct" style="color:${color}">${p}%</div>
-          </div>`;
-        }
-
-        const recentHTML = runs.slice(0, 10).map(r => {
-          let result, col;
-          if      (r.final_won)  { result = '🏆 WTC Champions'; col = '#f9c846'; }
-          else if (r.qualified)  { result = '🥈 WTC Finalist';   col = '#c084fc'; }
-          else                   { result = `${ordinal(r.wtc_pos||9)} in WTC`;   col = '#f87171'; }
-          const dateStr = new Date(r.created_at).toLocaleDateString('en-GB', { day:'numeric', month:'short' });
-          return `<div class="recent-run-row ov-row-reveal">
-            <div style="text-align:left">
-              <div style="font-size:13px;font-weight:700;color:${col}">${result}</div>
-              <div style="font-size:11px;color:#8080a0;margin-top:1px">${r.wins||0}W · ${r.draws||0}D · ${r.losses||0}L · OVR ${r.team_rating||'—'} · ${dateStr}</div>
-            </div>
-          </div>`;
-        }).join('');
-
-        const brResult = bestRun.final_won ? '🏆 WTC Champions' : bestRun.qualified ? '🥈 WTC Finalist' : `${ordinal(bestRun.wtc_pos||9)} in WTC`;
-        const brCol    = bestRun.final_won ? '#f9c846' : bestRun.qualified ? '#c084fc' : '#f87171';
-        const brDate   = new Date(bestRun.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-
-        const mostUsedHTML = topPlayers.map(([name, count], i) => `
-          <div class="recent-run-row ov-row-reveal">
-            <div style="display:flex;align-items:center;gap:10px;text-align:left">
-              <div style="font-size:13px;font-weight:800;color:${i===0?'#f9c846':'#606070'};width:16px">${i===0?'⭐':''+(i+1)}</div>
-              <div style="font-size:13px;font-weight:${i===0?'800':'700'};color:${i===0?'#f9c846':'#d0d0e8'}">${name}</div>
-            </div>
-            <div style="font-size:12px;font-weight:800;color:${i===0?'#f9c846':'#8080a0'}">${count}× drafted</div>
-          </div>`).join('');
-
-        return `
-          <div class="stats-grid ov-reveal">
-            <div class="stats-box"><div class="stats-n ov-count" data-count="${total}" style="color:#60a5fa">0</div><div class="stats-l">Total cycles</div></div>
-            <div class="stats-box"><div class="stats-n ov-count" data-count="${finalWon}" style="color:#f9c846">0</div><div class="stats-l">WTC Wins</div></div>
-            <div class="stats-box"><div class="stats-n" style="color:#60a5fa">${avgWins}</div><div class="stats-l">Avg test wins</div></div>
-            <div class="stats-box"><div class="stats-n" style="color:${ratingColor(avgRating)}">${avgRating||'—'}</div><div class="stats-l">Avg team OVR</div></div>
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin-bottom:8px;text-align:left">Best cycle</div>
-          <div class="ov-reveal" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:14px 16px;margin-bottom:8px">
-            <div style="display:flex;align-items:center;justify-content:space-between">
-              <div style="text-align:left">
-                <div style="font-size:15px;font-weight:800;color:${brCol}">${brResult}</div>
-                <div style="font-size:11px;color:#8080a0;margin-top:3px">OVR ${bestRun.team_rating||'—'} · ${brDate}</div>
-              </div>
-              <div style="text-align:right">
-                <div style="font-size:22px;font-weight:900;letter-spacing:-1px">
-                  <span style="color:#4ade80">${bestRun.wins||0}W</span><span style="color:#fbbf24"> ${bestRun.draws||0}D</span><span style="color:#606070"> </span><span style="color:#f87171">${bestRun.losses||0}L</span>
-                </div>
-                <div style="font-size:11px;color:#8080a0">${ordinal(bestRun.wtc_pos||9)} in WTC · ${bestRun.pct||0}%</div>
-              </div>
-            </div>
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">WTC stage reached</div>
-          <div class="stage-bar ov-stagger">
-            ${stageBarRow('Final reached', qualified, '#c084fc')}
-            ${stageBarRow('WTC Champions', finalWon,  '#f9c846')}
-          </div>
-
-          ${topPlayers.length ? `
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">Most drafted players</div>
-          <div class="ov-stagger" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:4px 16px">${mostUsedHTML}</div>` : ''}
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">Recent cycles</div>
-          <div class="ov-stagger" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:4px 16px">${recentHTML}</div>`;
-    }
-
-    function buildWCStats(runs) {
-        if (!runs || !runs.length) {
-          return `<div style="text-align:center;color:#8080a0;font-size:13px;padding:40px 0">
-            No World Cup runs yet — complete a tournament to see your stats here.
-          </div>`;
-        }
-
-        const total       = runs.length;
-        const qualified   = runs.filter(r => r.qualified).length;
-        const semiReached = runs.filter(r => r.semi_reached).length;
-        const finalWon    = runs.filter(r => r.final_won).length;
-        const avgWins     = (runs.reduce((s,r) => s + (r.wins||0), 0) / total).toFixed(1);
-        const avgRating   = Math.round(runs.reduce((s,r) => s + (r.team_rating||0), 0) / total);
-
-        const playerCount = {};
-        runs.forEach(r => {
-          if (!r.squad) return;
-          r.squad.forEach(p => { if (!p.n) return; playerCount[p.n] = (playerCount[p.n] || 0) + 1; });
-        });
-        const topPlayers = Object.entries(playerCount).sort((a,b) => b[1] - a[1]).slice(0, 5);
-
-        const resultRank = r => r.final_won ? 1000 : r.semi_reached ? 500 : r.qualified ? 100 : (14 - (r.group_pos||14));
-        const bestRun = [...runs].sort((a,b) => {
-          const rd = resultRank(b) - resultRank(a);
-          return rd !== 0 ? rd : (b.wins||0) - (a.wins||0);
-        })[0];
-
-        function pct(n) { return total ? Math.round((n / total) * 100) : 0; }
-        function stageBarRow(label, n, color) {
-          const p = pct(n);
-          return `<div class="stage-bar-row ov-row-reveal">
-            <div class="stage-bar-label">${label}</div>
-            <div class="stage-bar-track"><div class="stage-bar-fill bar-fill" data-pct="${p}" style="width:0%;background:${color}"></div></div>
-            <div class="stage-bar-pct" style="color:${color}">${p}%</div>
-          </div>`;
-        }
-
-        const resultLabel = r => r.final_won ? '🏆 World Cup Champions' : r.semi_reached ? '🏏 Semi-Final Exit' : r.qualified ? '📊 Super Sixes Exit' : `${ordinal(r.group_pos||14)} in Group`;
-        const resultColor = r => r.final_won ? '#f9c846' : r.semi_reached ? '#c084fc' : r.qualified ? '#60a5fa' : '#f87171';
-
-        const recentHTML = runs.slice(0, 10).map(r => {
-          const result = resultLabel(r), col = resultColor(r);
-          const dateStr = new Date(r.created_at).toLocaleDateString('en-GB', { day:'numeric', month:'short' });
-          return `<div class="recent-run-row ov-row-reveal">
-            <div style="text-align:left">
-              <div style="font-size:13px;font-weight:700;color:${col}">${result}</div>
-              <div style="font-size:11px;color:#8080a0;margin-top:1px">${r.wins||0}W · ${r.losses||0}L · OVR ${r.team_rating||'—'} · ${dateStr}</div>
-            </div>
-          </div>`;
-        }).join('');
-
-        const brResult = resultLabel(bestRun), brCol = resultColor(bestRun);
-        const brDate   = new Date(bestRun.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-
-        const mostUsedHTML = topPlayers.map(([name, count], i) => `
-          <div class="recent-run-row ov-row-reveal">
-            <div style="display:flex;align-items:center;gap:10px;text-align:left">
-              <div style="font-size:13px;font-weight:800;color:${i===0?'#f9c846':'#606070'};width:16px">${i===0?'⭐':''+(i+1)}</div>
-              <div style="font-size:13px;font-weight:${i===0?'800':'700'};color:${i===0?'#f9c846':'#d0d0e8'}">${name}</div>
-            </div>
-            <div style="font-size:12px;font-weight:800;color:${i===0?'#f9c846':'#8080a0'}">${count}× drafted</div>
-          </div>`).join('');
-
-        return `
-          <div class="stats-grid ov-reveal">
-            <div class="stats-box"><div class="stats-n ov-count" data-count="${total}" style="color:#60a5fa">0</div><div class="stats-l">Total runs</div></div>
-            <div class="stats-box"><div class="stats-n ov-count" data-count="${finalWon}" style="color:#f9c846">0</div><div class="stats-l">World Cup Wins</div></div>
-            <div class="stats-box"><div class="stats-n" style="color:#60a5fa">${avgWins}</div><div class="stats-l">Avg wins</div></div>
-            <div class="stats-box"><div class="stats-n" style="color:${ratingColor(avgRating)}">${avgRating||'—'}</div><div class="stats-l">Avg team OVR</div></div>
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin-bottom:8px;text-align:left">Best run</div>
-          <div class="ov-reveal" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:14px 16px;margin-bottom:8px">
-            <div style="display:flex;align-items:center;justify-content:space-between">
-              <div style="text-align:left">
-                <div style="font-size:15px;font-weight:800;color:${brCol}">${brResult}</div>
-                <div style="font-size:11px;color:#8080a0;margin-top:3px">OVR ${bestRun.team_rating||'—'} · ${brDate}</div>
-              </div>
-              <div style="text-align:right">
-                <div style="font-size:22px;font-weight:900;letter-spacing:-1px"><span style="color:#4ade80">${bestRun.wins||0}W</span><span style="color:#606070">-</span><span style="color:#f87171">${bestRun.losses||0}L</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">Tournament reach</div>
-          <div class="stage-bar ov-stagger">
-            ${stageBarRow('Super Sixes', qualified,   '#60a5fa')}
-            ${stageBarRow('Semi-Final',  semiReached, '#c084fc')}
-            ${stageBarRow('Champions',   finalWon,    '#f9c846')}
-          </div>
-
-          ${topPlayers.length ? `
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">Most drafted players</div>
-          <div class="ov-stagger" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:4px 16px">${mostUsedHTML}</div>` : ''}
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin:14px 0 8px;text-align:left">Recent runs</div>
-          <div class="ov-stagger" style="width:100%;background:#111118;border:1px solid #1a1a24;border-radius:10px;padding:4px 16px">${recentHTML}</div>`;
+      const name = r => `<span class="bd-name">${esc(r.name)}</span>${r.me ? '<em>You</em>' : ''}`;
+      const row = r => `<li class="${r.me ? 'me' : ''}"><span class="bd-rank">${nfmt(r.rank)}</span><span class="bd-main"><b>${name(r)}</b><small>${r.sub}</small></span><span class="bd-val">${r.val}</span></li>`;
+      const [first, ...rest] = list;
+      panel.innerHTML = `
+        <div class="bd-hero bd-first"><svg class="hm-art" aria-hidden="true"><use href="#${g.art}"/></svg><p>First place</p><strong>${first.val}${first.unit ? ` <small>${first.unit}</small>` : ''}</strong><h2>${name(first)}</h2><p>${first.sub}</p></div>
+        ${mine ? `<h2 class="md-h">Your best</h2><ol class="bd-list">${row(mine)}</ol>` : ''}
+        ${rest.length ? `<ol class="bd-list" start="2">${rest.map(row).join('')}</ol>` : ''}
+        <p class="bd-how">${how}</p>${signIn}`;
     }
 
     function closeSignupNudge() {
@@ -8226,13 +7717,14 @@
     const pickRand = arr => arr[Math.floor(Math.random() * arr.length)];
     function selectMode(mode) {
       GAME_MODE = mode;
-      document.getElementById('mode-btn-t20').classList.toggle('active', mode === 't20');
-      document.getElementById('mode-btn-test').classList.toggle('active', mode === 'test');
-      document.getElementById('mode-btn-wc').classList.toggle('active', mode === 'wc');
       document.getElementById('home-t20-content').style.display = mode === 't20' ? '' : 'none';
       document.getElementById('home-test-content').style.display = mode === 'test' ? '' : 'none';
       document.getElementById('home-wc-content').style.display = mode === 'wc' ? '' : 'none';
-      document.getElementById('home-badge').textContent = mode === 't20' ? 'T20 Blast · Draft Simulator' : mode === 'test' ? 'Test Cricket · WTC Simulator' : 'World Cup · ODI Simulator';
+      document.getElementById('md-title').textContent = { t20: 'T20 Blast', test: 'Test Cricket', wc: 'World Cup' }[mode];
+      document.getElementById('md-use').setAttribute('href', '#art-' + mode);
+      document.getElementById('s-mode').dataset.mode = mode;
+      go('s-mode');
+      document.getElementById('md-title').focus({ preventScroll: true });
       if (mode === 'test') checkForSavedTestGame();
       if (mode === 'wc') checkForSavedWCGame();
     }
@@ -8287,6 +7779,7 @@
     }
 
     async function saveWCRun() {
+      runFinished();
       if (!AUTH_USER) return;
       try {
         const won = WCS.finalResult === 'W';
@@ -8384,7 +7877,6 @@
 
     // ── TEST PLAYER DATABASE ───────────────────────────────────────────────
     // Slots: 1-2 opener, 3 no3, 4-5 mid, 6 allrounder, 7 keeper, 8-9 lower/bowl-ar, 10-11 bowler
-    const TEST_SQUAD_SIZE = 15;
     const TEST_SLOT_DEFS = [
       { pos: 1,  label: "Opener",        desc: "Opening batsman",           needOpener: true,  roles: ["batsman"] },
       { pos: 2,  label: "Opener",        desc: "Opening batsman",           needOpener: true,  roles: ["batsman"] },
@@ -8664,9 +8156,6 @@
       }).join('');
     }
 
-    function roleClass(role) {
-      return { batsman:'bat', allrounder:'all', wicketkeeper:'wk', bowler:'bowl' }[role] || 'bat';
-    }
     function roleLabel(role) {
       return { batsman:'BAT', allrounder:'ALL', wicketkeeper:'WK', bowler:'BOWL' }[role] || role;
     }
@@ -8857,10 +8346,6 @@
       return parts[0][0] + '. ' + parts.slice(1).join(' ');
     }
 
-    function fmtAvg(runs, denom) {
-      if (!denom) return '—';
-      return (runs / denom).toFixed(1);
-    }
 
     const _roleLabel = { batsman: p => p.opener ? 'Opener' : 'Batter', wicketkeeper: () => 'Keeper', allrounder: () => 'All-rounder', bowler: () => 'Bowler' };
     function _rl(p) { return (_roleLabel[p.role] || (() => p.role))(p); }
@@ -9977,7 +9462,6 @@
     }
 
     // ── SESSION-BY-SESSION TEST SIM ────────────────────────────────────────
-    const SESSIONS = ['Morning', 'Afternoon', 'Evening'];
 
     function getEnglandRating() {
       const avg = TS.currentXI.reduce((s,p) => s + p.rating + (TS.playerForm[p.id]||0), 0) / 11;
@@ -10754,58 +10238,6 @@
       return batters;
     }
 
-    function generateTestBowlers(inn, oppName) {
-      let bowlerPool;
-      if (inn.team === 'opp' && TS.currentXI && TS.currentXI.length === 11) {
-        // Sort England's bowlers: specialists first, allrounders next, part-timers last
-        const specialists = TS.currentXI.filter(p => p.role === 'bowler' && p.canBowl);
-        const allrounders = TS.currentXI.filter(p => p.role === 'allrounder' && p.canBowl);
-        const partTimers  = TS.currentXI.filter(p => !['bowler','allrounder'].includes(p.role) && p.canBowl);
-        bowlerPool = [...specialists, ...allrounders, ...partTimers].slice(0, 6).map(p => p.name);
-        if (!bowlerPool.length) bowlerPool = TS.currentXI.slice(7).map(p => p.name).slice(0, 5);
-      } else {
-        const oppId = TS.series[TS.currentSeriesIdx]?.nation?.id || 'aus';
-        const OPP_BOWL = {
-          aus: ["P. Cummins","M. Starc","J. Hazlewood","N. Lyon","C. Green","T. Head"],
-          ind: ["J. Bumrah","M. Shami","M. Siraj","R. Jadeja","R. Ashwin","H. Pandya"],
-          pak: ["S. Afridi","H. Rauf","M. Abbas","N. Ali","M. Nawaz","A. Shafiq"],
-          nz:  ["T. Southee","N. Wagner","M. Henry","M. Bracewell","G. Phillips","D. Mitchell"],
-          sa:  ["K. Rabada","A. Nortje","L. Ngidi","K. Maharaj","M. Jansen","W. Mulder"],
-          sl:  ["A. Fernando","L. Embuldeniya","V. Lakshan","P. Rajapaksa","D. de Silva","A. Mathews"],
-          wi:  ["K. Roach","J. Seales","A. Joseph","G. Motie","J. Holder","J. Blackwood"],
-          ban: ["T. Islam","S. Islam","M. Hasan","K. Hossain","M. Hossain","M. Nawaz"],
-        };
-        bowlerPool = OPP_BOWL[oppId] || OPP_BOWL['aus'];
-      }
-
-      const numBowlers = Math.min(bowlerPool.length, 6);
-      const totalOvers = inn.oversPlayed;
-      const totalWkts  = inn.wkts;
-      const totalRuns  = inn.runs;
-      const rpo = totalOvers > 0 ? totalRuns / totalOvers : 3;
-
-      // Specialist bowlers get 20-25 overs each, part-timers 5-8
-      const overShares = [0.24, 0.21, 0.19, 0.16, 0.12, 0.08].slice(0, numBowlers);
-      // Higher variance wicket shares allow 5-wicket hauls — use exponential dist per bowler
-      // Lead bowler gets ~30-40% of wickets, with noise ±2 to enable 5/6-for figures
-      const wktShares  = [0.35, 0.25, 0.18, 0.12, 0.07, 0.03].slice(0, numBowlers);
-
-      let oversLeft = totalOvers, wktsLeft = totalWkts, runsLeft = totalRuns;
-      return bowlerPool.slice(0, numBowlers).map((name, i) => {
-        const isLast = i === numBowlers - 1;
-        const rawOvers = Math.round(totalOvers * overShares[i] + (Math.random()-0.5)*4);
-        const overs = isLast ? Math.max(1, oversLeft) : Math.max(2, Math.min(rawOvers, oversLeft - (numBowlers - i - 1) * 2));
-        // More variance: ±2.5 enables 5-wicket hauls for top bowlers
-        const rawWkts = Math.round(totalWkts * wktShares[i] + (Math.random()-0.5)*2.5);
-        const wkts = isLast ? Math.max(0, wktsLeft) : Math.max(0, Math.min(Math.min(rawWkts, 7), wktsLeft));
-        const runs = isLast ? Math.max(0, runsLeft) : Math.max(0, Math.round(overs * rpo * (0.85 + Math.random()*0.3)));
-        const maidens = Math.max(0, Math.floor(overs * 0.1 + Math.random()*2));
-        oversLeft = Math.max(0, oversLeft - overs);
-        wktsLeft  = Math.max(0, wktsLeft - wkts);
-        runsLeft  = Math.max(0, runsLeft - runs);
-        return { name, overs, maidens, runs, wickets: wkts };
-      });
-    }
 
 
     function renderTestBatters(batters, wktsNow, complete, chaseWon) {
@@ -10942,17 +10374,6 @@
       }
     }
 
-    function updatePlayerForm(result) {
-      // After each test, update form modifiers
-      TS.currentXI.forEach(p => {
-        const current = TS.playerForm[p.id] || 0;
-        let delta = 0;
-        if (result === 'W') delta = Math.random() < 0.6 ? 2 : 0;
-        else if (result === 'L') delta = Math.random() < 0.5 ? -2 : -1;
-        else delta = Math.floor(Math.random()*3) - 1;
-        TS.playerForm[p.id] = Math.max(-10, Math.min(10, current + delta));
-      });
-    }
 
     function afterTestMatch() {
       const series = TS.series[TS.currentSeriesIdx];
@@ -11294,6 +10715,7 @@
     }
 
     async function showTestEnd(qualified=true, standings=null) {
+      runFinished();
       if (!standings) {
         standings = Object.entries(TS.wtcTable)
           .map(([id,t]) => ({id,...t}))
@@ -11454,6 +10876,7 @@
         <div style="background:#0d0d12;border:1px solid #1a1a24;border-radius:12px;padding:0 14px;margin-bottom:16px">${seriesRecapHTML}</div>` : ''}
 
         <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin-bottom:8px">Final WTC Standings</div>
+        <div data-adspot><div>
         <table class="wtc-table" style="margin-bottom:16px">
           <thead><tr><th>Team</th><th>P</th><th>W</th><th>L</th><th>D</th><th>PCT%</th></tr></thead>
           <tbody>${standings.map((t,i)=>`<tr class="${t.id==='eng'?'my-row':''}">
@@ -11462,8 +10885,9 @@
             <td class="wtc-pct">${t.pct.toFixed(1)}</td>
           </tr>`).join('')}</tbody>
         </table>
+        </div>
 
-        <button class="btn-share-season" onclick="openTestShareModal()" style="margin-top:4px;margin-bottom:16px">📸 Share your season</button>
+        <button class="btn-share-season" onclick="openTestShareModal()" style="margin-top:4px;margin-bottom:16px">📸 Share your season</button></div>
 
         <div class="section-lbl">Your Squad</div>
         <div class="squad-list" style="margin-bottom:24px">${xi.map(p=>{const rk={batsman:'bat',wicketkeeper:'wk',allrounder:'all',bowler:'bowl'}[p.role]||p.role;return`<div class="squad-item si-${rk}"><div><div class="si-name">${p.name}</div><div class="si-meta">${p.year}</div></div><div class="si-right"><span class="rp-badge rpb-${rk}">${RL[rk]||rk.toUpperCase()}</span><div class="rating-badge ${ratingBadgeClass(p.rating)}" style="width:40px;height:40px;font-size:16px">${p.rating}</div></div></div>`}).join('')}</div>
@@ -14103,6 +13527,7 @@
         <div class="ov-stagger" style="background:#0d0d12;border:1px solid #1a1a24;border-radius:12px;padding:0 14px;margin-bottom:16px">${matchRecapHTML}</div>
         </div>`:''}
 
+        <div data-adspot>
         <div class="ov-reveal">
         <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin-bottom:8px">${tblLabel}</div>
         <table class="wtc-table" style="margin-bottom:16px">
@@ -14117,6 +13542,7 @@
           const rk={batsman:'bat',wicketkeeper:'wk',allrounder:'all',bowler:'bowl'}[p.role]||p.role;
           return`<div class="squad-item si-${rk} ov-row-reveal"><div><div class="si-name">${p.name}</div><div class="si-meta">${p.year}</div></div><div class="si-right"><span class="rp-badge rpb-${rk}">${RL[rk]||rk.toUpperCase()}</span><div class="rating-badge ${ratingBadgeClass(p.rating)}" style="width:40px;height:40px;font-size:16px">${p.rating}</div></div></div>`;
         }).join('')}</div>
+        </div>
         </div>
 
         <button class="wc-btn-primary" onclick="startWCDraft()" style="width:100%;padding:14px;background:linear-gradient(135deg,#f9c846,#f97316);border:none;border-radius:12px;color:#0f0f13;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:8px">Play Again</button>
@@ -14412,7 +13838,7 @@
 
       <div style="background:#0d0d12;border:1px solid #1a1a24;border-radius:12px;padding:16px">
         <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6060a0;font-weight:800;margin-bottom:6px">The WTC Cycle</div>
-        <div style="font-size:14px;color:#c0c0d8;line-height:1.6">You play <span style="color:#f9c846;font-weight:800">6 series</span> including a 5-match Ashes — home and away against the world's best. Top the table to reach the <span style="color:#f9c846;font-weight:800">WTC Final at Lord's</span>. Win there and you're World Test Champions. Every point counts.</div>
+        <div style="font-size:14px;color:#c0c0d8;line-height:1.6">You play <span style="color:#f9c846;font-weight:800">6 series</span> including a 5-match Ashes — home and away against the world's best. Finish in the top two to reach the <span style="color:#f9c846;font-weight:800">WTC Final at Lord's</span>. Win there and you're World Test Champions. Every point counts.</div>
       </div>
 
       <div style="background:#0d0d12;border:1px solid #1a1a24;border-radius:12px;padding:16px">
@@ -14834,41 +14260,21 @@
     <div id="wc-end-content" style="width:100%"></div>
   </div>
 
-  <!-- STATS SCREEN -->
+  <!-- LEADERBOARD AND STATS: filled by showLeaderboard() and showStats() -->
   <div id="s-leaderboard" class="screen">
-    <div class="ov-reveal" style="width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-      <div style="text-align:left;min-width:0;flex:1">
-        <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#9090a8;margin-bottom:2px">Global</div>
-        <div style="font-size:24px;font-weight:900;color:#fff">Leaderboard</div>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn-auth-small" onclick="showStats()" style="background:#1a1a2e;border-color:#3a3a60;color:#a0a0d0">📊 Stats</button>
-        <button class="btn-auth-small" onclick="go('s-home')">← Home</button>
-      </div>
-    </div>
-    <div id="lb-period-tabs" class="ov-reveal" style="width:100%;display:flex;gap:6px;margin-bottom:10px">
-      <button class="stats-tab stats-tab-active" data-period="all" aria-pressed="true" onclick="setLbPeriod('all')">All Time</button>
-      <button class="stats-tab stats-tab-inactive" data-period="month" aria-pressed="false" onclick="setLbPeriod('month')">This Month</button>
-      <button class="stats-tab stats-tab-inactive" data-period="week" aria-pressed="false" onclick="setLbPeriod('week')">This Week</button>
-      <button class="stats-tab stats-tab-inactive" data-period="today" aria-pressed="false" onclick="setLbPeriod('today')">Today</button>
-    </div>
-    <div id="lb-loading" style="text-align:center;color:#8080a0;font-size:13px;padding:40px 0">Loading…</div>
-    <div id="lb-content" style="width:100%;display:none"></div>
+    <div class="md-top bd-top"><button onclick="go('s-home')"><svg viewBox="0 0 10 16" width="9" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L2 8l6 6"/></svg>All games</button><button onclick="showStats()">Your stats</button></div>
+    <h2 class="md-title">Leaderboard</h2>
+    <div class="bd-games" id="lb-games" role="group" aria-label="Game"></div>
+    <div class="bd-periods" id="lb-periods" role="group" aria-label="Period"></div>
+    <div id="lb-panel" aria-live="polite"></div>
   </div>
 
   <div id="s-stats" class="screen">
-    <div class="ov-reveal" style="width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-      <div style="text-align:left;min-width:0;flex:1">
-        <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#9090a8;margin-bottom:2px">Your Stats</div>
-        <div style="font-size:24px;font-weight:900;color:#fff" id="stats-username-title">—</div>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn-auth-small" onclick="showLeaderboard()" style="background:#1a1a2e;border-color:#3a3a60;color:#a0a0d0">🏅 Board</button>
-        <button class="btn-auth-small" onclick="go('s-home')">← Home</button>
-      </div>
-    </div>
-    <div id="stats-loading" style="text-align:center;color:#8080a0;font-size:13px;padding:40px 0">Loading stats…</div>
-    <div id="stats-content" style="width:100%;display:none"></div>
+    <div class="md-top bd-top"><button onclick="go('s-home')"><svg viewBox="0 0 10 16" width="9" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L2 8l6 6"/></svg>All games</button><button onclick="showLeaderboard()">Leaderboard</button></div>
+    <h2 class="md-title">Your stats</h2>
+    <p class="bd-user" id="stats-username-title"></p>
+    <div class="bd-games" id="stats-games" role="group" aria-label="Game"></div>
+    <div id="stats-panel" aria-live="polite"></div>
   </div>
 
   <!-- PARTNERS / ADVERTISING PITCH -->
@@ -14882,7 +14288,7 @@
     </div>
 
     <div class="ov-reveal" style="width:100%;text-align:left;margin-bottom:24px">
-      <p style="font-size:14px;color:#c0c0d8;line-height:1.6;margin:0">19-0 is a mobile-first cricket draft and simulation game built by one fan, for cricket fans. Everyone who plays it already loves cricket, and they stick around for full T20 Blasts and Test cycles. Put your brand in front of them.</p>
+      <p style="font-size:14px;color:#c0c0d8;line-height:1.6;margin:0">19-0 is a set of free cricket games built by one fan, for cricket fans. People come to draft all-time teams, chase an unbeaten run, and take one player from club cricket to England in Career Mode. Put your brand in front of them.</p>
     </div>
 
     <div class="ov-reveal" style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#606070;font-weight:800;margin-bottom:10px;text-align:left">Last 30 Days</div>
@@ -14912,7 +14318,7 @@
         <div style="font-size:9px;color:#787890;letter-spacing:1px;text-transform:uppercase;margin-top:3px">Signed Up Users</div>
       </div>
     </div>
-    <div class="ov-reveal" style="font-size:11px;color:#565678;margin-top:-14px;margin-bottom:26px;text-align:center">We only record activity from players who accept the cookie banner, so actual usage is likely a fair bit higher than this.</div>
+    <div class="ov-reveal" style="font-size:11px;color:#565678;margin-top:-14px;margin-bottom:26px;text-align:center">Figures come from our own analytics and are updated by hand.</div>
 
     <div class="ov-reveal" style="font-size:18px;font-weight:900;color:#fff;margin-bottom:14px;text-align:left">Examples of What We Can Offer</div>
 
@@ -15027,6 +14433,7 @@
       <span id="continue-career-date" style="font-size:11px;color:#6090b8"></span>
     </button>
     <button class="btn-auth-small" onclick="go('s-home')" style="margin-top:14px">← Home</button>
+    <button id="career-dev-county2-btn" onclick="enterCareerModeDevCounty2()" style="display:none;width:100%;margin-bottom:20px;padding:12px;background:#1a1400;border:1px solid #f9c846;border-radius:10px;color:#f9c846;font-size:13px;font-weight:700;cursor:pointer">⚡ Skip to County 2 (Dev)</button>
   </div>
 
   <div id="s-career-create-name" class="screen">
@@ -15653,13 +15060,13 @@
         t20cup: null,
       };
     }
-    const CAREER_SETTINGS = { autoAdvanceAI: true };
 
     // ── Entry point (open to everyone) ──────────────────────────────────
-    function enterCareerMode() {
-      go('s-career-intro');
-      checkForSavedCareerGame();
-    }
+    // The original, match by match Career Mode is closed. Its code and players' saves are kept, but nothing
+    // opens it: every way in lands on the current one. To bring it back, restore the two lines below.
+    //   go('s-career-intro');
+    //   checkForSavedCareerGame();
+    function enterCareerMode() { location.href = '/career.html'; }
 
     // ghughesy-only (see updateWCModeVisibility) — plays out a genuine
     // tier-1 season (real matches, real MOTM/points/random-event choices,
@@ -15705,6 +15112,7 @@
       careerDevResolveChatIfActive();
     }
     function enterCareerModeDevCounty2() {
+      return enterCareerMode();
       resetCareerState();
       CAREER.draft = Object.assign(CAREER.draft, {
         name: 'Dev Test', role: 'batter', type: 'opener', lean: null,
