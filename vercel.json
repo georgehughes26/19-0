@@ -5,6 +5,71 @@
       "source": "/ads.txt",
       "destination": "https://adstxt.journeymv.com/sites/db33b470-04cc-4fc0-a12f-05a0891073ea/ads.txt",
       "statusCode": 301
+    },
+    {
+      "source": "/career",
+      "destination": "/career.html",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-play",
+      "destination": "/how-to-play.html",
+      "permanent": true
+    },
+    {
+      "source": "/strategy-guide",
+      "destination": "/strategy-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/partners",
+      "destination": "/partners.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/t20-blast-game",
+      "destination": "/t20-blast-game.html",
+      "permanent": true
+    },
+    {
+      "source": "/test-cricket-game",
+      "destination": "/test-cricket-game.html",
+      "permanent": true
+    },
+    {
+      "source": "/cricket-world-cup-game",
+      "destination": "/cricket-world-cup-game.html",
+      "permanent": true
+    },
+    {
+      "source": "/t20",
+      "destination": "/t20-blast-game.html",
+      "permanent": true
+    },
+    {
+      "source": "/test",
+      "destination": "/test-cricket-game.html",
+      "permanent": true
+    },
+    {
+      "source": "/world-cup",
+      "destination": "/cricket-world-cup-game.html",
+      "permanent": true
     }
   ]
 }

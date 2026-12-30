@@ -53,8 +53,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <!-- ── PRIMARY META ─────────────────────────────────────────────────────── -->
-  <title>19-0</title>
-  <meta name="description" content="Free cricket games. Take one player from club cricket to England in Career Mode, or draft an all-time XI and try to go unbeaten in the T20 Blast, Test cricket or the World Cup.">
+  <title>19-0: Free Cricket Draft Simulator &amp; Career Game</title>
+  <meta name="description" content="Free cricket games in your browser. Draft an all-time XI and simulate the T20 Blast, Test cricket or World Cup, or play a career from club to England.">
   <meta name="keywords" content="cricket career mode, cricket career game, cricket management game, T20 Blast, county cricket, cricket draft, cricket simulator, T20 cricket game, Vitality Blast, Test cricket, WTC, cricket fantasy, 19-0 game">
   <meta name="author" content="19-0">
   <meta name="robots" content="index, follow">
@@ -63,8 +63,8 @@
   <!-- ── OPEN GRAPH (Facebook, WhatsApp, iMessage link previews) ──────────── -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.19-0.co.uk/">
-  <meta property="og:title" content="19-0">
-  <meta property="og:description" content="Free cricket games. Take one player from club cricket to England in Career Mode, or draft an all-time XI and try to go unbeaten in the T20 Blast, Test cricket or the World Cup.">
+  <meta property="og:title" content="19-0: Free Cricket Draft Simulator &amp; Career Game">
+  <meta property="og:description" content="Free cricket games in your browser. Draft an all-time XI and simulate the T20 Blast, Test cricket or World Cup, or play a career from club to England.">
   <meta property="og:image" content="https://www.19-0.co.uk/og-image.png?v=3">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="2400">
@@ -76,8 +76,8 @@
   <!-- ── TWITTER / X CARD ─────────────────────────────────────────────────── -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.19-0.co.uk/">
-  <meta name="twitter:title" content="19-0">
-  <meta name="twitter:description" content="Free cricket games. Take one player from club cricket to England in Career Mode, or draft an all-time XI and try to go unbeaten in the T20 Blast, Test cricket or the World Cup.">
+  <meta name="twitter:title" content="19-0: Free Cricket Draft Simulator &amp; Career Game">
+  <meta name="twitter:description" content="Free cricket games in your browser. Draft an all-time XI and simulate the T20 Blast, Test cricket or World Cup, or play a career from club to England.">
   <meta name="twitter:image" content="https://www.19-0.co.uk/og-image.png?v=3">
   <meta name="twitter:image:alt" content="19-0, the free cricket draft and career game">
 
@@ -100,22 +100,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "19-0",
-    "url": "https://www.19-0.co.uk/",
-    "description": "Free cricket games. Take one player from club cricket to England in Career Mode, or draft an all-time XI and try to go unbeaten in the T20 Blast, Test cricket or the World Cup.",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Any",
-    "browserRequirements": "Requires JavaScript",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "GBP"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "19-0"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.19-0.co.uk/#site",
+        "name": "19-0",
+        "alternateName": [
+          "19-0 cricket game",
+          "19-0.co.uk"
+        ],
+        "url": "https://www.19-0.co.uk/",
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": [
+          "VideoGame",
+          "WebApplication"
+        ],
+        "@id": "https://www.19-0.co.uk/#game",
+        "name": "19-0",
+        "url": "https://www.19-0.co.uk/",
+        "description": "Free cricket games in your browser. Draft an all-time XI and simulate the T20 Blast, Test cricket or World Cup, or play a career from club to England.",
+        "image": "https://www.19-0.co.uk/og-image.png",
+        "applicationCategory": "GameApplication",
+        "genre": [
+          "Sports",
+          "Simulation"
+        ],
+        "gamePlatform": "Web browser",
+        "operatingSystem": "Any",
+        "playMode": "SinglePlayer",
+        "inLanguage": "en-GB",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "GBP"
+        },
+        "sameAs": [
+          "https://x.com/19_0app",
+          "https://linktr.ee/19_0app"
+        ]
+      }
+    ]
   }
   </script>
   <style>
@@ -3742,6 +3769,7 @@
     .hm-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
     .hm-links .hm-tile { flex-direction: row; align-items: center; gap: 10px; min-height: 68px; padding: 10px; text-decoration: none; } .hm-links .hm-art { flex: none; width: 34px; height: 34px; margin: 0; stroke-width: 5; } .hm-links .hm-tile span { min-width: 0; } .hm-links .hm-tile b { font-size: 15px; }
     .hm-foot p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #c0c0d8; } .hm-foot p.hm-small { margin-top: 12px; font-size: 13px; color: #9a9ab4; }
+    .hm-foot p a { color: #f9c846; text-underline-offset: 3px; }
     .hm-foot nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .hm-foot nav > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #2f2f45; border-radius: 8px; background: #111118; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; } .hm-foot nav > *:hover { border-color: #5a5a7a; }
     @media (max-width: 359px) { .hm-tile { padding-inline: 8px; } .hm-tile b { font-size: 14px; } .hm-links .hm-tile { gap: 8px; padding: 9px 8px; } .hm-links .hm-tile b { font-size: 14px; } .hm-links .hm-art { width: 26px; height: 26px; } }
 
@@ -3823,7 +3851,7 @@
     </svg>
 
     <header class="hm-top">
-      <h1 class="home-hero">19-0<span class="sr-only">: free cricket draft and career game</span></h1>
+      <h1 class="home-hero">19-0<span class="sr-only">: free cricket draft simulator and career game</span></h1>
       <div class="auth-bar" id="auth-bar"></div>
     </header>
 
@@ -3860,7 +3888,8 @@
 
     <footer class="hm-foot">
       <h2>About 19-0</h2>
-      <p>19-0 is a set of free cricket games made by one fan. Career Mode follows one player from a local club to England. The draft modes let you build an all-time team in the T20 Blast, Test cricket or the World Cup, then try to win every game.</p>
+      <p>19-0 is a free cricket draft and simulation game, made by one fan. Build an all-time XI from different eras, then play out a full season in the <a href="t20-blast-game.html">T20 Blast</a>, <a href="test-cricket-game.html">Test cricket</a> or the <a href="cricket-world-cup-game.html">World Cup</a> and try to win every game.</p>
+      <p>You can also play a <a href="career.html">cricket career</a>, taking one player from a local club to England. Every cricket game here is free and runs in your browser, with nothing to download.</p>
       <nav aria-label="More pages"><a href="about.html">About</a><a href="how-to-play.html">How to play</a><a href="faq.html">FAQ</a><a href="strategy-guide.html">Strategy guide</a><a href="privacy.html">Privacy policy</a><button onclick="showCookieBanner()">Cookie settings</button></nav>
       <p class="hm-small">19-0 is an unofficial fan project. It is not affiliated with or endorsed by the ECB, the ICC, or any other cricket board, league, team, county, club or player. Real names are used only to identify the players, teams and leagues in the game. Everything that happens in it is made up, including matches, stats, ratings, quotes, headlines, contracts and awards. T20 Blast, The Hundred, IPL, BBL, PSL, SA20, MLC, CPL, ETPL and other competition names belong to their owners. The Ashes and the Cricket World Cup are used as descriptive terms only.</p>
       <p class="hm-small">&copy; 2026 19-0</p>
@@ -6659,7 +6688,11 @@
         if (params.get('signin') && !AUTH_USER) openAuthModal();
       }
 
-      // Deep link straight to the Partners page — e.g. https://19-0.app/?partners=1
+      // /?play=t20, test or wc opens that mode. The page about each mode links here.
+      const play = params.get('play');
+      if (['t20', 'test', 'wc'].includes(play)) { history.replaceState(null, '', '/'); selectMode(play); }
+
+      // Deep link straight to the Partners page — e.g. https://www.19-0.co.uk/?partners=1
       // (or /#partners) — so a link handed to a sponsor skips the home screen entirely.
       if (params.get('partners') === '1' || window.location.hash === '#partners') {
         go('s-partners');
@@ -7033,7 +7066,7 @@
       } catch(e) {
         if (e.name !== "AbortError") {
           // Fallback to URL share without image
-          try { await navigator.share({ title: "19-0", url: "https://19-0.app" }); } catch(_) {}
+          try { await navigator.share({ title: "19-0", url: "https://www.19-0.co.uk" }); } catch(_) {}
         }
       }
     }

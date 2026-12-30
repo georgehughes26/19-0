@@ -8,7 +8,7 @@ body { margin: 0; background: #0f0f13; color: #fff; font-family: system-ui, -app
 
 .page-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
 .page-nav .wordmark { padding-right: 3px; font-size: 40px; font-weight: 900; letter-spacing: -.05em; line-height: 1; background: linear-gradient(135deg, #f9c846, #f97316, #e11d48); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; }
-.page-nav a.btn-play { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: linear-gradient(135deg, #f9c846, #f97316); color: #0f0f13; font-size: 15px; font-weight: 900; text-decoration: none; }
+.page a.btn-play { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: linear-gradient(135deg, #f9c846, #f97316); color: #0f0f13; font-size: 15px; font-weight: 900; text-decoration: none; }
 
 .page h1, .page h2, .page h3 { color: #fff; font-weight: 900; line-height: 1.12; text-wrap: balance; }
 .page h1 { margin: 0 0 8px; font-size: 38px; letter-spacing: -.045em; }
