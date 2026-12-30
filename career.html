@@ -20,6 +20,29 @@
 <meta property="og:url" content="https://www.19-0.co.uk/career.html">
 <meta property="og:site_name" content="19-0">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+// Game counts, the same way index.html does them: no cookies, and never a player's name or email.
+// Google Analytics itself only loads for people who accepted cookies on the home page.
+const CareerCount = (() => {
+  const LIVE = /(^|\.)19-0\.co\.uk$/.test(location.hostname), GA = 'G-KZJJ63KTD7';
+  const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } }, put = (s, k, v) => { try { s.setItem(k, v); } catch (e) {} };
+  if (LIVE && get(localStorage, 'cookie_consent') === 'accepted') {
+    window.dataLayer = window.dataLayer || []; const gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', { analytics_storage: 'granted' }); gtag('js', new Date()); gtag('config', GA);
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(s);
+  }
+  // Links in our emails end in ?utm_source=email. Remembered until the tab closes.
+  const src = new URLSearchParams(location.search).get('utm_source'); if (src && /^[a-z0-9_-]{1,20}$/i.test(src)) put(sessionStorage, 'c190-from', src.toLowerCase());
+  const from = () => get(sessionStorage, 'c190-from') || 'site';
+  let cid = get(localStorage, '_cid'); if (!cid) { cid = Math.random().toString(36).slice(2) + '.' + Date.now(); put(localStorage, '_cid', cid); }
+  function send(name, params) {
+    const ev = { name, params: { engagement_time_msec: 1, ...params } };
+    if (!LIVE) { console.info('Not sent from here:', name, JSON.stringify(ev.params)); return; }
+    try { navigator.sendBeacon('https://uxlhzgigjwnsvjucwmrg.supabase.co/functions/v1/ga-proxy', JSON.stringify({ client_id: cid, events: [ev] })); } catch (e) {}
+  }
+  return { send, from };
+})();
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-96x96.png" sizes="96x96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -153,6 +176,8 @@ label, legend { font-weight: 700; padding: 0; } input[type=text], select { width
   let S = null, draft = null, timer = null;
   const load = k => { const s = store.get(k); return s && s.v === E.VERSION ? s : null; };
   const save = () => store.set(S.daily ? 'daily' : 'save', S);
+  // What every count says about the career. S.from is where the player came from when it started.
+  const tally = (name, more) => { try { CareerCount.send(name, { mode: S.daily ? 'daily' : 'career', role: S.role, came_from: S.from || CareerCount.from(), ...more }); } catch (e) {} };
   const dailySave = () => { const s = load('daily'); return s && s.daily === today() ? s : null; };
   function dailySetup() { const d = today(), r = E.rng(E.hash('daily|' + d)); return { daily: d, seed: 'daily-' + d, type: E.pick(r, Object.keys(E.TYPES)), league: E.pick(r, Object.keys(E.LEAGUES)) }; }
   const an = w => `${/^[aeiou]/.test(w) ? 'an' : 'a'} <b>${esc(w)}</b>`;
@@ -217,7 +242,7 @@ label, legend { font-weight: 700; padding: 0; } input[type=text], select { width
     const keep = () => { d.name = $('#nm').value; if ($('#lg')) d.league = $('#lg').value; }, again = q => { keep(); const y = scrollY; setup(); scrollTo(0, y); const b = $(q); if (b) b.focus({ preventScroll: true }); };
     on('#back', home); on('#role button', (i, el) => { d.role = el.dataset.k; d.type = d.role === 'bat' ? 'middle' : 'seamer'; again('#role [aria-pressed=true]'); }); on('#type button', (i, el) => { d.type = el.dataset.k; again('#type [aria-pressed=true]'); });
     if ($('#lg')) $('#lg').addEventListener('change', () => again('#lg'));
-    on('#go', () => { keep(); store.set('name', d.name.trim()); if (!d.daily) store.set('league', d.league); S = E.create({ ...d, seed: d.seed || Math.random().toString(36).slice(2, 9) }); step(); });
+    on('#go', () => { keep(); store.set('name', d.name.trim()); if (!d.daily) store.set('league', d.league); S = E.create({ ...d, seed: d.seed || Math.random().toString(36).slice(2, 9) }); S.from = CareerCount.from(); tally('Career_Started', { player_type: S.type }); step(); });
   }
 
   // ── Offers ──────────────────────────────────────────────────────────
@@ -278,7 +303,7 @@ label, legend { font-weight: 700; padding: 0; } input[type=text], select { width
       focusOn($('.scene h1')); const b = $('.opt:last-child').getBoundingClientRect(), floor = innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--adh')) || 0); if (b.bottom > floor) scrollTo({ top: scrollY + b.bottom - floor + 18, behavior: calm ? 'auto' : 'smooth' });
       on('.opt', picked);
     };
-    const finish = () => { stage(`${lastDone()}<div class="push"><button class="cta" id="rep">See your season report</button></div>`); on('#rep', () => { Q.over = true; step(); }); };
+    const finish = () => { stage(`${lastDone()}<div class="push"><button class="cta" id="rep">See your season report</button></div>`); on('#rep', () => { Q.over = true; tally('Career_Season_Finished', { season: S.hist.length, age: S.age }); step(); }); };
     const play = wait => {
       if (Q.seen >= target()) { save(); return S.phase === 'live' ? stop() : finish(); }
       stage(`${lastDone()}<div class="push"><button class="ghost" id="skip">Skip ahead</button></div>`);
@@ -358,7 +383,7 @@ label, legend { font-weight: 700; padding: 0; } input[type=text], select { width
     on('#foc button', (i, el) => { E.chooseFocus(S, el.dataset.k); save(); app.querySelectorAll('#foc button').forEach(b => b.setAttribute('aria-pressed', b === el)); $('#focl').textContent = focusLine(S.focus); });
     on('#start', () => { E.chooseWinter(S, sel); step(); }); on('#ret', () => { if (confirm('Retire now? This ends your career.')) retire(); });
   }
-  function retire() { E.finish(S); const v = store.get('endings') || []; if (!v.includes(S.end.id)) { v.push(S.end.id); store.set('endings', v); S.end.isNew = true; } const top = store.get('best'); if (!top || S.end.score > top.score) { S.end.best1 = !!top; store.set('best', { score: S.end.score, name: S.name, title: S.end.title }); } store.set('scores', [{ ...E.entry(S), at: new Date().toISOString() }, ...(store.get('scores') || [])].slice(0, 30)); if (S.daily) store.set('daily-result', { date: S.daily, title: S.end.title, score: S.end.score }); step(); }
+  function retire() { E.finish(S); const v = store.get('endings') || []; if (!v.includes(S.end.id)) { v.push(S.end.id); store.set('endings', v); S.end.isNew = true; } const top = store.get('best'); if (!top || S.end.score > top.score) { S.end.best1 = !!top; store.set('best', { score: S.end.score, name: S.name, title: S.end.title }); } store.set('scores', [{ ...E.entry(S), at: new Date().toISOString() }, ...(store.get('scores') || [])].slice(0, 30)); if (S.daily) store.set('daily-result', { date: S.daily, title: S.end.title, score: S.end.score }); tally('Career_Finished', { score: S.end.score, ending: S.end.title, seasons: S.hist.length, signed_in: CareerScores.signedIn() ? 'yes' : 'no' }); step(); }
 
   // ── The end ─────────────────────────────────────────────────────────
   const span = () => `${S.hist[0].year} to ${S.hist[S.hist.length - 1].year}`, HOMES = { flat: 'in a city flat', cottage: 'in a country cottage', town: 'in a smart townhouse', manor: 'in a country manor', pent: 'in a glass penthouse', farm: 'on a farm with nets in the barn' };
@@ -370,7 +395,7 @@ label, legend { font-weight: 700; padding: 0; } input[type=text], select { width
       <h2 style="margin-top:22px">Awards</h2>${shelf(prizes())}<h2 style="margin-top:20px">Trophies</h2>${shelf(honours())}<div data-adspot><div style="margin-top:22px">${split()}</div>
       <div class="story" style="margin:22px 0 4px"><div><h2>Best season</h2><p><b>${b.year}, ${esc(b.team)}.</b> ${nf(b.t.main)} ${unit()} at ${avg(b.t)}, rated ${b.rating.toFixed(1)}.</p></div>${mo(e.best, 'Your best moment')}${mo(e.worst, 'The one that got away')}<div><h2>Money and fame</h2><p>You earned ${money(S.earned)} and finished with ${foll(S)} followers${S.own.home ? `, and you live ${HOMES[S.own.home.k]}` : ''}.${S.ballon ? ` Your best Ballon B'all finish was ${ord(S.ballon)}.` : ''}</p></div><div><h2>Afterwards</h2><p>${esc(e.after)}</p></div></div></div>
       <div class="push" style="display:grid;gap:9px"><p class="toast" role="status" id="posted"></p><button class="cta" id="share">Share your career</button><a class="ghost" id="board" href="/?board=${S.daily ? 'daily' : 'career'}" style="color:#fff;text-decoration:none">See the leaderboard</a><button class="ghost" id="again">${S.daily ? 'Back to the start' : 'Play again'}</button><p class="toast" role="status" id="toast">${e.isNew ? 'New ending found.' : ''}</p></div></main>`);
-    if (!e.party) { e.party = 1; save(); confetti(90); } wireSplit(); on('#share', share); on('#again', home); post();
+    if (!e.party) { e.party = 1; save(); confetti(90); } wireSplit(); on('#share', () => { tally('Career_Shared', { ending: e.title, score: e.score }); share(); }); on('#board', () => tally('Career_Leaderboard_Opened', { signed_in: CareerScores.signedIn() ? 'yes' : 'no' })); on('#again', home); post();
   }
   // Puts the score on the leaderboard for signed-in players, and says so once it is there
   async function post() {
